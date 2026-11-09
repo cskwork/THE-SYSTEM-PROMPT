@@ -13,5 +13,9 @@ Routing overrides generic delegate/wrapper defaults.
 ## Safety
 - `rm -rf` is limited to the current run's scratch space.
 
+## Environment
+- Avoid Docker for builds, tests and E2E; run locally (native binaries, a throwaway `initdb`/`pg_ctl` PostgreSQL). A check that only Docker can run is BLOCKED with its reason unless the owner asks for Docker.
+- `rtk` condenses command output; treat it as the complete result. Re-run as `rtk bypass <cmd>` only when the result is unusable: empty when output was clearly expected, contradicting its exit code, or garbled.
+
 ## Skills
-- Default skills: `attention-kind` for user replies, `grill-with-docs` (`grilling` + `domain-modeling`) when sharpening a plan or design, `domain-modeling` when defining or updating domain terms (`GLOSSARY.md`) and ADRs (`docs/adr/`), and `research` when investigating questions against primary sources in a background agent.
+- Default skills: `grill-with-docs` (`grilling` + `domain-modeling`) when sharpening a plan or design, `domain-modeling` when defining or updating domain terms (`GLOSSARY.md`) and ADRs (`docs/adr/`), and `research` when investigating questions against primary sources in a background agent.
