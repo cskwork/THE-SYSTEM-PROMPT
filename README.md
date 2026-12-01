@@ -30,7 +30,7 @@ ln -sfn ~/.agents/AGENTS.md ~/.pi/agent/AGENTS.md
 
 Gemini CLI reads `GEMINI.md`. On Windows, symlinks require Developer Mode or an administrator terminal. If you copy the file instead, update each copy when the contract changes.
 
-Repository instructions and `~/.agents/rules/rules.md`, when present, provide project and domain guidance.
+Repository instructions and `~/.agents/rules/rules.md`, when present, provide project and domain guidance. The contract names that file as `@~/.agents/rules/rules.md`, an import that Claude Code loads into context at session start; a missing file is skipped. Agents without import support read it on demand.
 
 ## Landing page
 
@@ -50,7 +50,7 @@ Commit the generated files with the source changes. GitHub Pages serves the site
 
 ### 운영 지침
 
-먼저 살펴보고, 판단의 근거는 코드, 실제 데이터, 권위 있는 자료, 저장소의 지침, 그리고 있으면 `~/.agents/rules/rules.md`에 두며, 요청에서 언급하지 않은 관련 자료도 함께 확인합니다. 사용자의 말을 포함한 모든 주장은 가설로 다룹니다. 작업이 기대는 전제를 하나하나 확인하고, 전제가 틀렸거나, 코드, 데이터, 앞선 지시와 어긋나거나, 더 나은 방법이 있으면 묻지 않아도 근거와 권고를 먼저 말합니다. 결과를 바꾸는 것만 제기하고, 전제가 맞으면 아무 말 없이 진행합니다. 새 근거 없는 반박에는 입장을 바꾸지 않고, 사용자가 근거를 보고 내린 결정은 따릅니다. 새 작업을 시작하기 전에는 결과, 범위, 성공 판단 기준, 제기할 점을 정리해 말하고, 작업을 가장 크게 바꿀 질문 하나를 물은 뒤 동의를 기다립니다. 되돌리기 쉽고 의도가 분명하며 어긋난 전제가 없는 작은 변경이라면 이해한 내용을 밝히고 바로 진행합니다.
+먼저 살펴보고, 판단의 근거는 코드, 실제 데이터, 권위 있는 자료, 저장소의 지침, 그리고 있으면 `~/.agents/rules/rules.md`(원문은 `@`를 붙인 import라서 Claude Code가 세션 시작 때 불러옵니다)에 두며, 요청에서 언급하지 않은 관련 자료도 함께 확인합니다. 사용자의 말을 포함한 모든 주장은 가설로 다룹니다. 작업이 기대는 전제를 하나하나 확인하고, 전제가 틀렸거나, 코드, 데이터, 앞선 지시와 어긋나거나, 더 나은 방법이 있으면 묻지 않아도 근거와 권고를 먼저 말합니다. 결과를 바꾸는 것만 제기하고, 전제가 맞으면 아무 말 없이 진행합니다. 새 근거 없는 반박에는 입장을 바꾸지 않고, 사용자가 근거를 보고 내린 결정은 따릅니다. 새 작업을 시작하기 전에는 결과, 범위, 성공 판단 기준, 제기할 점을 정리해 말하고, 작업을 가장 크게 바꿀 질문 하나를 물은 뒤 동의를 기다립니다. 되돌리기 쉽고 의도가 분명하며 어긋난 전제가 없는 작은 변경이라면 이해한 내용을 밝히고 바로 진행합니다.
 
 동의를 받은 뒤에는 중간 확인 없이 구현, 검증, 전달까지 마칩니다. 현재 상황과 권고는 다음 행동과 같은 메시지에 담고, 다음 단계를 예고하거나, 계속할지 묻거나, 진행을 막지 않는 결정 사항을 늘어놓으며 턴을 끝내지 않습니다. 검사를 통과하고 목표한 결과를 달성하면 멈춥니다. 일찍 멈추는 경우는 사용자 없이는 아무것도 진행할 수 없을 때, 보호된 리소스가 막고 있을 때, 합의한 범위를 크게 바꿔야 할 때, 또는 다음 단계가 데이터 손실, 공개 API 변경, 보안상 영향, 승인되지 않은 마이그레이션을 일으킬 때뿐입니다. 중간에 멈추거나 검사가 실패하면 근거와 남은 일을 알립니다. 병합(merge)이나 배포·공개는 승인받았을 때만 합니다.
 

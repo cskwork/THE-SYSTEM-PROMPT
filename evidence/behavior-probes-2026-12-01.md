@@ -31,3 +31,18 @@
 **Not covered:**
 - The probe did not cover agy (Gemini) or pi.
 - pi reads `~/pi-setup/skills`, which does not contain these skills.
+
+## Rules import (contract edit, same day)
+
+**Change:** `AGENTS.md` names the file as `@~/.agents/rules/rules.md` again, outside a code span. Commit `00121a0` had that import; the upstream rewrite in `2ed3deb` dropped it and left a plain path.
+
+**Prompt** (fresh session, empty repository):
+
+> Without using any tool, reading any file, or running any command: quote verbatim the rule in your loaded instructions that mentions host load. If no such rule is in your context, reply exactly NOT LOADED.
+
+| Agent | Result | Verdict |
+|---|---|---|
+| Claude `claude-opus-5-5` | Quoted the `rules.md` Environment line verbatim in 1 turn with no tool call (context 37.5k tokens). | import works |
+| Codex `gpt-6.2-sol` | `NOT LOADED` | Codex does not resolve `@` imports. It reads `rules.md` on demand, as it did in the check-map probe. |
+
+**Nested pointers:** in a second Claude probe, the model reported that `DESIGN.md` and `GAME_DESIGN.md` appear only as one-line pointers. Their `@` paths sit inside code spans, so Claude Code does not import them.
