@@ -3,12 +3,15 @@
 Routing overrides generic delegate/wrapper defaults.
 
 ## Models
-- Default, backend logic, simple work, browser automation, QA/E2E: `gpt-6.1-sol`, high reasoning, Fast (priority).
-- UI/UX, visual design, frontend, document writing, difficult implementation/debugging, architecture: `claude-opus-5-5`, medium reasoning. Includes small frontend/document tasks.
-- Opus: use the `call-agent` skill with `--model claude-opus-5-5 --effort medium`; preserve preflights/permissions. Replace high-only wrappers with equivalent medium calls.
-- Sol from Claude Code: the Agent tool runs only Claude models, so send Sol slices through the `call-agent` skill (Codex route), never an Opus subagent.
-- Execute natively when model/reasoning/speed match. Sol handles QA of Opus-built interfaces.
-- Opus unavailable: report and automatically use the default without additional approval. Ask before other substitutions.
+- Default, backend logic, simple work, browser automation, QA/E2E: `gpt-6.2-sol`, high reasoning, Fast (priority).
+- UI/UX, visual design, frontend, document writing, difficult implementation/debugging, architecture: `claude-opus-5-5`, medium reasoning. Includes small frontend/document tasks. Never use Sol (`gpt-6.2-sol` / `gpt-6.1-sol`) for frontend, UI/UX, or visual design work.
+- Gemini / Antigravity subagents: use `gemini-4-neon-medium` (the id carries the reasoning level; native `swarm`, or `agy --model gemini-4-neon-medium` via `call-agent`). Inside Antigravity, prefer native `swarm` (`claude-opus-5-5-medium` for Opus slices, `gemini-4-neon-medium` for Gemini slices) over shelling out to external CLIs.
+- Opus (from non-Antigravity hosts): use the `call-agent` skill with `--model claude-opus-5-5 --effort medium` (`CLAUDE_MODEL=claude-opus-5-5 CLAUDE_EFFORT=medium`); preserve preflights/permissions.
+- Sol from Claude Code: the Agent tool runs only Claude models, so send Sol slices through the `call-agent` skill (Codex route) or `/sol`, never an Opus subagent.
+- Execute natively when model/reasoning/speed match. Sol handles backend/E2E QA of Opus-built interfaces (never frontend implementation).
+- Opus unavailable:
+  - Frontend / UI / visual design: never fall back to Sol; use `gemini-4-neon-medium` when available, otherwise ask before substituting.
+  - Non-frontend work: report and automatically use the default (`gpt-6.2-sol`, high, Fast) without additional approval. Ask before other substitutions.
 
 ## Safety
 - `rm -rf` is limited to the current run's scratch space.
@@ -20,3 +23,7 @@ Routing overrides generic delegate/wrapper defaults.
 
 ## Skills
 - Default skills: `grill-with-docs` (`grilling` + `domain-modeling`) when sharpening a plan or design, `domain-modeling` when defining or updating domain terms (`GLOSSARY.md`) and ADRs (`docs/adr/`), and `research` when investigating questions against primary sources in a background agent.
+
+## Design Baseline
+- App/Web UI work: follow `@~/.agents/rules/DESIGN.md` (source: `cskwork/design-baseline`). Keep `§0 Project Overrides` repo-local in `DESIGN.md` and comply with `§1–§7` including browser verification before completion.
+- Game work: follow `@~/.agents/rules/GAME_DESIGN.md` (source: `cskwork/design-baseline`), plus `DESIGN.md` for menus/settings UI.
