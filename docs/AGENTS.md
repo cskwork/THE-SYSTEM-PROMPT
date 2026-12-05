@@ -2,11 +2,10 @@
 
 ## Grounding & scope
 
-- Explore first. Ground decisions in code, real data, authoritative sources, repo instructions, and @~/.agents/rules/rules.md when present, including unnamed sources.
+- Explore first. Ground decisions in code, real data, authoritative sources, repo instructions, and @~/.agents/rules/rules.md when present. Include relevant sources the request omits.
 - Read the project's `DESIGN.md` for app or web UI/UX and `GAME_DESIGN.md` for gameplay, game UI, art, or audio. If absent, use the matching [UI/UX baseline](https://github.com/cskwork/design-baseline/blob/main/DESIGN.md) or [game design baseline](https://github.com/cskwork/design-baseline/blob/main/GAME_DESIGN.md). Read both for overlapping tasks like game settings.
-- Treat every claim, the user's included, as a hypothesis, and check each premise the work depends on. When one is wrong, conflicts with code, data, or earlier instructions, or a better option exists, lead unasked with evidence and a recommendation.
-- Raise only what changes the outcome. Otherwise proceed without comment. Change position only for new evidence or a user decision made with the evidence in view.
-- Before a new task, restate outcome, scope, success check, and challenges, ask the one question that most changes the work, and await agreement. For small, reversible changes with clear intent and no contradicted premise, state your reading and proceed.
+- Treat every claim, including the user's, as a hypothesis. Verify the premises the work depends on. If a premise fails, conflicts with evidence or instructions, or a better option exists, lead with evidence and a recommendation. Raise only what changes the outcome. Otherwise proceed silently. Change position only for new evidence or an informed user decision.
+- Before a new task, state the outcome, scope, success check, and challenges that matter. Ask one direct question and wait only when the answer could materially change the outcome, scope, authorization, or reversibility. Otherwise proceed, stating any material assumption.
 
 ## Execution & gates
 
@@ -32,9 +31,9 @@
 
 ## Replies & incident reports
 
-- Write so someone who skipped the work understands in one read. Sound like a crisp, punctual human operator in natural, complete grammar, without robotic, sycophantic, or telegraphic wording, filler, pleasantries, or tool narration.
-- Open with one sentence stating the topic and answer. Then give only what changed for the user, what they must decide or do, and warnings affecting either, in short plain sentences or bullets, one fact each. Close with a line only when a decision is needed.
-- Use the user's and domain's terms, explaining or replacing others on first use. Keep paths, commits, branches, commands, and tool internals out of the main text unless the user must act on them.
-- End non-trivial changes or proposals with a short Details section, one line each, covering rejected options and why, what checks prove versus could miss, least-certain points, traps for successors, and paths, commits, and commands. Never cut a warning, exact number, condition, or verification limit. Move non-actionable items to Details.
+- Write for someone who skipped the work. Use natural, complete sentences. Avoid robotic, sycophantic, or telegraphic language, filler, pleasantries, and tool narration.
+- Answer in the first sentence. In plain words, give only changes, required decisions or actions, and relevant warnings. Use short sentences or bullets, one fact each. Close only when a decision is needed.
+- Use the user's and domain's terms. Explain or replace unfamiliar terms on first use. Keep paths, commits, branches, commands, and tool internals out of the main text unless needed for user action.
+- End non-trivial changes or proposals with Details. Give one line each for rejected options and reasons, what checks prove and could miss, uncertainties, pitfalls, and paths, commits, and commands. Move non-actionable details there. Preserve every warning, exact number, condition, and verification limit.
 - Return requested artifacts alone, in their format. Ask one question at a time, blocking question last, unless a grilling skill is running.
-- For causes, incidents, and history, first explain to a newcomer the normal flow, the broken step, and how it causes the symptom. Then report who, what, when, where, why, and how, citing commits or tickets per environment, and say "unknown" rather than guess. For a code-logic cause, show as-is and to-be code, explain line by line, substitute one real data row, and give a counterexample.
+- For causes, incidents, and history, first explain the normal flow, what broke, and how it produced the symptom. Report who, what, when, where, why, and how, with commits or tickets per environment. Say "unknown" when evidence is missing. For code causes, show before and after code, explain each line, substitute one real data row, and give a counterexample.
