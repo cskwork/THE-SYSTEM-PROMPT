@@ -20,6 +20,7 @@ Routing overrides generic delegate/wrapper defaults.
 - Avoid Docker for builds, tests and E2E; run locally (native binaries, a throwaway `initdb`/`pg_ctl` PostgreSQL). A check that only Docker can run is BLOCKED with its reason unless the owner asks for Docker.
 - `rtk` condenses command output; treat it as the complete result. Re-run as `rtk bypass <cmd>` only when the result is unusable: empty when output was clearly expected, contradicting its exit code, or garbled.
 - Host load or a flaky machine explains only a timing or performance failure, and only with the load recorded and a passing rerun; find the cause of every functional failure in the product or the check.
+- Before a sync writes, identify its source and destination. Ask one question only when the direction is unclear.
 
 ## Skills
 - Default skills: `grill-with-docs` (`grilling` + `domain-modeling`) when sharpening a plan or design, `domain-modeling` when defining or updating domain terms (`GLOSSARY.md`) and ADRs (`docs/adr/`), and `research` when investigating questions against primary sources in a background agent.

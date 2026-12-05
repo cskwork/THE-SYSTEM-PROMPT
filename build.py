@@ -6,11 +6,30 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
+
+
+def render_contract(contract):
+    blocks = []
+    for block in contract.strip().split('\n\n')[1:]:
+        lines = block.splitlines()
+        if lines and lines[0].startswith('## '):
+            blocks.append(f'<h3>{escape(lines.pop(0)[3:])}</h3>')
+        if not lines:
+            continue
+        if all(line.startswith('- ') for line in lines):
+            items = ''.join(f'<li>{escape(line[2:])}</li>' for line in lines)
+            blocks.append(f'<ul>{items}</ul>')
+        else:
+            paragraph = escape('\n'.join(lines))
+            blocks.append(f'<p>{paragraph}</p>')
+    return '\n'.join(blocks)
+
+
 contract = (ROOT / 'AGENTS.md').read_text()
-paragraphs = '\n'.join('<p>' + escape(p) + '</p>' for p in contract.strip().split('\n\n')[1:])
+body = render_contract(contract)
 for name in ('index.html', 'ko.html'):
     template = (ROOT / 'templates' / name).read_text()
-    page = template.replace('@@PARAGRAPHS@@', paragraphs).replace('@@CONTRACT@@', contract)
+    page = template.replace('@@PARAGRAPHS@@', body).replace('@@CONTRACT@@', contract)
     (DOCS / name).write_text(page)
     print(f'Generated docs/{name}')
 shutil.copyfile(ROOT / 'AGENTS.md', DOCS / 'AGENTS.md')

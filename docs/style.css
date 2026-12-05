@@ -94,7 +94,7 @@ footer p+p{margin-top:0;color:var(--ink-3)}
 .verify .k{font:600 13px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
 @media (max-width:640px){.cfg{grid-template-columns:1fr;gap:14px}}
 
-.contract p{margin-bottom:24px}.contract{margin-bottom:32px}.rows h3{font-size:21px;margin-bottom:8px}.history-links{margin-top:24px}h1{font-size:clamp(38px,6.5vw,78px);line-height:1.08;max-width:20ch;text-wrap:balance}.lede{max-width:46ch}h2{font:600 16px/1.5 var(--sans);letter-spacing:0;text-transform:none}.theme{min-height:28px}footer p{margin-top:12px}[hidden]{display:none!important}
+.contract h3{margin:24px 0 8px}.contract p,.contract ul{margin-bottom:24px}.contract ul{padding-inline-start:1.25em}.contract li+li{margin-top:8px}.contract{margin-bottom:32px}.rows h3{font-size:21px;margin-bottom:8px}.history-links{margin-top:24px}h1{font-size:clamp(38px,6.5vw,78px);line-height:1.08;max-width:20ch;text-wrap:balance}.lede{max-width:46ch}h2{font:600 16px/1.5 var(--sans);letter-spacing:0;text-transform:none}.theme{min-height:28px}footer p{margin-top:12px}[hidden]{display:none!important}
 @media(max-width:760px){.sheet{padding-inline:24px}.grid{grid-template-columns:1fr;gap:24px}header{padding-top:40px}section{margin-top:52px;padding-top:26px}h2{position:static}body{font-size:17px}.lang{flex-wrap:wrap;letter-spacing:0}pre{padding:16px;font-size:13px}td{font-size:14px}footer{margin-top:56px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .grid>*{min-width:0}table{table-layout:fixed}td code{overflow-wrap:anywhere}
