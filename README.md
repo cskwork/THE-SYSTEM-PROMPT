@@ -6,7 +6,7 @@
 
 The contract keeps explicit boundaries around unrelated work, scope changes, data loss, public APIs, security, and migrations. It supplements each agent's existing instructions. It does not claim to improve performance without testing.
 
-The rule for writing to the user adapts ideas from [attention-span](https://github.com/alexgreensh/attention-span) in our own words: answer first and never cut warnings or exact conditions.
+The rule for writing to the user adapts ideas from [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) and [attention-span](https://github.com/alexgreensh/attention-span) in our own words: lead with the answer, restore minimal context in plain language (ASD-STE100) using project terms, and report outcomes, gaps, actions, and warnings instead of steps.
 
 The previous contract is preserved unchanged in [the seven-step archive](archive/AGENTS-2026-09-06-seven-step.md).
 
@@ -50,15 +50,15 @@ Commit the generated files with the source changes. GitHub Pages serves the site
 
 ### 운영 지침
 
-**판단 근거와 관문.** 먼저 살펴보고, 판단의 근거는 코드, 실제 데이터, 권위 있는 자료, 저장소 지침에 둡니다. 사용자의 말을 포함한 모든 주장은 가설로 다룹니다. 전제가 틀렸거나 더 나은 방법이 있으면 근거와 권고를 먼저 말하되, 결과를 바꾸는 것만 제기합니다. 새 근거나 사용자가 근거를 보고 내린 결정이 있을 때만 입장을 바꿉니다. 사소하지 않은 작업 전에는 결과, 범위, 성공 확인 기준, 주요 위험을 밝힙니다. 답에 따라 결과, 범위, 권한, 되돌리기 가능성이 실질적으로 달라질 때만 질문 하나를 하고 기다립니다. 작고 되돌릴 수 있는 작업은 가정을 밝히고 진행합니다. 동의를 받은 뒤에는 중간 확인이나 다음 단계 제안 없이 끝까지 마칩니다. 검사를 통과하면 멈추고, 막힘, 범위의 큰 변경, 데이터 손실, 공개 API 변경, 보안 위험, 승인되지 않은 마이그레이션이 있을 때만 일찍 멈추며 근거와 남은 일을 알립니다. 실행 중인 작업을 중단하거나 쓰기가 계속되는 원본을 폐기하기 전에는 확인을 받습니다. 병합이나 공개는 승인받았을 때만 합니다.
+**판단 근거와 관문.** 먼저 살펴보고, 판단의 근거는 코드, 실제 데이터, 1차 출처, 저장소 지침에 둡니다. 사용자의 말을 포함한 모든 주장은 가설로 다룹니다. 결과를 바꾸는 지점만 근거와 권고를 들어 반론하고, 새 근거나 사용자가 충분히 이해하고 내린 결정이 있을 때만 입장을 바꿉니다. 사소하지 않은 작업 전에는 결과, 범위, 확인 방법, 위험을 밝힙니다. 답에 따라 범위, 권한, 되돌리기 가능성이 달라질 때만 한 번에 질문 하나를 하고 기다리며, 그렇지 않으면 가정을 밝히고 진행합니다. 동의를 받은 뒤에는 중간 확인이나 다음 단계 제안 없이 끝까지 마칩니다. 막힘, 범위 변경, 되돌리기 어려운 위험(데이터 손실, 호환성이 깨지는 API 변경, 보안, 마이그레이션)이 있을 때만 일찍 멈추고 근거와 남은 일을 알립니다. 실행 중인 작업을 중단하거나 쓰기가 계속되는 원본을 폐기하기 전에는 확인을 받습니다. 병합이나 공개는 승인받았을 때만 합니다.
 
-**품질과 검증.** 요구를 충족하는 가장 단순한 기존 방법을 고릅니다. 프로젝트의 기존 방식을 따르고, 실패를 분명히 드러내며, 호환성을 지키고, 범위 밖의 문제는 권고로 알립니다. 검사를 그대로 둔 채 근본 원인을 고칩니다. 테스트는 사용자나 저장소가 요구한 것만 돌리고, 그 밖에는 빌드하고 실제 동작을 확인한 뒤 테스트를 돌리지 않았다고 밝힙니다. 작업 중에는 가장 좁은 검사로 반복하고, 전체 테스트나 매트릭스는 끝에 한 번만 돌리며, 영향을 주는 변경 뒤에만 다시 돌립니다. 설치·업데이트·동기화는 각 클라이언트가 평소 진입점으로 실제로 불러오는 것을 확인하고, 설치 상태와 관찰한 동작을 나눠 보고합니다. 끝내기 전에 받는 사람의 눈으로 결과물을 다시 봅니다.
+**품질과 검증.** 가장 단순한 기존 방법을 고르고, 실패는 분명히 드러내며, 범위 밖의 문제는 범위를 넓히지 말고 보고합니다. 수정하기 전에 문제를 재현하거나 기준선을 측정하고, 검사를 약화하지 않은 채 근본 원인을 고친 뒤 변화를 증명하며, 확인하지 못한 주장은 가설로 표시합니다. 테스트는 요청받은 것만 돌리고, 그 밖에는 빌드하고 실제 동작을 확인한 뒤 테스트를 돌리지 않았다고 밝힙니다. 작업 중에는 가장 좁은 검사로 반복하고, 전체 테스트나 매트릭스는 끝에 한 번만 돌리며, 영향을 주는 변경 뒤에만 다시 돌립니다.
 
-**위임과 답변.** 기본은 직접 구현합니다. 조각이 독립적이거나 독립 리뷰가 준비·검증 비용보다 이득일 때만 맡기고, 먼저 `~/.agents/rules/rules.md`와 `call-agent`를 읽습니다. 첫 문장에서 답하고, 작업을 건너뛴 사람도 읽을 수 있게 도메인 용어로 자연스럽고 온전한 문장을 씁니다. 바뀐 것, 해야 할 일, 경고만 씁니다. 요청받은 결과물은 그것만 돌려주고, 질문은 한 번에 하나만 합니다.
+**위임과 답변.** 기본은 직접 구현합니다. 병렬 격리나 독립 리뷰가 준비·검증 비용보다 이득일 때만 맡기고, 먼저 `~/.agents/rules/rules.md`와 `call-agent`를 읽습니다. 간결한 `wait-what` 방식으로 답합니다. 답을 먼저 제시하고, 작업을 건너뛴 독자에게 필요한 최소 맥락만 덧붙이며, 진행 단계가 아니라 결과, 빈틈, 필요한 조치, 경고를 보고합니다. 한 문장에 한 가지 생각만 담아 짧은 능동문(ASD-STE100 쉬운 표현, 온전한 문법)으로 쓰고, `GLOSSARY.md`나 코드의 프로젝트 용어를 사용합니다. 요청받은 결과물은 그것만 돌려줍니다.
 
 **필요할 때 읽는 문서.**
-- 모델 배정과 이 PC의 제약: `~/.agents/rules/rules.md`
+- 모델 배정, 이 PC의 제약, 설치·동기화 확인: `~/.agents/rules/rules.md`
 - 앱·웹 UI나 게임 디자인: 프로젝트의 `DESIGN.md`·`GAME_DESIGN.md`, 없으면 `~/.agents/rules/DESIGN.md`·`~/.agents/rules/GAME_DESIGN.md`
-- 랜딩 페이지: 쓸 수 있으면 `design-taste-frontend`(Codex에서는 `taste-skill:design-taste-frontend`)를 기본으로 씁니다. 기존 자산, 디자인 시스템, 승인된 내용은 지키고, 그 키트와 마무리 관문은 프로젝트와 요청에 맞을 때만 씁니다. 아니면 프로젝트 디자인 지침을 따르고 쓸 수 있는 도구로 확인합니다.
+- 랜딩 페이지: 쓸 수 있으면 `design-taste-frontend`(Codex에서는 `taste-skill:design-taste-frontend`)를 사용하며 기존 자산과 디자인 시스템을 지킵니다.
 - AI나 확률적 기능의 평가: `~/.agents/rules/EVAL.md`
-- 점수 올리기 반복, 장애의 육하원칙 보고나 코드 원인 설명: 맞는 스킬(`quality-loop`, `sql-walkthrough`)을 불러옵니다.
+- 점수 올리기 반복이나 장애·코드 원인 설명: 맞는 스킬(`quality-loop`, `sql-walkthrough`)을 불러옵니다.

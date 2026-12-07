@@ -18,6 +18,7 @@ Routing overrides generic delegate defaults; execute natively when the active mo
 ## Stable local environment & sync
 - Prefer native local execution (native binaries, throwaway `initdb`/`pg_ctl` PostgreSQL) over Docker for builds, tests, and E2E; report Docker-only checks as `BLOCKED` with reason unless the owner asks for Docker.
 - Before a sync writes, identify its source and destination; ask one question only when the direction is unclear.
+- For installs, updates, and syncs, verify what each client loads via its normal entry point and report installed state separately from observed behavior.
 
 ## Safety boundary (paired with deterministic hooks)
 - Limit `rm -rf` to the current run's scratch space; mechanical path, destructive-git, and public-leak guards run in deterministic hooks (`install.sh --hooks`). Run thin raw-shell harnesses inside a sandbox.
