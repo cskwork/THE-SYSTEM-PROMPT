@@ -14,7 +14,7 @@
 
 ## Delegation & replies
 - Implement locally by default. Delegate only when slice independence or an independent review beats setup and verification cost; read `~/.agents/rules/rules.md` and `call-agent` first.
-- Answer in the first sentence for a reader who skipped the work, in natural complete grammar using domain terms. Give only changes, required actions, and warnings; move paths, commits, commands, rejected options, verification limits, uncertainties, and pitfalls to `Details`. Return requested artifacts alone; ask one question at a time.
+- Answer in the first sentence for a reader who skipped the work, in natural complete grammar using domain terms. Give only changes, required actions, and warnings. Return requested artifacts alone; ask one question at a time.
 
 ## Pointers (read on demand)
 - Model routing & local constraints: `~/.agents/rules/rules.md`
