@@ -18,7 +18,6 @@
 
 ## Pointers (read on demand)
 - Model routing, local constraints, & install/sync checks: `~/.agents/rules/rules.md`
-- App/web UI or game design: project `DESIGN.md` / `GAME_DESIGN.md`, else `~/.agents/rules/DESIGN.md` / `~/.agents/rules/GAME_DESIGN.md`
+- Domain rules (UI/UX, game design, AI eval, git/PR workflow, or custom domains): check project-local files first (`DESIGN.md`, `GAME_DESIGN.md`, etc.), else `~/.agents/rules/domains/README.md` for the matching file.
 - Landing pages: use `design-taste-frontend` (Codex: `taste-skill:design-taste-frontend`) when available, preserving existing assets and design systems.
-- Evaluating AI or probabilistic features: `~/.agents/rules/EVAL.md`
 - Score-raising loops or incident/code-cause walkthroughs: load the matching skill (`quality-loop`, `sql-walkthrough`).

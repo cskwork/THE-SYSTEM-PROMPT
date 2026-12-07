@@ -15,11 +15,15 @@ The previous contract is preserved unchanged in [the seven-step archive](archive
 Back up existing files before running these commands, including `~/.agents/AGENTS.md` and `~/.agents/rules/rules.md`. The commands overwrite the canonical file and replace the listed links. Keep only the agents you use.
 
 ```bash
-mkdir -p ~/.agents/rules ~/.claude ~/.codex ~/.gemini ~/.config/opencode ~/.pi/agent
+mkdir -p ~/.agents/rules/domains ~/.claude ~/.codex ~/.gemini ~/.config/opencode ~/.pi/agent
 curl -fsSL https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/AGENTS.md \
   -o ~/.agents/AGENTS.md
 curl -fsSL https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/rules/rules.md \
   -o ~/.agents/rules/rules.md
+for f in README.md design.md game-design.md eval.md git-workflow.md; do
+  curl -fsSL "https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/rules/domains/$f" \
+    -o "$HOME/.agents/rules/domains/$f"
+done
 
 ln -sfn ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
 ln -sfn ~/.agents/AGENTS.md ~/.codex/AGENTS.md
@@ -30,7 +34,10 @@ ln -sfn ~/.agents/AGENTS.md ~/.pi/agent/AGENTS.md
 
 Gemini CLI reads `GEMINI.md`. On Windows, symlinks require Developer Mode or an administrator terminal. If you copy the file instead, update each copy when the contract changes.
 
-Repository instructions and `~/.agents/rules/rules.md`, when present, provide project and domain guidance. The contract points to `rules.md`, `DESIGN.md`, `GAME_DESIGN.md`, and `EVAL.md` under `~/.agents/rules/` and agents read them on demand; nothing is imported at session start. Keep rules that only one PC needs in that PC's `rules.md`, not in `AGENTS.md`.
+Repository instructions always take precedence. The contract points on demand to two rule layers, so nothing is imported at session start:
+
+- `~/.agents/rules/rules.md` holds machine-local rules (model routing, local environment limits, sync checks).
+- `~/.agents/rules/domains/README.md` indexes domain-specific rule files under `~/.agents/rules/domains/` (ships with `design.md`, `game-design.md`, `eval.md`, and `git-workflow.md`). Add any domain your team needs (for example `backend.md`, `mobile.md`, `security.md`, or custom PR merge and branch rules in `git-workflow.md`) and list it in `domains/README.md` without editing `AGENTS.md`.
 
 ## Landing page
 
@@ -58,7 +65,6 @@ Commit the generated files with the source changes. GitHub Pages serves the site
 
 **필요할 때 읽는 문서.**
 - 모델 배정, 이 PC의 제약, 설치·동기화 확인: `~/.agents/rules/rules.md`
-- 앱·웹 UI나 게임 디자인: 프로젝트의 `DESIGN.md`·`GAME_DESIGN.md`, 없으면 `~/.agents/rules/DESIGN.md`·`~/.agents/rules/GAME_DESIGN.md`
+- 도메인별 규칙(UI·UX, 게임 디자인, AI 평가, Git·PR 워크플로 등): 프로젝트의 규칙 파일(`DESIGN.md`, `GAME_DESIGN.md` 등)을 먼저 확인하고, 없으면 `~/.agents/rules/domains/README.md`에서 맞는 파일을 불러옵니다.
 - 랜딩 페이지: 쓸 수 있으면 `design-taste-frontend`(Codex에서는 `taste-skill:design-taste-frontend`)를 사용하며 기존 자산과 디자인 시스템을 지킵니다.
-- AI나 확률적 기능의 평가: `~/.agents/rules/EVAL.md`
 - 점수 올리기 반복이나 장애·코드 원인 설명: 맞는 스킬(`quality-loop`, `sql-walkthrough`)을 불러옵니다.

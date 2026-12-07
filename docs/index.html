@@ -30,7 +30,7 @@
 <h3>Delegation &amp; replies</h3>
 <ul><li>Implement locally by default. Delegate only when parallel isolation or independent review beats setup and verification cost; read `~/.agents/rules/rules.md` and `call-agent` first.</li><li>Reply in succinct wait-what style: lead with the answer, give minimal context for a reader who skipped the work, and report outcomes, gaps, actions, and warnings, not steps. Write short active sentences (one idea each, ASD-STE100 plain language, complete grammar) using project terms (`GLOSSARY.md` or code). Return requested artifacts alone.</li></ul>
 <h3>Pointers (read on demand)</h3>
-<ul><li>Model routing, local constraints, &amp; install/sync checks: `~/.agents/rules/rules.md`</li><li>App/web UI or game design: project `DESIGN.md` / `GAME_DESIGN.md`, else `~/.agents/rules/DESIGN.md` / `~/.agents/rules/GAME_DESIGN.md`</li><li>Landing pages: use `design-taste-frontend` (Codex: `taste-skill:design-taste-frontend`) when available, preserving existing assets and design systems.</li><li>Evaluating AI or probabilistic features: `~/.agents/rules/EVAL.md`</li><li>Score-raising loops or incident/code-cause walkthroughs: load the matching skill (`quality-loop`, `sql-walkthrough`).</li></ul></div><a href="AGENTS.md" download>Download AGENTS.md</a></div></div></section>
+<ul><li>Model routing, local constraints, &amp; install/sync checks: `~/.agents/rules/rules.md`</li><li>Domain rules (UI/UX, game design, AI eval, git/PR workflow, or custom domains): check project-local files first (`DESIGN.md`, `GAME_DESIGN.md`, etc.), else `~/.agents/rules/domains/README.md` for the matching file.</li><li>Landing pages: use `design-taste-frontend` (Codex: `taste-skill:design-taste-frontend`) when available, preserving existing assets and design systems.</li><li>Score-raising loops or incident/code-cause walkthroughs: load the matching skill (`quality-loop`, `sql-walkthrough`).</li></ul></div><a href="AGENTS.md" download>Download AGENTS.md</a></div></div></section>
 <section id="install" class="sheet"><div class="grid">
   <h2>Install</h2>
   <div>
@@ -106,9 +106,8 @@ ln -sfn ~/.agents/AGENTS.md ~/.pi/agent/AGENTS.md</code></pre>
 
 ## Pointers (read on demand)
 - Model routing, local constraints, & install/sync checks: `~/.agents/rules/rules.md`
-- App/web UI or game design: project `DESIGN.md` / `GAME_DESIGN.md`, else `~/.agents/rules/DESIGN.md` / `~/.agents/rules/GAME_DESIGN.md`
+- Domain rules (UI/UX, game design, AI eval, git/PR workflow, or custom domains): check project-local files first (`DESIGN.md`, `GAME_DESIGN.md`, etc.), else `~/.agents/rules/domains/README.md` for the matching file.
 - Landing pages: use `design-taste-frontend` (Codex: `taste-skill:design-taste-frontend`) when available, preserving existing assets and design systems.
-- Evaluating AI or probabilistic features: `~/.agents/rules/EVAL.md`
 - Score-raising loops or incident/code-cause walkthroughs: load the matching skill (`quality-loop`, `sql-walkthrough`).
 </script>
 <script>window.COPY_MSG={"agents-md":"AGENTS.md copied","install-block":"Install block copied"};window.CFG={"gemini":"# Gemini CLI reads GEMINI.md","wincopy":"# Windows: copy instead of link; rerun after each update"};</script><script src="app.js"></script></body></html>
