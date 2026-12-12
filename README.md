@@ -67,4 +67,4 @@ Commit the generated files with the source changes. GitHub Pages serves the site
 - 모델 배정, 이 PC의 제약, 설치·동기화 확인: `~/.agents/rules/rules.md`
 - 도메인별 규칙(UI·UX, 게임 디자인, AI 평가, Git·PR 워크플로 등): 프로젝트의 규칙 파일(`DESIGN.md`, `GAME_DESIGN.md` 등)을 먼저 확인하고, 없으면 `~/.agents/rules/domains/README.md`에서 맞는 파일을 불러옵니다.
 - 랜딩 페이지: 쓸 수 있으면 `design-taste-frontend`(Codex에서는 `taste-skill:design-taste-frontend`)를 사용하며 기존 자산과 디자인 시스템을 지킵니다.
-- 점수 올리기 반복이나 장애·코드 원인 설명: 맞는 스킬(`quality-loop`, `sql-walkthrough`)을 불러옵니다.
+- 제품 품질을 개선할 때는 `quality-loop`를 사용합니다. 정확도 개선이 목표라면 [평가 규칙](rules/domains/eval.md)을 따르고, 개선이 정체되면 구조 변경을 포함해 다른 접근법을 직접 검증합니다. 장애나 코드의 원인을 설명할 때는 `sql-walkthrough`를 사용합니다.
