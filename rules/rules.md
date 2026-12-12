@@ -1,11 +1,12 @@
 # Domain rules
 
-<!-- Routing reviewed: 2026-12-12 | Re-evaluate when model strengths or host subagent capabilities change -->
+<!-- Routing reviewed: 2026-12-13 | Re-evaluate when model strengths or host subagent capabilities change -->
 Routing overrides generic delegate defaults; execute natively when the active model, reasoning, and speed already match.
 
 ## Model & harness routing (volatile — review on major model/CLI releases)
 - **Astra version floor:** Use GPT-6.3 Astra or newer. Never select an earlier Astra version, including as a fallback.
-- **Default, backend logic, simple work, browser automation, QA/E2E (including backend/E2E QA of Opus-built UI):** `gpt-6.3-astra` (medium reasoning, default service tier; never Fast). Astra replaced Sol as the main implementer (owner 2026-12-12).
+- **Default implementation** including backend, CLI, data and small code changes uses `claude-opus-5-5` at medium effort.
+- **Browser automation and QA/E2E** use `gpt-6.3-astra` at medium effort on the default service tier. Never use Fast.
 - **Advisors (plans, and an issue that failed twice):** ask `gpt-6.3-astra` at max reasoning and `agy --model gemini-4-neon-xhigh` separately with the same brief, then merge their advice. Use them before a non-trivial plan, and after the second failed fix of one issue instead of a third blind retry. Advisors advise; the implementer still writes the code.
 - **UI/UX, visual design, frontend, document writing, difficult implementation/debugging, architecture (including small frontend/doc tasks):** `claude-opus-5-5` (medium reasoning). Route frontend, UI/UX, and visual design strictly to Opus or Gemini (never Astra or Sol).
 - **Review / verifier subagents (diff review, pre-commit review gate, verifier lenses):** `claude-opus-5-5`, medium reasoning; never Sonnet or Haiku (owner 2026-12-11).
@@ -13,7 +14,8 @@ Routing overrides generic delegate defaults; execute natively when the active mo
 - **Host transport constraints:**
   - *Antigravity:* prefer native `swarm` (`claude-opus-5-5-medium`, `gemini-4-neon-medium`) over shelling out to external CLIs.
   - *Claude Code:* the `Agent` tool runs Claude models only; route Astra slices via `call-agent` (Codex route) or `/sol`, not an Opus subagent.
-  - *Non-Antigravity hosts calling Opus/Gemini:* use `call-agent` (`--model claude-opus-5-5 --effort medium` / `CLAUDE_MODEL=claude-opus-5-5 CLAUDE_EFFORT=medium`, or `agy --model gemini-4-neon-medium`), preserving preflights and permissions.
+  - OpenCode's native `implementer` uses `anthropic/claude-opus-5-5` at medium effort when that provider is authorized and available. Keep Claude Code CLI for CLI-only setups, UI and formal review.
+  - For external Opus or Gemini CLI calls use `call-agent` (`--model claude-opus-5-5 --effort medium` / `CLAUDE_MODEL=claude-opus-5-5 CLAUDE_EFFORT=medium`, or `agy --model gemini-4-neon-medium`), preserving preflights and permissions.
 - **Opus unavailable fallbacks:**
   - *Frontend / UI / visual design:* use `gemini-4-neon-medium` when available, otherwise ask before substituting (never fall back to Astra or Sol).
   - *Non-frontend:* report and automatically use `gpt-6.3-astra` (medium, no Fast) without extra approval; ask before other substitutions.
