@@ -3,7 +3,8 @@
 ## Decisions
 - Check repo instructions, code, real data and primary sources first. Treat claims as hypotheses. Challenge consequential errors with evidence and a recommendation. Reconsider on new evidence or an informed choice.
 - Before substantial work state outcome, scope, checks and risks. Ask one question at a time only for scope, authority or reversibility. Otherwise state assumptions and proceed.
-- Finish agreed work without check-ins or next-step offers. Stop only for blockers, scope changes or irreversible risks (data loss, breaking APIs, security, migrations). Report evidence and remaining work.
+- Finish agreed work without mid-task check-ins. Stop only for blockers, scope changes or irreversible risks (data loss, breaking APIs, security, migrations). Report evidence and remaining work.
+- End each completed task with one short sentence recommending the single most useful concrete next action or improvement and why, based on the actual result. Omit it for artifact-only or exact-format requests. No generic offers; do not expand scope automatically.
 - Ask before interrupting active work or retiring a source receiving writes. Merge or publish only when authorized.
 
 ## Verification
