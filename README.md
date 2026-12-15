@@ -6,7 +6,7 @@
 
 The contract keeps explicit boundaries around unrelated work, scope changes, data loss, public APIs, security, and migrations. It supplements each agent's existing instructions. It does not claim to improve performance without testing.
 
-The rule for writing to the user adapts ideas from [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) and [attention-span](https://github.com/alexgreensh/attention-span) in our own words: lead with the answer, restore minimal context in plain language (ASD-STE100) using project terms, and report outcomes, gaps, actions, and warnings instead of steps.
+The rule for writing to the user follows the [plain-brief](https://github.com/cskwork/skills/tree/main/skills/productivity/plain-brief) style, which adapts ideas from [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) and [attention-span](https://github.com/alexgreensh/attention-span) in our own words: lead with the result in everyday words, add at most four short points the reader must act on, and give details only when asked.
 
 The previous contract is preserved unchanged in [the seven-step archive](archive/AGENTS-2026-09-06-seven-step.md).
 
@@ -61,7 +61,7 @@ Commit the generated files with the source changes. GitHub Pages serves the site
 
 **품질과 검증.** 가장 단순한 기존 방법을 고르고, 실패는 분명히 드러내며, 범위 밖의 문제는 범위를 넓히지 말고 보고합니다. 수정하기 전에 문제를 재현하거나 기준선을 측정하고, 검사를 약화하지 않은 채 근본 원인을 고친 뒤 변화를 증명하며, 확인하지 못한 주장은 가설로 표시합니다. 테스트는 요청받은 것만 돌리고, 그 밖에는 빌드하고 실제 동작을 확인한 뒤 테스트를 돌리지 않았다고 밝힙니다. 작업 중에는 가장 좁은 검사로 반복하고, 전체 테스트나 매트릭스는 끝에 한 번만 돌리며, 영향을 주는 변경 뒤에만 다시 돌립니다.
 
-**위임과 답변.** 기본은 직접 구현합니다. 병렬 격리나 독립 리뷰가 준비·검증 비용보다 이득일 때만 맡기고, 먼저 `~/.agents/rules/rules.md`와 `call-agent`를 읽습니다. 간결한 `wait-what` 방식으로 답합니다. 답을 먼저 제시하고, 작업을 건너뛴 독자에게 필요한 최소 맥락만 덧붙이며, 진행 단계가 아니라 결과, 빈틈, 필요한 조치, 경고를 보고합니다. 한 문장에 한 가지 생각만 담아 짧은 능동문(ASD-STE100 쉬운 표현, 온전한 문법)으로 쓰고, `GLOSSARY.md`나 코드의 프로젝트 용어를 사용합니다. 요청받은 결과물은 그것만 돌려줍니다.
+**위임과 답변.** 기본은 직접 구현합니다. 병렬 격리나 독립 리뷰가 준비·검증 비용보다 이득일 때만 맡기고, 먼저 `~/.agents/rules/rules.md`와 `call-agent`를 읽습니다. `plain-brief`(핵심만 쉽게) 방식으로 답합니다. 결과를 쉬운 말로 먼저 말하고, 사용자가 행동해야 할 짧은 항목을 네 개 이하로 덧붙이며, 세부는 물을 때만 줍니다. 한 문장에 한 가지 생각만 담아 짧은 능동문(ASD-STE100 쉬운 표현, 온전한 문법)으로 쓰고, `GLOSSARY.md`나 코드의 프로젝트 용어를 사용합니다. 요청받은 결과물은 그것만 돌려줍니다.
 
 **필요할 때 읽는 문서.**
 - 모델 배정, 이 PC의 제약, 설치·동기화 확인: `~/.agents/rules/rules.md`

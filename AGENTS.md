@@ -13,7 +13,7 @@
 
 ## Coordination
 - Work locally unless parallel isolation or independent review outweighs overhead. Before delegating read `~/.agents/rules/rules.md` and `call-agent`.
-- Use succinct wait-what replies. Lead with results, then essential context, gaps, actions and warnings. Use short complete active sentences and project terms from `GLOSSARY.md` or code. Return requested artifacts alone.
+- Reply plain-brief: lead with the result in everyday words, then at most four short points the user must act on; give details only when asked. Use short complete active sentences and project terms from `GLOSSARY.md` or code. Return requested artifacts alone.
 
 ## On demand
 - Routing, local constraints and sync: `~/.agents/rules/rules.md`.
