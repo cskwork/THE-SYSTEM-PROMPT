@@ -12,7 +12,7 @@
       var d = i - cur;
       s.dataset.dist = Math.abs(d);
       s.classList.toggle('passed', d < 0);
-      s.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+      s.inert = i !== cur && !body.classList.contains('flat');
     });
     world.style.setProperty('--cur', cur);
     dots.forEach(function (b, i) { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
@@ -37,8 +37,18 @@
     busy = true; setTimeout(function () { busy = false; }, reduced ? 50 : 750);
     if (focus !== false) setTimeout(function () { stations[cur].querySelector('h2').setAttribute('tabindex', '-1'); stations[cur].querySelector('h2').focus({ preventScroll: true }); }, reduced ? 0 : 400);
   }
-  prev.addEventListener('click', function () { go(cur - 1); });
-  next.addEventListener('click', function () { go(cur + 1); });
+  // a tall station scrolls its own text first; only then does the reader move on
+  function hasMore(s, down) {
+    return down ? s.scrollTop + s.clientHeight < s.scrollHeight - 1 : s.scrollTop > 0;
+  }
+  function step(down) {
+    var s = stations[cur];
+    if (busy) return;
+    if (hasMore(s, down)) s.scrollBy({ top: (down ? .8 : -.8) * s.clientHeight, behavior: reduced ? 'auto' : 'smooth' });
+    else go(cur + (down ? 1 : -1));
+  }
+  prev.addEventListener('click', function () { step(false); });
+  next.addEventListener('click', function () { step(true); });
   dots.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
 
   world.addEventListener('click', function (e) {
@@ -52,30 +62,28 @@
   document.addEventListener('keydown', function (e) {
     if (body.classList.contains('flat')) return;
     var t = e.target; if (t && t.matches && t.matches('input,textarea,button,a') && e.key === ' ') return;
-    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'j') { e.preventDefault(); go(cur + 1); }
-    else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'k') { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'j') { e.preventDefault(); step(true); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'k') { e.preventDefault(); step(false); }
     else if (e.key === 'Home') { e.preventDefault(); go(0); }
     else if (e.key === 'End') { e.preventDefault(); go(LAST); }
   });
   var acc = 0, wheelT;
   document.addEventListener('wheel', function (e) {
     if (body.classList.contains('flat')) return;
-    var s = stations[cur];
-    // let a tall station scroll its own overflow first
-    if (s.scrollHeight > s.clientHeight) {
-      var atTop = s.scrollTop <= 0, atEnd = s.scrollTop + s.clientHeight >= s.scrollHeight - 1;
-      if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atTop)) return;
-    }
+    if (hasMore(stations[cur], e.deltaY > 0)) return;
     e.preventDefault();
     acc += e.deltaY; clearTimeout(wheelT); wheelT = setTimeout(function () { acc = 0; }, 200);
     if (Math.abs(acc) > 60) { go(cur + (acc > 0 ? 1 : -1)); acc = 0; }
   }, { passive: false });
-  var ty = null;
-  document.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+  var ty = null, moreDown = false, moreUp = false;
+  document.addEventListener('touchstart', function (e) {
+    ty = e.touches[0].clientY;
+    moreDown = hasMore(stations[cur], true); moreUp = hasMore(stations[cur], false);
+  }, { passive: true });
   document.addEventListener('touchend', function (e) {
     if (ty === null || body.classList.contains('flat')) return;
     var dy = ty - e.changedTouches[0].clientY; ty = null;
-    if (Math.abs(dy) > 50) go(cur + (dy > 0 ? 1 : -1));
+    if (Math.abs(dy) > 50 && !(dy > 0 ? moreDown : moreUp)) go(cur + (dy > 0 ? 1 : -1));
   }, { passive: true });
 
   // pointer parallax, off for touch and reduced motion
@@ -92,7 +100,7 @@
     body.classList.toggle('flat', on);
     flatBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     flatBtn.textContent = on ? 'Corridor view' : 'Flat view';
-    stations.forEach(function (s) { if (on) { s.removeAttribute('aria-hidden'); } });
+    stations.forEach(function (s) { if (on) s.inert = false; });
     if (!on) paint();
     try { localStorage.setItem('level-flat', on ? '1' : '0'); } catch (e) {}
   }

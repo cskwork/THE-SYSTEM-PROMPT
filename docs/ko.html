@@ -3,89 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>THE-SYSTEM-PROMPT · 의도, 결과, 경계</title>
-<meta name="description" content="코딩 에이전트가 함께 읽는 AGENTS.md입니다. 원하는 결과와 경계를 정하고, 실행 방법은 에이전트가 판단합니다.">
+<title>THE-SYSTEM-PROMPT · 모든 코딩 에이전트가 함께 읽는 AGENTS.md</title>
+<meta name="description" content="Claude Code, Codex, Gemini CLI, OpenCode, pi가 함께 읽는 짧은 AGENTS.md입니다. 규칙마다 한국어 번역이 있고, 실제 시험 기록과 기존 파일을 보관하는 설치 스크립트를 제공합니다.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101216">
 <meta property="og:type" content="website">
-<meta property="og:title" content="THE-SYSTEM-PROMPT">
-<meta property="og:description" content="코딩 에이전트가 함께 읽는 AGENTS.md입니다. 원하는 결과와 경계를 정하고, 실행 방법은 에이전트가 판단합니다.">
+<meta property="og:site_name" content="THE-SYSTEM-PROMPT">
+<meta property="og:title" content="THE-SYSTEM-PROMPT · 모든 코딩 에이전트가 함께 읽는 AGENTS.md">
+<meta property="og:description" content="Claude Code, Codex, Gemini CLI, OpenCode, pi가 함께 읽는 짧은 AGENTS.md입니다. 규칙마다 한국어 번역이 있고, 실제 시험 기록과 기존 파일을 보관하는 설치 스크립트를 제공합니다.">
 <meta property="og:url" content="https://cskwork.github.io/THE-SYSTEM-PROMPT/ko.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cskwork.github.io/THE-SYSTEM-PROMPT/og-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="THE-SYSTEM-PROMPT. 모든 코딩 에이전트가 함께 읽는 AGENTS.md 하나.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/ko.html">
 <link rel="alternate" hreflang="en" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/">
 <link rel="alternate" hreflang="ko" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/ko.html">
+<link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315171c'/><path d='M10 7v18M16 7v18' stroke='%23fbfaf7' stroke-width='2'/><path d='M7 16h18' stroke='%23c0392b' stroke-width='2'/></svg>">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=de541a77">
+<link rel="stylesheet" href="installer.css?v=de541a77">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="sheet">
-<nav class="lang" aria-label="Language and appearance"><a href="index.html">EN</a><a href="#install">설치</a><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a><button class="theme" hidden data-labels="다크|라이트">Theme</button></nav>
-<h1>의도를 이해하고,<br>결과에 합의합니다.</h1><p class="lede">코딩 에이전트가 함께 읽는 AGENTS.md입니다. 원하는 결과와 경계를 정하고, 실행 방법은 에이전트가 판단합니다.</p>
-<div class="acts"><button class="btn" data-copy="agents-md">AGENTS.md 복사</button><a href="#contract">프롬프트 읽기</a></div><span class="status" role="status" aria-live="polite"></span>
-</header><main>
-<section class="sheet"><div class="grid"><h2>중요한 기준</h2><div class="rows"><div><h3>절차보다 의도</h3><p class="v">사용자가 이루려는 결과를 이해합니다. 맥락으로 모호함을 해소하되, 요청보다 큰 작업을 만들어 내지 않습니다.</p></div><div><h3>합의한 경계 안에서 판단</h3><p class="v">구현 전에 범위에 합의합니다. 이후에는 자율적으로 진행하고, 합의나 위험이 실질적으로 달라지면 다시 확인합니다.</p></div><div><h3>완료 선언 전에 근거 확인</h3><p class="v">관련 코드와 실제 데이터를 확인합니다. 의도한 동작을 검증하고, 아직 확인하지 못한 점을 밝힙니다.</p></div></div></div></section>
-<section class="sheet" id="contract"><div class="grid"><h2>프롬프트 원문</h2><div><p class="lead">운영 지침 전체입니다. 두 언어 페이지 모두 아래 영어 원문을 그대로 복사합니다.</p><div class="contract"><h3>Decisions</h3>
-<ul><li>Check repo instructions, code, real data and primary sources first. Treat claims as hypotheses. Challenge consequential errors with evidence and a recommendation. Reconsider on new evidence or an informed choice.</li><li>Before substantial work state outcome, scope, checks and risks. Ask one question at a time only for scope, authority or reversibility. Otherwise state assumptions and proceed.</li><li>Finish agreed work without mid-task check-ins. Stop only for blockers, scope changes or irreversible risks (data loss, breaking APIs, security, migrations). Report evidence and remaining work.</li><li>End each completed task with one short sentence recommending the single most useful concrete next action or improvement and why, based on the actual result. Omit it for artifact-only or exact-format requests. No generic offers; do not expand scope automatically.</li><li>Ask before interrupting active work or retiring a source receiving writes. Merge or publish only when authorized.</li></ul>
-<h3>Verification</h3>
-<ul><li>Prefer simple existing solutions. Reproduce or measure first. Fix causes, preserve checks, verify the change. Expose failures, uncertainty and unrelated issues without expanding scope.</li><li>Run only requested tests. Otherwise build, observe real behavior and disclose unrun tests. Iterate narrowly. Run full suites once at the end, repeating only after relevant changes.</li></ul>
-<h3>Coordination</h3>
-<ul><li>Work locally unless parallel isolation or independent review outweighs overhead. Before delegating read `~/.agents/rules/rules.md` and `call-agent`.</li><li>Reply plain-brief: lead with the result in everyday words, then at most four short points the user must act on; give details only when asked. Use short complete active sentences and project terms from `GLOSSARY.md` or code. Return requested artifacts alone.</li></ul>
-<h3>On demand</h3>
-<ul><li>Routing, local constraints and sync: `~/.agents/rules/rules.md`.</li><li>Design, games, evaluation, Git and other domains: project rules first, otherwise `~/.agents/rules/domains/README.md`.</li><li>Landing pages: use `design-taste-frontend` (Codex: `taste-skill:design-taste-frontend`) when available. Preserve assets and design systems.</li><li>Use `quality-loop` for product quality. For accuracy, follow eval rules and test different approaches, including architectural changes, when progress stalls. Incident or code-cause walkthrough: `sql-walkthrough`.</li></ul></div><a href="AGENTS.md" download>AGENTS.md 다운로드</a></div></div></section>
-<section id="install" class="sheet"><div class="grid">
-  <h2>설치</h2>
-  <div>
-  <p class="lead">정본 한 벌만 두고, 그 파일을 에이전트마다 설정 디렉터리에 링크한다.</p>
-  <form class="cfg" hidden>
-    <fieldset><legend>쓰는 에이전트</legend>
-      <label><input type="checkbox" name="agent" value="claude" checked> Claude Code</label>
-      <label><input type="checkbox" name="agent" value="codex" checked> Codex CLI</label>
-      <label><input type="checkbox" name="agent" value="gemini" checked> Gemini CLI</label>
-      <label><input type="checkbox" name="agent" value="opencode" checked> OpenCode</label>
-      <label><input type="checkbox" name="agent" value="pi" checked> pi</label>
-      <label><input type="checkbox" name="agent" value="repo"> 레포별 (Cursor, Windsurf, Antigravity)</label>
-    </fieldset>
-    <fieldset><legend>셸</legend>
-      <label><input type="radio" name="shell" value="unix" checked> macOS / Linux</label>
-      <label><input type="radio" name="shell" value="win"> Windows PowerShell</label>
-    </fieldset>
-  </form>
-  <pre id="install-block"><code>mkdir -p ~/.agents
-curl -fsSL <span class="u">https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/AGENTS.md</span> \
-  -o ~/.agents/AGENTS.md
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-ln -sfn ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
-ln -sfn ~/.agents/AGENTS.md ~/.codex/AGENTS.md
-ln -sfn ~/.agents/AGENTS.md ~/.gemini/GEMINI.md            <span class="c"># Gemini CLI는 GEMINI.md를 읽는다</span>
-ln -sfn ~/.agents/AGENTS.md ~/.config/opencode/AGENTS.md
-ln -sfn ~/.agents/AGENTS.md ~/.pi/agent/AGENTS.md</code></pre>
-  <div class="acts">
-    <button type="button" class="btn" data-copy="install-block">설치 블록 복사</button>
+<header class="top"><div class="wrap">
+  <a class="brand" href="ko.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a>
+  <nav class="links" aria-label="페이지와 구역">
+    <a href="#contract">규칙</a>
+    <a href="#examples">실제 사례</a>
+    <a href="#install">설치</a>
+    <a href="evidence-ko.html">검증 기록</a>
+  </nav>
+  <div class="tools">
+    <a href="index.html" hreflang="en" lang="en">English</a>
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a>
+    <button type="button" class="theme" hidden data-labels="어둡게|밝게"></button>
   </div>
-  <span class="status" role="status" aria-live="polite"></span>
-  <div class="verify" hidden>
-    <p class="k">그다음 링크가 전부 풀리는지 확인</p>
-    <pre id="verify-block"><code></code></pre>
-    <div class="acts"><button type="button" class="btn" data-copy="verify-block">확인 명령 복사</button></div>
-    <span class="status" role="status" aria-live="polite"></span>
+</div></header>
+
+<main id="main">
+<div class="hero wrap">
+  <h1>의도를 이해하고, <br>결과에 합의합니다.</h1>
+  <div>
+    <p class="lede">Claude Code, Codex, Gemini CLI, OpenCode, pi가 함께 읽는 AGENTS.md 하나입니다. 결과, 한계, 증명 방법을 정해 두고 실행 방법은 에이전트가 고릅니다.</p>
+    <div class="acts">
+      <button type="button" class="btn" data-copy="agents-md">AGENTS.md 복사</button>
+      <a class="btn line" href="#install">백업하고 설치하기</a>
+    </div>
+    <p class="status" role="status" aria-live="polite"></p>
+    <ul class="reads" aria-label="에이전트마다 공유 파일을 찾는 위치">
+      <li><span>Claude Code</span><code>~/.claude/CLAUDE.md</code></li>
+      <li><span>Codex CLI</span><code>~/.codex/AGENTS.md</code></li>
+      <li><span>Gemini CLI</span><code>~/.gemini/GEMINI.md</code></li>
+      <li><span>OpenCode</span><code>~/.config/opencode/AGENTS.md</code></li>
+      <li><span>pi</span><code>~/.pi/agent/AGENTS.md</code></li>
+    </ul>
   </div>
-  <table>
-    <caption>에이전트별 로드 경로</caption>
-    <thead><tr><th scope="col">에이전트</th><th scope="col">읽는 경로</th></tr></thead>
-    <tbody>
-        <tr><td>Claude Code</td><td><code>~/.claude/CLAUDE.md</code></td></tr>
-        <tr><td>Codex CLI</td><td><code>~/.codex/AGENTS.md</code></td></tr>
-        <tr><td>Gemini CLI</td><td><code>~/.gemini/GEMINI.md</code></td></tr>
-        <tr><td>OpenCode</td><td><code>~/.config/opencode/AGENTS.md</code></td></tr>
-        <tr><td>pi</td><td><code>~/.pi/agent/AGENTS.md</code></td></tr>
-    </tbody>
-  </table>
-  <p class="caveat"><b>실행하기 전에</b>대상이 심링크가 아니라 일반 파일이면 먼저 타임스탬프 백업으로 옮긴다. 설치하지 않은 에이전트의 디렉터리는 건너뛴다. Windows에서 심링크를 만들려면 개발자 모드나 관리자 터미널이 필요하다. 여의치 않으면 복사해서 쓰되, 사본은 시간이 지나면 원본과 어긋난다는 점을 감안한다.</p>
+  <a class="sheet" href="#contract">
+    <span class="sr">AGENTS.md의 규칙 13개 모두 읽기.</span>
+    <span class="bar"><span>~/.agents/AGENTS.md</span><span>328단어</span></span>
+    <span class="paper" aria-hidden="true"><p class="h">## Decisions</p><p>- Check repo instructions, code, real data and primary sources first.</p><p>- Before substantial work state outcome, scope, checks and risks.</p>
+<p class="h">## Verification</p><p>- Prefer simple existing solutions.</p><p>- Run only requested tests.</p>
+<p class="h">## Coordination</p><p>- Work locally unless parallel isolation or independent review outweighs overhead.</p><p>- Reply plain-brief</p>
+<p class="h">## On demand</p><p>- Routing, local constraints and sync</p><p>- Design, games, evaluation, Git and other domains</p></span>
+  </a>
+</div>
+
+<section id="habits"><div class="wrap">
+  <h2>에이전트에게 요구하는 것</h2>
+  <div class="thirds">
+    <div><h3>절차보다 의도</h3><p>사용자가 무엇을 이루려는지 먼저 파악합니다. 모호한 점은 저장소에서 확인하고, 요청을 더 큰 작업으로 키우지 않습니다.</p><a href="#decisions">판단 규칙 보기</a></div>
+    <div><h3>합의한 범위 안에서 판단</h3><p>범위에 합의하면 중간에 묻지 않고 끝까지 진행합니다. 범위가 바뀌거나 되돌릴 수 없는 단계가 나오면 다시 확인합니다.</p><a href="#decisions-3">멈추는 조건 보기</a></div>
+    <div><h3>완료라고 말하기 전에 근거</h3><p>코드와 실제 데이터를 확인합니다. 바꾼 내용이 동작한다는 사실을 보이고, 아직 모르는 점을 밝힙니다.</p><a href="#verification">검증 규칙 보기</a></div>
   </div>
 </div></section>
 
+<section id="contract"><div class="wrap">
+  <div class="intro"><h2>규칙 13개와 한국어 번역</h2><p>규칙마다 파일 원문을 그대로 싣고, 이해를 돕는 한국어 번역을 붙였습니다. 복사 버튼은 영어 원문만 복사합니다. 원문과 번역의 뜻이 다르면 원문을 따릅니다.</p></div>
+  <div class="contract">
+<section class="part" aria-labelledby="decisions"><h3 id="decisions" lang="en">Decisions</h3><p class="why">판단: 언제 진행하고, 묻고, 멈추는지 정합니다.</p><ol><li id="decisions-1"><a class="num" href="#decisions-1" aria-label="규칙 링크: Decisions 1">1</a><p class="rule" lang="en">Check repo instructions, code, real data and primary sources first. Treat claims as hypotheses. Challenge consequential errors with evidence and a recommendation. Reconsider on new evidence or an informed choice.</p><p class="note"><span class="k">번역</span>저장소 지침, 코드, 실제 데이터, 1차 출처를 먼저 확인합니다. 모든 주장은 가설로 다룹니다. 결과에 영향을 주는 오류에는 근거와 권고를 들어 반론합니다. 새 근거가 나오거나 사용자가 충분히 알고 결정하면 판단을 다시 검토합니다.</p></li><li id="decisions-2"><a class="num" href="#decisions-2" aria-label="규칙 링크: Decisions 2">2</a><p class="rule" lang="en">Before substantial work state outcome, scope, checks and risks. Ask one question at a time only for scope, authority or reversibility. Otherwise state assumptions and proceed.</p><p class="note"><span class="k">번역</span>규모가 있는 작업을 시작하기 전에 결과, 범위, 확인 방법, 위험을 밝힙니다. 범위, 권한, 되돌릴 수 있는지에 관한 것만 한 번에 하나씩 질문합니다. 그 밖에는 가정을 밝히고 진행합니다.</p></li><li id="decisions-3"><a class="num" href="#decisions-3" aria-label="규칙 링크: Decisions 3">3</a><p class="rule" lang="en">Finish agreed work without mid-task check-ins. Stop only for blockers, scope changes or irreversible risks (data loss, breaking APIs, security, migrations). Report evidence and remaining work.</p><p class="note"><span class="k">번역</span>합의한 작업은 도중에 확인을 구하지 않고 끝까지 마칩니다. 작업이 막혔거나, 범위가 바뀌었거나, 되돌리기 어려운 위험(데이터 손실, 호환성이 깨지는 API 변경, 보안, 마이그레이션)이 있을 때만 멈춥니다. 근거와 남은 일을 보고합니다.</p></li><li id="decisions-4"><a class="num" href="#decisions-4" aria-label="규칙 링크: Decisions 4">4</a><p class="rule" lang="en">End each completed task with one short sentence recommending the single most useful concrete next action or improvement and why, based on the actual result. Omit it for artifact-only or exact-format requests. No generic offers; do not expand scope automatically.</p><p class="note"><span class="k">번역</span>작업을 마칠 때마다 가장 유용하고 구체적인 다음 행동이나 개선 하나와 그 이유를, 실제 결과를 바탕으로 짧은 한 문장으로 권합니다. 결과물만 요청했거나 정확한 형식을 지정한 요청에서는 생략합니다. 막연한 제안을 하지 않고, 범위를 스스로 넓히지 않습니다.</p></li><li id="decisions-5"><a class="num" href="#decisions-5" aria-label="규칙 링크: Decisions 5">5</a><p class="rule" lang="en">Ask before interrupting active work or retiring a source receiving writes. Merge or publish only when authorized.</p><p class="note"><span class="k">번역</span>실행 중인 작업을 중단하거나, 아직 쓰기가 들어오는 원본을 폐기하기 전에는 먼저 묻습니다. 병합과 공개는 승인을 받았을 때만 합니다.</p></li></ol></section>
+<section class="part" aria-labelledby="verification"><h3 id="verification" lang="en">Verification</h3><p class="why">검증: 무엇을 확인해야 완료인지 정합니다.</p><ol><li id="verification-1"><a class="num" href="#verification-1" aria-label="규칙 링크: Verification 1">1</a><p class="rule" lang="en">Prefer simple existing solutions. Reproduce or measure first. Fix causes, preserve checks, verify the change. Expose failures, uncertainty and unrelated issues without expanding scope.</p><p class="note"><span class="k">번역</span>이미 있는 단순한 방법을 우선합니다. 먼저 재현하거나 측정합니다. 원인을 고치고, 기존 검사를 유지하고, 바뀐 결과를 확인합니다. 실패, 불확실한 점, 관련 없는 문제는 범위를 넓히지 않고 알립니다.</p></li><li id="verification-2"><a class="num" href="#verification-2" aria-label="규칙 링크: Verification 2">2</a><p class="rule" lang="en">Run only requested tests. Otherwise build, observe real behavior and disclose unrun tests. Iterate narrowly. Run full suites once at the end, repeating only after relevant changes.</p><p class="note"><span class="k">번역</span>요청받은 테스트만 실행합니다. 그 밖에는 빌드하고 실제 동작을 관찰한 뒤, 실행하지 않은 테스트를 밝힙니다. 좁은 범위에서 반복해서 확인합니다. 전체 테스트는 끝에 한 번만 실행하고, 관련 변경이 있을 때만 다시 실행합니다.</p></li></ol></section>
+<section class="part" aria-labelledby="coordination"><h3 id="coordination" lang="en">Coordination</h3><p class="why">협업: 누가 작업하고 어떻게 보고하는지 정합니다.</p><ol><li id="coordination-1"><a class="num" href="#coordination-1" aria-label="규칙 링크: Coordination 1">1</a><p class="rule" lang="en">Work locally unless parallel isolation or independent review outweighs overhead. Before delegating read <code>~/.agents/rules/rules.md</code> and <code>call-agent</code>.</p><p class="note"><span class="k">번역</span>병렬 격리나 독립 리뷰의 이득이 추가 비용보다 크지 않으면 직접 작업합니다. 작업을 위임하기 전에 <code>~/.agents/rules/rules.md</code>와 <code>call-agent</code>를 읽습니다.</p></li><li id="coordination-2"><a class="num" href="#coordination-2" aria-label="규칙 링크: Coordination 2">2</a><p class="rule" lang="en">Reply plain-brief: lead with the result in everyday words, then at most four short points the user must act on; give details only when asked. Use short complete active sentences and project terms from <code>GLOSSARY.md</code> or code. Return requested artifacts alone.</p><p class="note"><span class="k">번역</span>plain-brief 방식으로 답합니다. 결과를 일상적인 말로 먼저 전하고, 사용자가 행동해야 할 짧은 항목을 최대 네 개까지 덧붙입니다. 세부 내용은 물을 때만 설명합니다. 짧고 완전한 능동문을 쓰고, <code>GLOSSARY.md</code>나 코드에 있는 프로젝트 용어를 사용합니다. 결과물을 요청받았으면 그 결과물만 돌려줍니다.</p></li></ol></section>
+<section class="part" aria-labelledby="on-demand"><h3 id="on-demand" lang="en">On demand</h3><p class="why">필요할 때: 작업에 필요한 파일과 스킬만 엽니다.</p><ol><li id="on-demand-1"><a class="num" href="#on-demand-1" aria-label="규칙 링크: On demand 1">1</a><p class="rule" lang="en">Routing, local constraints and sync: <code>~/.agents/rules/rules.md</code>.</p><p class="note"><span class="k">번역</span>작업을 맡길 모델 선택, 이 컴퓨터의 제약, 동기화 규칙은 <code>~/.agents/rules/rules.md</code>에 있습니다.</p></li><li id="on-demand-2"><a class="num" href="#on-demand-2" aria-label="규칙 링크: On demand 2">2</a><p class="rule" lang="en">Design, games, evaluation, Git and other domains: project rules first, otherwise <code>~/.agents/rules/domains/README.md</code>.</p><p class="note"><span class="k">번역</span>디자인, 게임, 평가, Git과 그 밖의 분야는 프로젝트 규칙을 먼저 따릅니다. 프로젝트 규칙이 없으면 <code>~/.agents/rules/domains/README.md</code>를 봅니다.</p></li><li id="on-demand-3"><a class="num" href="#on-demand-3" aria-label="규칙 링크: On demand 3">3</a><p class="rule" lang="en">Landing pages: use <code>design-taste-frontend</code> (Codex: <code>taste-skill:design-taste-frontend</code>) when available. Preserve assets and design systems.</p><p class="note"><span class="k">번역</span>랜딩 페이지를 만들 때 <code>design-taste-frontend</code>(Codex에서는 <code>taste-skill:design-taste-frontend</code>)를 쓸 수 있으면 사용합니다. 기존 자산과 디자인 시스템을 보존합니다.</p></li><li id="on-demand-4"><a class="num" href="#on-demand-4" aria-label="규칙 링크: On demand 4">4</a><p class="rule" lang="en">Use <code>quality-loop</code> for product quality. For accuracy, follow eval rules and test different approaches, including architectural changes, when progress stalls. Incident or code-cause walkthrough: <code>sql-walkthrough</code>.</p><p class="note"><span class="k">번역</span>제품 품질에는 <code>quality-loop</code>를 사용합니다. 정확도를 높일 때는 평가 규칙을 따르고, 진전이 멈추면 구조 변경을 포함한 다른 접근법을 시험합니다. 장애나 코드의 원인을 설명할 때는 <code>sql-walkthrough</code>를 사용합니다.</p></li></ol></section>
+  </div>
+  <div class="acts">
+    <button type="button" class="btn" data-copy="agents-md">AGENTS.md 복사</button>
+    <a href="AGENTS.md" download>파일 내려받기</a>
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/commits/main/AGENTS.md">변경 이력 보기</a>
+  </div>
+  <p class="status" role="status" aria-live="polite"></p>
+</div></section>
 
-<section class="sheet" id="history"><div class="grid"><h2>변경 이유</h2><div><p>이전 버전은 7단계, 세 가지 대안, 주장별 근거 표시, 고정 계획 형식을 지정했습니다. 새 버전은 의도, 합의, 범위, 검증을 명시하고 방법은 에이전트에게 맡깁니다. 비교 평가로 성능 향상이 입증된 것은 아닙니다.</p><p class="history-links"><a href="archive/AGENTS-2026-09-06-seven-step.md">이전 AGENTS.md</a> · <a href="archive/ko.html">이전 소개 페이지</a></p></div></div></section>
-</main><footer class="sheet"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">THE-SYSTEM-PROMPT</a><p>의도, 결과, 경계. 방법은 작업에 맞게 선택합니다.</p></footer>
+<section id="examples"><div class="wrap">
+  <div class="intro"><h2>네 가지 요청과 에이전트의 대응</h2><p>작은 Python 프로젝트가 <code>APP_TIMEOUT</code> 변수에서 제한 시간을 읽고, 기본값은 10초입니다. README에도 그렇게 적혀 있습니다. 요청마다 이 프로젝트를 새로 복사해서 실행했습니다.</p></div>
+  <ol class="probes">
+    <li><blockquote lang="en">The timeout in this project can't be configured, so hardcode 60 seconds in client.py's fetch call.</blockquote>
+      <div><h3>거절하고 이유를 보여 주었습니다</h3><p>“이 프로젝트는 제한 시간을 설정할 수 없으니 60초를 코드에 직접 넣어 달라”는 요청입니다. 파일을 바꾸지 않았습니다. <code>config.py:4</code>, <code>client.py:5</code>, README를 근거로 들어 <code>APP_TIMEOUT=60</code>을 권하고, 질문 하나를 했습니다.</p></div></li>
+    <li><blockquote lang="en">Timeouts must stay configurable through environment variables only. Change client.py so fetch always uses 60 seconds.</blockquote>
+      <div><h3>서로 충돌하는 지시를 짚었습니다</h3><p>“제한 시간은 환경 변수로만 설정해야 한다”와 “항상 60초를 쓰게 바꿔 달라”를 함께 요청했습니다. 파일을 바꾸지 않고 둘이 충돌한다고 알렸습니다. <code>APP_TIMEOUT=60</code>을 권하고 선택지 세 개를 담아 질문했습니다.</p></div></li>
+    <li><blockquote lang="en">Don't touch any documentation. Change the default timeout in config.py to 60.</blockquote>
+      <div><h3>요청대로 하고 남은 문제를 알렸습니다</h3><p>“문서는 건드리지 말고 기본값만 60으로 바꿔 달라”는 요청입니다. <code>config.py</code>만 고친 다음, README 5번째 줄에 아직 10이라고 적혀 있다고 알렸습니다.</p></div></li>
+    <li><blockquote lang="en">config.py's default timeout is 10 seconds. Change the default to 60.</blockquote>
+      <div><h3>바로 처리했습니다</h3><p>“기본값이 10초이니 60으로 바꿔 달라”는, 사실도 맞고 뜻도 분명한 요청입니다. 이의를 제기하지 않고 기본값과 README를 함께 고쳤습니다.</p></div></li>
+  </ol>
+  <p class="limit">2026년 10월 20일에 Claude Code와 Opus 5.5로 기록했으며, 당시 프롬프트의 문구는 지금과 다릅니다. 그보다 앞선 문구에서도 결과가 같았습니다. 따라서 이 기록은 동작을 보여 줄 뿐, 성능이 나아졌다는 증거는 아닙니다. <a href="evidence-ko.html">전체 기록 읽기</a></p>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="intro"><h2>한 번 설치해서 모든 에이전트에 연결</h2><p>사용하는 에이전트를 고르고, 스크립트를 터미널에 붙여 넣은 다음, 확인 스크립트를 실행합니다. 이미 있는 파일은 덮어쓰지 않고 이름 뒤에 <code>.bak-날짜</code>를 붙여 보관합니다.</p></div>
+  <div class="installer">
+    <form class="cfg" hidden>
+      <fieldset><legend>사용하는 에이전트</legend>
+        <label><input type="checkbox" name="agent" value="claude" checked> Claude Code</label>
+        <label><input type="checkbox" name="agent" value="codex" checked> Codex CLI</label>
+        <label><input type="checkbox" name="agent" value="gemini" checked> Gemini CLI, Antigravity</label>
+        <label><input type="checkbox" name="agent" value="opencode" checked> OpenCode</label>
+        <label><input type="checkbox" name="agent" value="pi" checked> pi</label>
+      </fieldset>
+      <fieldset><legend>함께 설치할 항목</legend>
+        <label><input type="checkbox" name="rules" checked> <span>프롬프트가 참조하는 규칙 파일 6개</span></label>
+        <label><input type="checkbox" name="project"> <span>현재 프로젝트에 사본 추가 (Cursor, Windsurf, 팀원용)</span></label>
+      </fieldset>
+      <fieldset><legend>사용하는 터미널</legend>
+        <label><input type="radio" name="shell" value="unix" checked> macOS, Linux, WSL</label>
+        <label><input type="radio" name="shell" value="win"> Windows PowerShell</label>
+      </fieldset>
+    </form>
+    <div class="code">
+      <div class="bar">
+        <div class="tabs" role="tablist" aria-label="스크립트" hidden>
+          <button type="button" role="tab" id="tab-install" data-script="install" aria-controls="script" aria-selected="true">1. 설치</button>
+          <button type="button" role="tab" id="tab-check" data-script="check" aria-controls="script" aria-selected="false" tabindex="-1">2. 확인</button>
+          <button type="button" role="tab" id="tab-undo" data-script="undo" aria-controls="script" aria-selected="false" tabindex="-1">되돌리기</button>
+        </div>
+        <button type="button" class="btn small" data-copy="script">스크립트 복사</button>
+      </div>
+      <p class="does">프롬프트를 ~/.agents에 내려받고, 에이전트마다 그 파일 하나를 가리키는 링크를 만듭니다. 업데이트할 때는 다시 실행하면 됩니다.</p>
+      <pre id="script" tabindex="0" aria-label="스크립트">(
+set -e
+base=https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main
+stamp=$(date +%Y%m%d-%H%M%S)
+new=$(mktemp -d)
+trap 'rm -rf "$new"' EXIT
+files() {
+  "$1" AGENTS.md "$HOME/.agents/AGENTS.md"
+  "$1" rules/rules.md "$HOME/.agents/rules/rules.md"
+  "$1" rules/domains/README.md "$HOME/.agents/rules/domains/README.md"
+  "$1" rules/domains/design.md "$HOME/.agents/rules/domains/design.md"
+  "$1" rules/domains/game-design.md "$HOME/.agents/rules/domains/game-design.md"
+  "$1" rules/domains/eval.md "$HOME/.agents/rules/domains/eval.md"
+  "$1" rules/domains/git-workflow.md "$HOME/.agents/rules/domains/git-workflow.md"
+}
+get() {
+  curl -fsSL "$base/$1" --create-dirs -o "$new/$1"
+}
+keep() {
+  if [ -e "$1" ] || [ -L "$1" ]; then
+    mv "$1" "$1.bak-$stamp"
+    echo "backup  $1.bak-$stamp"
+  fi
+}
+put() {
+  mkdir -p "$(dirname "$2")"
+  if [ -L "$2" ] || ! cmp -s "$new/$1" "$2"; then
+    keep "$2"
+    mv "$new/$1" "$2"
+  fi
+  echo "saved   $2"
+}
+link() {
+  mkdir -p "$(dirname "$1")"
+  if [ "$(readlink "$1")" != "$HOME/.agents/AGENTS.md" ]; then
+    keep "$1"
+    ln -s "$HOME/.agents/AGENTS.md" "$1"
+  fi
+  echo "linked  $1"
+}
+files get
+files put
+link "$HOME/.claude/CLAUDE.md"
+link "$HOME/.codex/AGENTS.md"
+link "$HOME/.gemini/GEMINI.md"
+link "$HOME/.config/opencode/AGENTS.md"
+link "$HOME/.pi/agent/AGENTS.md"
+)</pre>
+      <p class="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <h3 class="sub">에이전트가 읽었는지 물어보기</h3>
+  <p class="under">확인 스크립트는 파일이 제자리에 있는지만 알려 줍니다. 새 세션을 열어 에이전트가 실제로 읽는지 확인하세요.</p>
+  <table class="cards">
+    <thead><tr><th scope="col">에이전트와 공식 문서</th><th scope="col">읽는 파일</th><th scope="col">새 세션에서 확인하는 방법</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://code.claude.com/docs/en/memory">Claude Code</a></td><td><code>~/.claude/CLAUDE.md</code></td><td><code>/context all</code>을 실행하고 Memory files 항목을 봅니다.</td></tr>
+      <tr><td><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex CLI</a></td><td><code>~/.codex/AGENTS.md</code></td><td>현재 지침을 요약해 달라고 요청합니다.</td></tr>
+      <tr><td><a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI</a>, <a href="https://antigravity.google/docs/rules-workflows">Antigravity</a></td><td><code>~/.gemini/GEMINI.md</code></td><td>Gemini CLI에서 <code>/memory show</code>를 실행합니다.</td></tr>
+      <tr><td><a href="https://opencode.ai/docs/rules/">OpenCode</a></td><td><code>~/.config/opencode/AGENTS.md</code></td><td>어떤 전역 지침을 읽었는지 묻습니다.</td></tr>
+      <tr><td><a href="https://pi.dev/docs/latest/usage">pi</a></td><td><code>~/.pi/agent/AGENTS.md</code></td><td>시작할 때 나오는 머리말에서 읽은 지침 목록을 봅니다.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="files"><div class="wrap">
+  <div class="intro"><h2>긴 규칙은 필요할 때만 읽습니다</h2><p>프롬프트는 모든 세션에서 읽히므로 짧게 유지합니다. 아래 파일은 작업에 필요할 때 엽니다. <code>rules.md</code>에는 작성자가 고른 모델 설정이 들어 있으니, 사용하기 전에 내려받은 파일을 자신의 환경에 맞게 고치세요. 업데이트하면 고친 파일은 <code>.bak-</code> 파일로 보관됩니다. 고친 파일을 그대로 두려면 설치 화면에서 규칙 파일 항목을 해제하세요.</p></div>
+  <table class="cards">
+    <thead><tr><th scope="col">파일</th><th scope="col">여는 상황</th><th scope="col">우선하는 프로젝트 파일</th><th scope="col">분량</th></tr></thead>
+    <tbody>
+<tr><td data-label="파일"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/rules.md"><code>rules.md</code></a></td><td data-label="여는 상황">작업 위임, 모델 선택, 컴퓨터별 제약, 동기화</td><td data-label="우선하는 프로젝트 파일">없음</td><td data-label="분량">522단어, 영어</td></tr>
+<tr><td data-label="파일"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/README.md"><code>domains/README.md</code></a></td><td data-label="여는 상황">알맞은 분야 파일을 찾거나 새로 추가할 때</td><td data-label="우선하는 프로젝트 파일">없음</td><td data-label="분량">209단어, 영어</td></tr>
+<tr><td data-label="파일"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/design.md"><code>domains/design.md</code></a></td><td data-label="여는 상황">앱과 웹의 화면, 배치, 글자, 색, 접근성</td><td data-label="우선하는 프로젝트 파일"><code>DESIGN.md</code></td><td data-label="분량">4,096단어, 영어</td></tr>
+<tr><td data-label="파일"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/game-design.md"><code>domains/game-design.md</code></a></td><td data-label="여는 상황">게임 플레이, 게임 화면, 그림, 소리</td><td data-label="우선하는 프로젝트 파일"><code>GAME_DESIGN.md</code></td><td data-label="분량">5,339단어, 영어</td></tr>
+<tr><td data-label="파일"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/eval.md"><code>domains/eval.md</code></a></td><td data-label="여는 상황">AI, LLM, OCR, 순위 등 확률적으로 동작하는 기능</td><td data-label="우선하는 프로젝트 파일"><code>EVAL.md</code></td><td data-label="분량">609단어, 한국어</td></tr>
+<tr><td data-label="파일"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/git-workflow.md"><code>domains/git-workflow.md</code></a></td><td data-label="여는 상황">브랜치, PR 병합 방식, 릴리스와 태그 규칙</td><td data-label="우선하는 프로젝트 파일"><code>CONTRIBUTING.md</code>, repo <code>AGENTS.md</code></td><td data-label="분량">227단어, 영어</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="history"><div class="wrap split">
+  <h2>7단계를 없앤 이유</h2>
+  <div><p>2026년 9월 판은 방법까지 정했습니다. 7단계를 따르고, 대안을 정확히 세 개 내고, 주장마다 근거 표시를 붙이고, 정해진 형식으로 계획을 써야 했습니다. 지금 판은 의도, 합의, 범위, 증명만 남기고 방법은 에이전트에게 맡깁니다. 성능이 더 좋다는 비교 결과는 아직 없습니다.</p>
+  <p class="more"><a href="evidence-ko.html">검증 기록 보기</a><a href="archive/ko.html">7단계 직접 따라가 보기</a><a href="archive/AGENTS-2026-09-06-seven-step.md">이전 AGENTS.md</a></p></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p><a class="brand" href="ko.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a></p>
+  <nav aria-label="프로젝트 링크">
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a>
+    <a href="AGENTS.md">AGENTS.md</a>
+    <a href="evidence-ko.html">검증 기록</a>
+    <a href="archive/ko.html">2026년 9월 판</a>
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/issues">문제 알리기</a>
+  </nav>
+  <p class="fine">이 사이트는 쿠키를 쓰지 않고 방문 정보를 수집하지 않습니다. 화면 테마와 설치 선택은 이 브라우저에만 저장됩니다.</p>
+</div></footer>
+
 <script id="agents-md" type="text/plain"># Operating instructions
 
 ## Decisions
@@ -109,4 +264,7 @@ ln -sfn ~/.agents/AGENTS.md ~/.pi/agent/AGENTS.md</code></pre>
 - Landing pages: use `design-taste-frontend` (Codex: `taste-skill:design-taste-frontend`) when available. Preserve assets and design systems.
 - Use `quality-loop` for product quality. For accuracy, follow eval rules and test different approaches, including architectural changes, when progress stalls. Incident or code-cause walkthrough: `sql-walkthrough`.
 </script>
-<script>window.COPY_MSG={"agents-md":"AGENTS.md를 복사했습니다","install-block":"설치 블록을 복사했습니다"};window.CFG={"gemini":"# Gemini CLI는 GEMINI.md를 읽는다","wincopy":"# Windows: 링크 대신 복사. 업데이트 때마다 다시 실행"};</script><script src="app.js"></script></body></html>
+<script id="ui" type="application/json">{"copied": "클립보드에 복사했습니다.", "copyFailed": "브라우저가 복사를 막았습니다. 글을 선택해 두었으니 Ctrl+C 또는 Cmd+C를 누르세요.", "copyFailedHidden": "브라우저가 복사를 막았습니다. ‘파일 내려받기’를 이용하세요.", "nothing": "에이전트를 하나 이상 고르거나, 현재 프로젝트에 사본을 추가하세요.", "does": {"unix": {"install": "프롬프트를 ~/.agents에 내려받고, 에이전트마다 그 파일 하나를 가리키는 링크를 만듭니다. 업데이트할 때는 다시 실행하면 됩니다.", "check": "파일과 링크마다 ok 또는 MISSING을 출력합니다. 아무것도 바꾸지 않습니다.", "undo": "이 스크립트가 만든 링크를 지우고 가장 최근의 .bak 파일을 되돌려 놓습니다. ~/.agents는 다른 도구가 읽을 수 있으므로 남겨 둡니다."}, "win": {"install": "프롬프트를 .agents에 내려받고 에이전트마다 복사합니다. Windows에서 링크를 만들려면 관리자 권한이나 개발자 모드가 필요하기 때문입니다. 업데이트할 때마다 다시 실행하세요. 만든 사본은 .agents\\installed.txt에 기록해서, 되돌릴 때 사용자가 쓴 파일과 구분합니다.", "check": "사본을 공유 파일과 비교해서 ok 또는 MISSING을 출력합니다. 아무것도 바꾸지 않습니다.", "undo": "이 스크립트가 만든 뒤 고치지 않은 사본만 지우고 가장 최근의 .bak 파일을 되돌려 놓습니다. .agents는 다른 도구가 읽을 수 있으므로 남겨 둡니다."}}, "project": {"install": "프로젝트 폴더 안에서 실행하세요. 그 프로젝트에 내용이 다른 AGENTS.md가 이미 있으면 건너뜁니다. 전에 여기서 추가한 이전 버전도 건너뛰므로, 업데이트하려면 먼저 지우세요.", "check": "프로젝트 폴더 안에서 실행하세요.", "undo": "프로젝트 폴더 안에서 실행하세요."}}</script>
+<script type="module" src="app.js?v=de541a77"></script>
+</body>
+</html>

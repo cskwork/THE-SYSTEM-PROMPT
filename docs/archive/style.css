@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-und
 a:hover{text-decoration-color:var(--gate)}
 code{font-family:var(--mono);font-size:.86em;color:var(--ink)}
 .ic{width:12px;height:12px;flex:none;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.sheet{max-width:1120px;margin:0 auto;padding-inline:34px}
+.sheet{max-width:1120px;margin-inline:auto;padding-inline:34px}
 .grid{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:var(--gap)}
 
 /* masthead */
@@ -38,7 +38,7 @@ header{padding-top:92px}
 .lang a{color:var(--ink-3);text-decoration:none}
 .lang a:hover{color:var(--ink)}
 .lang [aria-current]{color:var(--gate)}
-h1{font:800 clamp(44px,7.6vw,92px)/0.97 var(--sans);letter-spacing:-.04em;margin-bottom:26px}
+h1{font:800 clamp(38px,7.6vw,92px)/0.97 var(--sans);letter-spacing:-.04em;margin-bottom:26px}
 h1 span{color:var(--gate)}
 .lede{color:var(--ink);font-weight:500;font-size:clamp(21px,2.5vw,31px);line-height:1.36;letter-spacing:-.015em;max-width:34ch}
 .lede b{color:var(--gate);font-weight:600}
@@ -174,7 +174,6 @@ footer p+p{margin-top:0;color:var(--ink-3)}
 .xc li.you p{color:var(--ink);font-weight:500}
 .xc em{font-style:italic;color:var(--ink)}
 .approve{margin-top:16px;background:var(--gate);border-color:var(--gate)}
-.loop .after.locked{opacity:.5}
 .loop .after.locked h3,.loop .after.locked p{color:var(--ink-3)}
 .loop .after.locked .n{color:var(--ink-3);background:transparent}
 .loop.approved .after{opacity:1}
@@ -188,15 +187,28 @@ footer p+p{margin-top:0;color:var(--ink-3)}
 @media (max-width:980px){.head{position:static}}
 @media (max-width:640px){.xc li{grid-template-columns:1fr;gap:4px}}
 
-/* theme toggle, configurator, verify block */
+/* theme toggle (the installer is in ../installer.css) */
 .theme{margin-left:auto;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink-3);background:none;border:0;border-bottom:1px solid var(--rule);padding:0 0 2px;cursor:pointer}
 .theme:hover{color:var(--ink);border-color:var(--gate)}
-.cfg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;margin:0 0 22px;padding:18px 22px;border:1px solid var(--rule-soft);border-radius:4px;background:var(--paper-2)}
-.cfg fieldset{border:0;min-width:0}
-.cfg legend{font:600 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
-.cfg label{display:flex;align-items:center;gap:9px;font-size:16px;color:var(--ink-2);padding:4px 0;cursor:pointer}
-.cfg input{accent-color:var(--gate);width:16px;height:16px;margin:0}
-.cfg label:hover{color:var(--ink)}
-.verify{margin-top:30px}
-.verify .k{font:600 13px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
-@media (max-width:640px){.cfg{grid-template-columns:1fr;gap:14px}}
+
+/* archived notice */
+.archived{background:var(--ink);color:var(--paper);font-size:16px}
+.archived .sheet{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding-block:12px}
+.archived a{padding:2px 0;text-decoration-color:currentColor}
+.lang a,.lang button{padding:8px 0;margin-block:-8px}
+.link{padding:6px 0}
+.reset{min-height:24px}
+.does,.status{max-width:none}
+.code .status{font:15px/24px var(--sans)}
+.code pre{font-size:14px;line-height:1.7}
+.code .btn{width:auto;box-shadow:none}
+.xc>li,.xc p{min-width:0}
+code{overflow-wrap:anywhere}
+.grid>*{min-width:0}
+.xc{grid-template-columns:minmax(0,1fr)}
+@media (max-width:640px){.xc li{grid-template-columns:minmax(0,1fr)}}
+/* this page's text column is too narrow for the choices beside the script */
+@media (min-width:1001px){
+  .grid .installer{grid-template-columns:minmax(0,1fr)}
+  .grid .cfg{grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--rule)}
+}

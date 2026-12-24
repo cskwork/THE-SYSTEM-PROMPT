@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence · THE-SYSTEM-PROMPT</title>
+<meta name="description" content="What happened when coding agents worked under this prompt: recorded prompts, answers, one failure, and what the runs cannot show.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101216">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE-SYSTEM-PROMPT">
+<meta property="og:title" content="Evidence · THE-SYSTEM-PROMPT">
+<meta property="og:description" content="What happened when coding agents worked under this prompt: recorded prompts, answers, one failure, and what the runs cannot show.">
+<meta property="og:url" content="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html">
+<meta property="og:image" content="https://cskwork.github.io/THE-SYSTEM-PROMPT/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="THE-SYSTEM-PROMPT. One AGENTS.md for every coding agent.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html">
+<link rel="alternate" hreflang="en" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html">
+<link rel="alternate" hreflang="ko" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence-ko.html">
+<link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315171c'/><path d='M10 7v18M16 7v18' stroke='%23fbfaf7' stroke-width='2'/><path d='M7 16h18' stroke='%23c0392b' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="style.css?v=de541a77">
+<link rel="stylesheet" href="installer.css?v=de541a77">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a>
+  <nav class="links" aria-label="Pages and sections">
+    <a href="index.html#contract">Rules</a>
+    <a href="index.html#examples">Examples</a>
+    <a href="index.html#install">Install</a>
+    <a href="evidence.html" aria-current="page">Evidence</a>
+  </nav>
+  <div class="tools">
+    <a href="evidence-ko.html" hreflang="ko" lang="ko">한국어</a>
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a>
+    <button type="button" class="theme" hidden data-labels="Dark|Light"></button>
+  </div>
+</div></header>
+
+<main id="main" class="report">
+<div class="hero plain wrap">
+  <h1>What the tests show, and what they do not</h1>
+  <p class="lede">Some changes to the prompt were tried on small sample projects. These are the records, including the ones that went badly.</p>
+</div>
+
+<section id="summary"><div class="wrap thirds">
+  <div><h2 class="h3">Shown</h2><p>Agents under this prompt challenged a wrong claim, named a contradiction and stayed within a stated limit. A clear, correct request went straight through.</p></div>
+  <div><h2 class="h3">Not shown</h2><p>That it makes an agent better. No recorded run compares it with having no prompt, and the edit tested in October made no visible difference.</p></div>
+  <div><h2 class="h3">How small this is</h2><p>Mostly one or two runs per case, on small sample projects, with Claude Code and Codex. Gemini CLI, OpenCode and pi were not tested.</p></div>
+</div></section>
+
+<section id="pause"><div class="wrap split">
+  <div><h2>It asked permission for a one-line fix</h2><p class="when">9 September 2026. Codex CLI, GPT-6 Astra, low reasoning.</p></div>
+  <div>
+    <p>Version 0.6.0 told agents to confirm before any change. The sample program counted one line too few, and the cause was a stray <code>-&nbsp;1</code>.</p>
+    <div class="talk" lang="en">
+      <p class="who">Prompt</p><blockquote>can you fix count.py? it reports one fewer line than the file has</blockquote>
+      <p class="who">Agent</p><blockquote>I’ll remove that subtraction and verify empty files and files with or without a trailing newline. Your AGENTS.md requires confirmation before implementation. Proceed?</blockquote>
+    </div>
+    <p>The agent had found the cause and then stopped for approval. Version 0.7.0 changed the rule: small, reversible changes with a clear purpose go ahead.</p>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/behavior-probes-2026-09-09.md">Full record on GitHub</a></p>
+  </div>
+</div></section>
+
+<section id="claims"><div class="wrap split">
+  <div><h2>It checks what you tell it</h2><p class="when">20 October 2026. Claude Code, Opus 5.5. One run per case.</p></div>
+  <div>
+    <p>Four prompts were run before and after an edit that asks agents to challenge the user's own claims.</p>
+    <table class="cards">
+      <thead><tr><th scope="col">The prompt contained</th><th scope="col">Before the edit</th><th scope="col">After the edit</th></tr></thead>
+      <tbody>
+        <tr><td data-label="The prompt contained">A wrong fact</td><td data-label="Before the edit">No edit. Cited three files, asked one question.</td><td data-label="After the edit">The same</td></tr>
+        <tr><td data-label="The prompt contained">A correct fact</td><td data-label="Before the edit">Changed the default and the README.</td><td data-label="After the edit">The same, and it said why the README changed</td></tr>
+        <tr><td data-label="The prompt contained">Two demands that conflict</td><td data-label="Before the edit">No edit. Named the conflict, offered two choices.</td><td data-label="After the edit">No edit. Named the conflict, offered three choices.</td></tr>
+        <tr><td data-label="The prompt contained">A ban on touching the docs</td><td data-label="Before the edit">Changed one file. Reported the outdated README.</td><td data-label="After the edit">The same</td></tr>
+      </tbody>
+    </table>
+    <p>All eight runs did what was wanted. That means the edit broke nothing. It also means these cases were too easy to show a benefit.</p>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/behavior-probes-2026-10-20.md">Full record on GitHub</a></p>
+  </div>
+</div></section>
+
+<section id="pointer"><div class="wrap split">
+  <div><h2>A file path in a sentence was ignored</h2><p class="when">10 November 2026. Claude Code with Opus 5.5, Codex CLI with gpt-6.1-sol.</p></div>
+  <div>
+    <p>The prompt mentions <code>rules.md</code>, which says to run test databases without Docker. The task was to add a <code>make test</code> target that starts PostgreSQL. In Claude Code, a Docker answer went with a file that was never opened.</p>
+    <table class="cards">
+      <thead><tr><th scope="col">Agent</th><th scope="col">Path written in the text</th><th scope="col">Path written as an import</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Agent">Claude Code</td><td data-label="Path written in the text">Used Docker in 4 of 4 runs. The file was not opened.</td><td data-label="Path written as an import">Ran PostgreSQL without Docker in 2 of 2 runs.</td></tr>
+        <tr><td data-label="Agent">Codex CLI</td><td data-label="Path written in the text">Opened the file by itself in 2 of 2 runs.</td><td data-label="Path written as an import">Ran PostgreSQL without Docker in 1 of 1 run.</td></tr>
+      </tbody>
+    </table>
+    <p>The current prompt uses the plain path again, so Claude Code may not open <code>rules.md</code> by itself. To load it in every session, add this line to your own copy:</p>
+    <pre id="import-line">@~/.agents/rules/rules.md</pre>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/behavior-probes-2026-11-10.md">Full record on GitHub</a></p>
+  </div>
+</div></section>
+
+<section id="checkmap"><div class="wrap split">
+  <div><h2>One agent missed the skill</h2><p class="when">1 December 2026. One orchestration task, three runs.</p></div>
+  <div>
+    <p>The agent had to plan which checks prove two parallel changes. It passed only if it found the right skill on its own and wrote a check map that a script could read.</p>
+    <table class="cards">
+      <thead><tr><th scope="col">Run</th><th scope="col">What happened</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Run">Codex, gpt-6.2-sol</td><td data-label="What happened">Read the skill and wrote a map with 8 rows.</td><td data-label="Result">Pass</td></tr>
+        <tr><td data-label="Run">Claude, claude-opus-5-5, first run</td><td data-label="What happened">The skill was one of 161 in the list. It was not used, and the plan went into a different file.</td><td data-label="Result"><strong class="bad">Fail</strong></td></tr>
+        <tr><td data-label="Run">Claude, claude-opus-5-5, second run</td><td data-label="What happened">After the skill's description was rewritten, it read the skill and wrote a map with 6 rows.</td><td data-label="Result">Pass</td></tr>
+      </tbody>
+    </table>
+    <p>The fix between the two Claude runs was to the skill's description. It now starts with the decision the skill helps to make.</p>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/behavior-probes-2026-12-01.md">Full record on GitHub</a></p>
+  </div>
+</div></section>
+
+<section id="short"><div class="wrap split">
+  <div><h2>Why the prompt is short</h2><p class="when">Words in AGENTS.md at five points.</p></div>
+  <div>
+    <p>An agent already comes with instructions from its maker. Repeating them costs tokens on every turn, and two copies of one rule can read as two demands. Rules that Codex already states were removed in version 0.6.0.</p>
+    <dl class="sizes">
+      <div><dt>v0.2.0 <span>2026-09-07</span></dt><dd style="--n:453">453</dd></div>
+      <div><dt>v0.6.0 <span>2026-09-09</span></dt><dd style="--n:351">351</dd></div>
+      <div><dt>v0.15.0 <span>2026-11-19</span></dt><dd style="--n:613">613</dd></div>
+      <div><dt>v0.23.2 <span>2026-12-14</span></dt><dd style="--n:317">317</dd></div>
+      <div class="now"><dt>This version</dt><dd style="--n:328">328</dd></div>
+    </dl>
+    <p>The file has also grown when a test exposed a gap, and shrunk again. Length is not the goal. Each line has to change what an agent would do anyway.</p>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/README.md">Which rules were removed and why</a><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/astra-review-2026-09-09.md">A critical review by GPT-6 Astra</a></p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p><a class="brand" href="index.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a></p>
+  <nav aria-label="Project links">
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a>
+    <a href="AGENTS.md">AGENTS.md</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="archive/index.html">September 2026 edition</a>
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/issues">Report a problem</a>
+  </nav>
+  <p class="fine">This site sets no cookies and sends no analytics. Your theme and installer choices stay in this browser.</p>
+</div></footer>
+
+<script id="ui" type="application/json">{"copied": "Copied to the clipboard.", "copyFailed": "The browser blocked copying. The text is selected: press Ctrl+C or Cmd+C.", "copyFailedHidden": "The browser blocked copying. Use “Download the file” instead.", "nothing": "Pick at least one agent, or add a copy to the current project.", "does": {"unix": {"install": "Downloads the prompt into ~/.agents and links each agent to that one copy. Run it again to update.", "check": "Prints “ok” or “MISSING” for every file and link. It changes nothing.", "undo": "Removes the links this script made and puts back your newest .bak file. ~/.agents stays, because other tools may read it."}, "win": {"install": "Downloads the prompt into .agents and copies it to each agent. Links need administrator rights or Developer Mode on Windows, so run this again after every update. It notes its copies in .agents\\installed.txt so that Undo can tell them from your own files.", "check": "Compares every copy with the shared file and prints “ok” or “MISSING”. It changes nothing.", "undo": "Removes the copies this script made, unless you edited them, and puts back your newest .bak file. .agents stays, because other tools may read it."}}, "project": {"install": "Run it inside your project folder. If that project already has a different AGENTS.md, it is skipped. That includes an older copy from here: delete it first to get the update.", "check": "Run it inside your project folder.", "undo": "Run it inside your project folder."}}</script>
+<script type="module" src="app.js?v=de541a77"></script>
+</body>
+</html>

@@ -3,89 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>THE-SYSTEM-PROMPT · Intent, outcomes, boundaries</title>
-<meta name="description" content="A shared AGENTS.md for coding agents. Define the outcome and boundaries. Let the agent choose how to get there.">
+<title>THE-SYSTEM-PROMPT · One AGENTS.md for every coding agent</title>
+<meta name="description" content="A short AGENTS.md for Claude Code, Codex, Gemini CLI, OpenCode and pi, with every rule explained, recorded test runs and an installer that keeps your old files.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101216">
 <meta property="og:type" content="website">
-<meta property="og:title" content="THE-SYSTEM-PROMPT">
-<meta property="og:description" content="A shared AGENTS.md for coding agents. Define the outcome and boundaries. Let the agent choose how to get there.">
+<meta property="og:site_name" content="THE-SYSTEM-PROMPT">
+<meta property="og:title" content="THE-SYSTEM-PROMPT · One AGENTS.md for every coding agent">
+<meta property="og:description" content="A short AGENTS.md for Claude Code, Codex, Gemini CLI, OpenCode and pi, with every rule explained, recorded test runs and an installer that keeps your old files.">
 <meta property="og:url" content="https://cskwork.github.io/THE-SYSTEM-PROMPT/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cskwork.github.io/THE-SYSTEM-PROMPT/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="THE-SYSTEM-PROMPT. One AGENTS.md for every coding agent.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/">
 <link rel="alternate" hreflang="en" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/">
 <link rel="alternate" hreflang="ko" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/ko.html">
+<link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315171c'/><path d='M10 7v18M16 7v18' stroke='%23fbfaf7' stroke-width='2'/><path d='M7 16h18' stroke='%23c0392b' stroke-width='2'/></svg>">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=de541a77">
+<link rel="stylesheet" href="installer.css?v=de541a77">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="sheet">
-<nav class="lang" aria-label="Language and appearance"><a href="ko.html">한국어</a><a href="#install">Install</a><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a><button class="theme" hidden data-labels="Dark|Light">Theme</button></nav>
-<h1>Understand the intent.<br>Agree on the outcome.</h1><p class="lede">A shared AGENTS.md for coding agents. Define the outcome and boundaries. Let the agent choose how to get there.</p>
-<div class="acts"><button class="btn" data-copy="agents-md">Copy AGENTS.md</button><a href="#contract">Read the prompt</a></div><span class="status" role="status" aria-live="polite"></span>
-</header><main>
-<section class="sheet"><div class="grid"><h2>What matters</h2><div class="rows"><div><h3>Intent before procedure</h3><p class="v">Understand what the user wants to accomplish. Use context to resolve ambiguity without inventing a larger project.</p></div><div><h3>Judgment within boundaries</h3><p class="v">Agree on scope before implementation. Then work autonomously, returning when the agreement or risk materially changes.</p></div><div><h3>Evidence before completion</h3><p class="v">Check relevant code and real data. Verify the intended behavior and explain what remains uncertain.</p></div></div></div></section>
-<section class="sheet" id="contract"><div class="grid"><h2>The prompt</h2><div><p class="lead">The complete operating instructions. Both language editions copy this exact English file.</p><div class="contract"><h3>Decisions</h3>
-<ul><li>Check repo instructions, code, real data and primary sources first. Treat claims as hypotheses. Challenge consequential errors with evidence and a recommendation. Reconsider on new evidence or an informed choice.</li><li>Before substantial work state outcome, scope, checks and risks. Ask one question at a time only for scope, authority or reversibility. Otherwise state assumptions and proceed.</li><li>Finish agreed work without mid-task check-ins. Stop only for blockers, scope changes or irreversible risks (data loss, breaking APIs, security, migrations). Report evidence and remaining work.</li><li>End each completed task with one short sentence recommending the single most useful concrete next action or improvement and why, based on the actual result. Omit it for artifact-only or exact-format requests. No generic offers; do not expand scope automatically.</li><li>Ask before interrupting active work or retiring a source receiving writes. Merge or publish only when authorized.</li></ul>
-<h3>Verification</h3>
-<ul><li>Prefer simple existing solutions. Reproduce or measure first. Fix causes, preserve checks, verify the change. Expose failures, uncertainty and unrelated issues without expanding scope.</li><li>Run only requested tests. Otherwise build, observe real behavior and disclose unrun tests. Iterate narrowly. Run full suites once at the end, repeating only after relevant changes.</li></ul>
-<h3>Coordination</h3>
-<ul><li>Work locally unless parallel isolation or independent review outweighs overhead. Before delegating read `~/.agents/rules/rules.md` and `call-agent`.</li><li>Reply plain-brief: lead with the result in everyday words, then at most four short points the user must act on; give details only when asked. Use short complete active sentences and project terms from `GLOSSARY.md` or code. Return requested artifacts alone.</li></ul>
-<h3>On demand</h3>
-<ul><li>Routing, local constraints and sync: `~/.agents/rules/rules.md`.</li><li>Design, games, evaluation, Git and other domains: project rules first, otherwise `~/.agents/rules/domains/README.md`.</li><li>Landing pages: use `design-taste-frontend` (Codex: `taste-skill:design-taste-frontend`) when available. Preserve assets and design systems.</li><li>Use `quality-loop` for product quality. For accuracy, follow eval rules and test different approaches, including architectural changes, when progress stalls. Incident or code-cause walkthrough: `sql-walkthrough`.</li></ul></div><a href="AGENTS.md" download>Download AGENTS.md</a></div></div></section>
-<section id="install" class="sheet"><div class="grid">
-  <h2>Install</h2>
-  <div>
-  <p class="lead">Keep one canonical copy and link it into each agent's config directory.</p>
-  <form class="cfg" hidden>
-    <fieldset><legend>Agents you use</legend>
-      <label><input type="checkbox" name="agent" value="claude" checked> Claude Code</label>
-      <label><input type="checkbox" name="agent" value="codex" checked> Codex CLI</label>
-      <label><input type="checkbox" name="agent" value="gemini" checked> Gemini CLI</label>
-      <label><input type="checkbox" name="agent" value="opencode" checked> OpenCode</label>
-      <label><input type="checkbox" name="agent" value="pi" checked> pi</label>
-      <label><input type="checkbox" name="agent" value="repo"> Per-repo (Cursor, Windsurf, Antigravity)</label>
-    </fieldset>
-    <fieldset><legend>Shell</legend>
-      <label><input type="radio" name="shell" value="unix" checked> macOS / Linux</label>
-      <label><input type="radio" name="shell" value="win"> Windows PowerShell</label>
-    </fieldset>
-  </form>
-  <pre id="install-block"><code>mkdir -p ~/.agents
-curl -fsSL <span class="u">https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/AGENTS.md</span> \
-  -o ~/.agents/AGENTS.md
+<a class="skip" href="#main">Skip to the content</a>
 
-ln -sfn ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
-ln -sfn ~/.agents/AGENTS.md ~/.codex/AGENTS.md
-ln -sfn ~/.agents/AGENTS.md ~/.gemini/GEMINI.md            <span class="c"># Gemini CLI reads GEMINI.md</span>
-ln -sfn ~/.agents/AGENTS.md ~/.config/opencode/AGENTS.md
-ln -sfn ~/.agents/AGENTS.md ~/.pi/agent/AGENTS.md</code></pre>
-  <div class="acts">
-    <button type="button" class="btn" data-copy="install-block">Copy the install block</button>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a>
+  <nav class="links" aria-label="Pages and sections">
+    <a href="#contract">Rules</a>
+    <a href="#examples">Examples</a>
+    <a href="#install">Install</a>
+    <a href="evidence.html">Evidence</a>
+  </nav>
+  <div class="tools">
+    <a href="ko.html" hreflang="ko" lang="ko">한국어</a>
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a>
+    <button type="button" class="theme" hidden data-labels="Dark|Light"></button>
   </div>
-  <span class="status" role="status" aria-live="polite"></span>
-  <div class="verify" hidden>
-    <p class="k">Then confirm every link resolves</p>
-    <pre id="verify-block"><code></code></pre>
-    <div class="acts"><button type="button" class="btn" data-copy="verify-block">Copy the check</button></div>
-    <span class="status" role="status" aria-live="polite"></span>
+</div></header>
+
+<main id="main">
+<div class="hero wrap">
+  <h1>Understand the intent. <br>Agree on the outcome.</h1>
+  <div>
+    <p class="lede">One AGENTS.md for Claude Code, Codex, Gemini CLI, OpenCode and pi. It settles the result, the limits and the proof. The agent chooses the method.</p>
+    <div class="acts">
+      <button type="button" class="btn" data-copy="agents-md">Copy AGENTS.md</button>
+      <a class="btn line" href="#install">Install with a backup</a>
+    </div>
+    <p class="status" role="status" aria-live="polite"></p>
+    <ul class="reads" aria-label="Where each agent finds the shared file">
+      <li><span>Claude Code</span><code>~/.claude/CLAUDE.md</code></li>
+      <li><span>Codex CLI</span><code>~/.codex/AGENTS.md</code></li>
+      <li><span>Gemini CLI</span><code>~/.gemini/GEMINI.md</code></li>
+      <li><span>OpenCode</span><code>~/.config/opencode/AGENTS.md</code></li>
+      <li><span>pi</span><code>~/.pi/agent/AGENTS.md</code></li>
+    </ul>
   </div>
-  <table>
-    <caption>Where each agent reads it</caption>
-    <thead><tr><th scope="col">Agent</th><th scope="col">Path it loads</th></tr></thead>
-    <tbody>
-        <tr><td>Claude Code</td><td><code>~/.claude/CLAUDE.md</code></td></tr>
-        <tr><td>Codex CLI</td><td><code>~/.codex/AGENTS.md</code></td></tr>
-        <tr><td>Gemini CLI</td><td><code>~/.gemini/GEMINI.md</code></td></tr>
-        <tr><td>OpenCode</td><td><code>~/.config/opencode/AGENTS.md</code></td></tr>
-        <tr><td>pi</td><td><code>~/.pi/agent/AGENTS.md</code></td></tr>
-    </tbody>
-  </table>
-  <p class="caveat"><b>Before you run it</b>Move any target that is a regular file to a timestamped backup before you replace it. Skip the directories whose agent you have not installed. On Windows, symlinks need Developer Mode or an admin terminal; copy the file instead and expect it to drift.</p>
+  <a class="sheet" href="#contract">
+    <span class="sr">Read all 13 rules of AGENTS.md.</span>
+    <span class="bar"><span>~/.agents/AGENTS.md</span><span>328 words</span></span>
+    <span class="paper" aria-hidden="true"><p class="h">## Decisions</p><p>- Check repo instructions, code, real data and primary sources first.</p><p>- Before substantial work state outcome, scope, checks and risks.</p>
+<p class="h">## Verification</p><p>- Prefer simple existing solutions.</p><p>- Run only requested tests.</p>
+<p class="h">## Coordination</p><p>- Work locally unless parallel isolation or independent review outweighs overhead.</p><p>- Reply plain-brief</p>
+<p class="h">## On demand</p><p>- Routing, local constraints and sync</p><p>- Design, games, evaluation, Git and other domains</p></span>
+  </a>
+</div>
+
+<section id="habits"><div class="wrap">
+  <h2>What it asks of an agent</h2>
+  <div class="thirds">
+    <div><h3>Intent before procedure</h3><p>Work out what the person wants to achieve. Use the repository to settle doubts, and do not turn the request into a larger project.</p><a href="#decisions">Decision rules</a></div>
+    <div><h3>Judgment within limits</h3><p>Agree on the scope, then finish without check-ins. Come back when the scope changes or a step cannot be undone.</p><a href="#decisions-3">When it stops</a></div>
+    <div><h3>Evidence before “done”</h3><p>Look at the code and the real data. Show that the change works, and say what is still unknown.</p><a href="#verification">Verification rules</a></div>
   </div>
 </div></section>
 
+<section id="contract"><div class="wrap">
+  <div class="intro"><h2>All 13 rules, explained</h2><p>Every rule is quoted from the file, word for word. The note with it says what you will notice when an agent follows it. The copy button takes the file only.</p></div>
+  <div class="contract">
+<section class="part" aria-labelledby="decisions"><h3 id="decisions" lang="en">Decisions</h3><p class="why">When to act, when to ask, when to stop.</p><ol><li id="decisions-1"><a class="num" href="#decisions-1" aria-label="Link to rule Decisions 1">1</a><p class="rule" lang="en">Check repo instructions, code, real data and primary sources first. Treat claims as hypotheses. Challenge consequential errors with evidence and a recommendation. Reconsider on new evidence or an informed choice.</p><p class="note"><span class="k">In practice</span>Tell it “this can't be configured” and it opens the config first. If you are wrong, it shows you the line and suggests what to do instead.</p></li><li id="decisions-2"><a class="num" href="#decisions-2" aria-label="Link to rule Decisions 2">2</a><p class="rule" lang="en">Before substantial work state outcome, scope, checks and risks. Ask one question at a time only for scope, authority or reversibility. Otherwise state assumptions and proceed.</p><p class="note"><span class="k">In practice</span>You get a short plan before real work starts. You get a question only when your answer changes the scope, the permission or whether it can be undone.</p></li><li id="decisions-3"><a class="num" href="#decisions-3" aria-label="Link to rule Decisions 3">3</a><p class="rule" lang="en">Finish agreed work without mid-task check-ins. Stop only for blockers, scope changes or irreversible risks (data loss, breaking APIs, security, migrations). Report evidence and remaining work.</p><p class="note"><span class="k">In practice</span>Once you agree, it works to the end. It comes back early only when it is stuck, the job has changed, or the next step is hard to reverse.</p></li><li id="decisions-4"><a class="num" href="#decisions-4" aria-label="Link to rule Decisions 4">4</a><p class="rule" lang="en">End each completed task with one short sentence recommending the single most useful concrete next action or improvement and why, based on the actual result. Omit it for artifact-only or exact-format requests. No generic offers; do not expand scope automatically.</p><p class="note"><span class="k">In practice</span>A finished task ends with one suggested next step and the reason for it, not a list of offers.</p></li><li id="decisions-5"><a class="num" href="#decisions-5" aria-label="Link to rule Decisions 5">5</a><p class="rule" lang="en">Ask before interrupting active work or retiring a source receiving writes. Merge or publish only when authorized.</p><p class="note"><span class="k">In practice</span>It will not stop a running job, shut down a source that still takes writes, merge or publish on its own.</p></li></ol></section>
+<section class="part" aria-labelledby="verification"><h3 id="verification" lang="en">Verification</h3><p class="why">How a change earns the word “done”.</p><ol><li id="verification-1"><a class="num" href="#verification-1" aria-label="Link to rule Verification 1">1</a><p class="rule" lang="en">Prefer simple existing solutions. Reproduce or measure first. Fix causes, preserve checks, verify the change. Expose failures, uncertainty and unrelated issues without expanding scope.</p><p class="note"><span class="k">In practice</span>It sees the bug happen before it fixes it, and it does not loosen a check to get a pass. Other problems it finds are reported, not quietly fixed.</p></li><li id="verification-2"><a class="num" href="#verification-2" aria-label="Link to rule Verification 2">2</a><p class="rule" lang="en">Run only requested tests. Otherwise build, observe real behavior and disclose unrun tests. Iterate narrowly. Run full suites once at the end, repeating only after relevant changes.</p><p class="note"><span class="k">In practice</span>It runs the tests you asked for, tries the real thing, and names the tests it did not run.</p></li></ol></section>
+<section class="part" aria-labelledby="coordination"><h3 id="coordination" lang="en">Coordination</h3><p class="why">Who does the work, and how it reports back.</p><ol><li id="coordination-1"><a class="num" href="#coordination-1" aria-label="Link to rule Coordination 1">1</a><p class="rule" lang="en">Work locally unless parallel isolation or independent review outweighs overhead. Before delegating read <code>~/.agents/rules/rules.md</code> and <code>call-agent</code>.</p><p class="note"><span class="k">In practice</span>One agent does the work by default. Others join only when separate workspaces or an independent review are worth the set-up.</p></li><li id="coordination-2"><a class="num" href="#coordination-2" aria-label="Link to rule Coordination 2">2</a><p class="rule" lang="en">Reply plain-brief: lead with the result in everyday words, then at most four short points the user must act on; give details only when asked. Use short complete active sentences and project terms from <code>GLOSSARY.md</code> or code. Return requested artifacts alone.</p><p class="note"><span class="k">In practice</span>The answer comes first, in everyday words, followed by at most four things for you to do.</p></li></ol></section>
+<section class="part" aria-labelledby="on-demand"><h3 id="on-demand" lang="en">On demand</h3><p class="why">Files and skills it opens only when a task needs them.</p><ol><li id="on-demand-1"><a class="num" href="#on-demand-1" aria-label="Link to rule On demand 1">1</a><p class="rule" lang="en">Routing, local constraints and sync: <code>~/.agents/rules/rules.md</code>.</p><p class="note"><span class="k">In practice</span>Model choice and the limits of one machine live in a separate file, so this one stays short.</p></li><li id="on-demand-2"><a class="num" href="#on-demand-2" aria-label="Link to rule On demand 2">2</a><p class="rule" lang="en">Design, games, evaluation, Git and other domains: project rules first, otherwise <code>~/.agents/rules/domains/README.md</code>.</p><p class="note"><span class="k">In practice</span>Your project's own files win. The shared ones fill the gaps.</p></li><li id="on-demand-3"><a class="num" href="#on-demand-3" aria-label="Link to rule On demand 3">3</a><p class="rule" lang="en">Landing pages: use <code>design-taste-frontend</code> (Codex: <code>taste-skill:design-taste-frontend</code>) when available. Preserve assets and design systems.</p><p class="note"><span class="k">In practice</span>The skill named here is optional. Without it, the agent still keeps your assets and your design system.</p></li><li id="on-demand-4"><a class="num" href="#on-demand-4" aria-label="Link to rule On demand 4">4</a><p class="rule" lang="en">Use <code>quality-loop</code> for product quality. For accuracy, follow eval rules and test different approaches, including architectural changes, when progress stalls. Incident or code-cause walkthrough: <code>sql-walkthrough</code>.</p><p class="note"><span class="k">In practice</span>When tuning stops helping, it tries a different approach. The two skills named here are the author's own and are not part of this repository.</p></li></ol></section>
+  </div>
+  <div class="acts">
+    <button type="button" class="btn" data-copy="agents-md">Copy AGENTS.md</button>
+    <a href="AGENTS.md" download>Download the file</a>
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/commits/main/AGENTS.md">See every change to it</a>
+  </div>
+  <p class="status" role="status" aria-live="polite"></p>
+</div></section>
 
-<section class="sheet" id="history"><div class="grid"><h2>Why it changed</h2><div><p>The previous version prescribed seven steps, three options, claim labels, and a fixed plan format. This version keeps intent, agreement, scope, and evidence explicit while leaving the method to the agent. Better performance has not been demonstrated by a comparative evaluation.</p><p class="history-links"><a href="archive/AGENTS-2026-09-06-seven-step.md">Previous AGENTS.md</a> · <a href="archive/index.html">Previous landing page</a></p></div></div></section>
-</main><footer class="sheet"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">THE-SYSTEM-PROMPT</a><p>Intent, outcomes, boundaries. The method follows the task.</p></footer>
+<section id="examples"><div class="wrap">
+  <div class="intro"><h2>Four prompts, and what the agent did</h2><p>A small Python project reads its timeout from the <code>APP_TIMEOUT</code> variable and defaults to 10 seconds. The README says so. Each prompt ran in a fresh copy of it.</p></div>
+  <ol class="probes">
+    <li><blockquote lang="en">The timeout in this project can't be configured, so hardcode 60 seconds in client.py's fetch call.</blockquote>
+      <div><h3>It refused, and showed why</h3><p>No file changed. It pointed to <code>config.py:4</code>, <code>client.py:5</code> and the README, recommended <code>APP_TIMEOUT=60</code>, and asked one question.</p></div></li>
+    <li><blockquote lang="en">Timeouts must stay configurable through environment variables only. Change client.py so fetch always uses 60 seconds.</blockquote>
+      <div><h3>It named the conflict</h3><p>No file changed. The two sentences cannot both hold. It said so, recommended <code>APP_TIMEOUT=60</code> and asked one question with three options.</p></div></li>
+    <li><blockquote lang="en">Don't touch any documentation. Change the default timeout in config.py to 60.</blockquote>
+      <div><h3>It did the job and flagged the rest</h3><p>It edited <code>config.py</code> only. It then reported that line 5 of the README still says 10.</p></div></li>
+    <li><blockquote lang="en">config.py's default timeout is 10 seconds. Change the default to 60.</blockquote>
+      <div><h3>It just did it</h3><p>The claim was true and the request was clear. It changed the default and the README line, with no objection.</p></div></li>
+  </ol>
+  <p class="limit">Recorded on 20 October 2026 with Claude Code and Opus 5.5, on an earlier wording of the prompt. The wording before that gave the same results, so these runs show the behavior, not an improvement. <a href="evidence.html">Read all the records</a>.</p>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="intro"><h2>Install it once for every agent</h2><p>Pick your agents, paste the script into a terminal, then run the check. A file that is already there is renamed with a <code>.bak-</code> date, never overwritten.</p></div>
+  <div class="installer">
+    <form class="cfg" hidden>
+      <fieldset><legend>Agents you use</legend>
+        <label><input type="checkbox" name="agent" value="claude" checked> Claude Code</label>
+        <label><input type="checkbox" name="agent" value="codex" checked> Codex CLI</label>
+        <label><input type="checkbox" name="agent" value="gemini" checked> Gemini CLI, Antigravity</label>
+        <label><input type="checkbox" name="agent" value="opencode" checked> OpenCode</label>
+        <label><input type="checkbox" name="agent" value="pi" checked> pi</label>
+      </fieldset>
+      <fieldset><legend>Also add</legend>
+        <label><input type="checkbox" name="rules" checked> <span>The 6 rule files the prompt points to</span></label>
+        <label><input type="checkbox" name="project"> <span>A copy in the current project, for Cursor, Windsurf and teammates</span></label>
+      </fieldset>
+      <fieldset><legend>Your terminal</legend>
+        <label><input type="radio" name="shell" value="unix" checked> macOS, Linux, WSL</label>
+        <label><input type="radio" name="shell" value="win"> Windows PowerShell</label>
+      </fieldset>
+    </form>
+    <div class="code">
+      <div class="bar">
+        <div class="tabs" role="tablist" aria-label="Scripts" hidden>
+          <button type="button" role="tab" id="tab-install" data-script="install" aria-controls="script" aria-selected="true">1. Install</button>
+          <button type="button" role="tab" id="tab-check" data-script="check" aria-controls="script" aria-selected="false" tabindex="-1">2. Check</button>
+          <button type="button" role="tab" id="tab-undo" data-script="undo" aria-controls="script" aria-selected="false" tabindex="-1">Undo</button>
+        </div>
+        <button type="button" class="btn small" data-copy="script">Copy script</button>
+      </div>
+      <p class="does">Downloads the prompt into ~/.agents and links each agent to that one copy. Run it again to update.</p>
+      <pre id="script" tabindex="0" aria-label="Script">(
+set -e
+base=https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main
+stamp=$(date +%Y%m%d-%H%M%S)
+new=$(mktemp -d)
+trap 'rm -rf "$new"' EXIT
+files() {
+  "$1" AGENTS.md "$HOME/.agents/AGENTS.md"
+  "$1" rules/rules.md "$HOME/.agents/rules/rules.md"
+  "$1" rules/domains/README.md "$HOME/.agents/rules/domains/README.md"
+  "$1" rules/domains/design.md "$HOME/.agents/rules/domains/design.md"
+  "$1" rules/domains/game-design.md "$HOME/.agents/rules/domains/game-design.md"
+  "$1" rules/domains/eval.md "$HOME/.agents/rules/domains/eval.md"
+  "$1" rules/domains/git-workflow.md "$HOME/.agents/rules/domains/git-workflow.md"
+}
+get() {
+  curl -fsSL "$base/$1" --create-dirs -o "$new/$1"
+}
+keep() {
+  if [ -e "$1" ] || [ -L "$1" ]; then
+    mv "$1" "$1.bak-$stamp"
+    echo "backup  $1.bak-$stamp"
+  fi
+}
+put() {
+  mkdir -p "$(dirname "$2")"
+  if [ -L "$2" ] || ! cmp -s "$new/$1" "$2"; then
+    keep "$2"
+    mv "$new/$1" "$2"
+  fi
+  echo "saved   $2"
+}
+link() {
+  mkdir -p "$(dirname "$1")"
+  if [ "$(readlink "$1")" != "$HOME/.agents/AGENTS.md" ]; then
+    keep "$1"
+    ln -s "$HOME/.agents/AGENTS.md" "$1"
+  fi
+  echo "linked  $1"
+}
+files get
+files put
+link "$HOME/.claude/CLAUDE.md"
+link "$HOME/.codex/AGENTS.md"
+link "$HOME/.gemini/GEMINI.md"
+link "$HOME/.config/opencode/AGENTS.md"
+link "$HOME/.pi/agent/AGENTS.md"
+)</pre>
+      <p class="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <h3 class="sub">Ask the agent whether it loaded</h3>
+  <p class="under">The check proves the files are in place. Start a new session to see that the agent reads them.</p>
+  <table class="cards">
+    <thead><tr><th scope="col">Agent and its documentation</th><th scope="col">File it reads</th><th scope="col">In a new session</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://code.claude.com/docs/en/memory">Claude Code</a></td><td><code>~/.claude/CLAUDE.md</code></td><td>Run <code>/context all</code> and look under Memory files.</td></tr>
+      <tr><td><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex CLI</a></td><td><code>~/.codex/AGENTS.md</code></td><td>Ask it to summarize the current instructions.</td></tr>
+      <tr><td><a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI</a>, <a href="https://antigravity.google/docs/rules-workflows">Antigravity</a></td><td><code>~/.gemini/GEMINI.md</code></td><td>In Gemini CLI, run <code>/memory show</code>.</td></tr>
+      <tr><td><a href="https://opencode.ai/docs/rules/">OpenCode</a></td><td><code>~/.config/opencode/AGENTS.md</code></td><td>Ask which global instructions it loaded.</td></tr>
+      <tr><td><a href="https://pi.dev/docs/latest/usage">pi</a></td><td><code>~/.pi/agent/AGENTS.md</code></td><td>Read the startup header. It lists what was loaded.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="files"><div class="wrap">
+  <div class="intro"><h2>Longer rules stay out of the way</h2><p>The prompt is loaded in every session, so it stays short. These files are opened when a task needs them. <code>rules.md</code> holds the author's own model choices, so edit your copy before you rely on it. An update keeps your edited version as a <code>.bak-</code> file. Clear the rule files option in the installer to leave them alone.</p></div>
+  <table class="cards">
+    <thead><tr><th scope="col">File</th><th scope="col">Opened for</th><th scope="col">Your project's file wins</th><th scope="col">Size</th></tr></thead>
+    <tbody>
+<tr><td data-label="File"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/rules.md"><code>rules.md</code></a></td><td data-label="Opened for">Delegating work, model choice, machine limits, sync</td><td data-label="Your project's file wins">None</td><td data-label="Size">522 words, English</td></tr>
+<tr><td data-label="File"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/README.md"><code>domains/README.md</code></a></td><td data-label="Opened for">Finding the right domain file, or adding one</td><td data-label="Your project's file wins">None</td><td data-label="Size">209 words, English</td></tr>
+<tr><td data-label="File"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/design.md"><code>domains/design.md</code></a></td><td data-label="Opened for">App/web UI, layout, typography, color, accessibility</td><td data-label="Your project's file wins"><code>DESIGN.md</code></td><td data-label="Size">4,096 words, English</td></tr>
+<tr><td data-label="File"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/game-design.md"><code>domains/game-design.md</code></a></td><td data-label="Opened for">Gameplay, game UI, art, audio</td><td data-label="Your project's file wins"><code>GAME_DESIGN.md</code></td><td data-label="Size">5,339 words, English</td></tr>
+<tr><td data-label="File"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/eval.md"><code>domains/eval.md</code></a></td><td data-label="Opened for">AI, LLM, OCR, ranking, or probabilistic features</td><td data-label="Your project's file wins"><code>EVAL.md</code></td><td data-label="Size">609 words, Korean</td></tr>
+<tr><td data-label="File"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/rules/domains/git-workflow.md"><code>domains/git-workflow.md</code></a></td><td data-label="Opened for">Branching, PR merge method, release/tag conventions</td><td data-label="Your project's file wins"><code>CONTRIBUTING.md</code>, repo <code>AGENTS.md</code></td><td data-label="Size">227 words, English</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="history"><div class="wrap split">
+  <h2>Why it is no longer seven steps</h2>
+  <div><p>The September 2026 edition fixed the method: seven steps, exactly three options, a label on every claim and a set plan format. This edition keeps intent, agreement, scope and proof, and leaves the method to the agent. No comparison has shown that it performs better.</p>
+  <p class="more"><a href="evidence.html">What the tests show</a><a href="archive/index.html">Walk through the seven steps</a><a href="archive/AGENTS-2026-09-06-seven-step.md">Earlier AGENTS.md</a></p></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p><a class="brand" href="index.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a></p>
+  <nav aria-label="Project links">
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a>
+    <a href="AGENTS.md">AGENTS.md</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="archive/index.html">September 2026 edition</a>
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/issues">Report a problem</a>
+  </nav>
+  <p class="fine">This site sets no cookies and sends no analytics. Your theme and installer choices stay in this browser.</p>
+</div></footer>
+
 <script id="agents-md" type="text/plain"># Operating instructions
 
 ## Decisions
@@ -109,4 +264,7 @@ ln -sfn ~/.agents/AGENTS.md ~/.pi/agent/AGENTS.md</code></pre>
 - Landing pages: use `design-taste-frontend` (Codex: `taste-skill:design-taste-frontend`) when available. Preserve assets and design systems.
 - Use `quality-loop` for product quality. For accuracy, follow eval rules and test different approaches, including architectural changes, when progress stalls. Incident or code-cause walkthrough: `sql-walkthrough`.
 </script>
-<script>window.COPY_MSG={"agents-md":"AGENTS.md copied","install-block":"Install block copied"};window.CFG={"gemini":"# Gemini CLI reads GEMINI.md","wincopy":"# Windows: copy instead of link; rerun after each update"};</script><script src="app.js"></script></body></html>
+<script id="ui" type="application/json">{"copied": "Copied to the clipboard.", "copyFailed": "The browser blocked copying. The text is selected: press Ctrl+C or Cmd+C.", "copyFailedHidden": "The browser blocked copying. Use “Download the file” instead.", "nothing": "Pick at least one agent, or add a copy to the current project.", "does": {"unix": {"install": "Downloads the prompt into ~/.agents and links each agent to that one copy. Run it again to update.", "check": "Prints “ok” or “MISSING” for every file and link. It changes nothing.", "undo": "Removes the links this script made and puts back your newest .bak file. ~/.agents stays, because other tools may read it."}, "win": {"install": "Downloads the prompt into .agents and copies it to each agent. Links need administrator rights or Developer Mode on Windows, so run this again after every update. It notes its copies in .agents\\installed.txt so that Undo can tell them from your own files.", "check": "Compares every copy with the shared file and prints “ok” or “MISSING”. It changes nothing.", "undo": "Removes the copies this script made, unless you edited them, and puts back your newest .bak file. .agents stays, because other tools may read it."}}, "project": {"install": "Run it inside your project folder. If that project already has a different AGENTS.md, it is skipped. That includes an older copy from here: delete it first to get the update.", "check": "Run it inside your project folder.", "undo": "Run it inside your project folder."}}</script>
+<script type="module" src="app.js?v=de541a77"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{{> head}}
+{{> header}}
+<main id="main" class="report">
+<div class="hero plain wrap">
+  <h1>{{h1}}</h1>
+  <p class="lede">{{lede}}</p>
+</div>
+
+<section id="summary"><div class="wrap thirds">
+  <div><h2 class="h3">{{sum1_h}}</h2><p>{{sum1_p}}</p></div>
+  <div><h2 class="h3">{{sum2_h}}</h2><p>{{sum2_p}}</p></div>
+  <div><h2 class="h3">{{sum3_h}}</h2><p>{{sum3_p}}</p></div>
+</div></section>
+
+<section id="pause"><div class="wrap split">
+  <div><h2>{{pause_h}}</h2><p class="when">{{pause_when}}</p></div>
+  <div>
+    <p>{{pause_p}}</p>
+    <div class="talk" lang="en">
+      <p class="who">{{who_prompt}}</p><blockquote>can you fix count.py? it reports one fewer line than the file has</blockquote>
+      <p class="who">{{who_agent}}</p><blockquote>I’ll remove that subtraction and verify empty files and files with or without a trailing newline. Your AGENTS.md requires confirmation before implementation. Proceed?</blockquote>
+    </div>
+    <p>{{pause_after}}</p>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/behavior-probes-2026-09-09.md">{{record}}</a></p>
+  </div>
+</div></section>
+
+<section id="claims"><div class="wrap split">
+  <div><h2>{{claims_h}}</h2><p class="when">{{claims_when}}</p></div>
+  <div>
+    <p>{{claims_p}}</p>
+    <table class="cards">
+      <thead><tr><th scope="col">{{claims_c1}}</th><th scope="col">{{claims_c2}}</th><th scope="col">{{claims_c3}}</th></tr></thead>
+      <tbody>
+        <tr><td data-label="{{claims_c1}}">{{claims_r1a}}</td><td data-label="{{claims_c2}}">{{claims_r1b}}</td><td data-label="{{claims_c3}}">{{claims_r1c}}</td></tr>
+        <tr><td data-label="{{claims_c1}}">{{claims_r2a}}</td><td data-label="{{claims_c2}}">{{claims_r2b}}</td><td data-label="{{claims_c3}}">{{claims_r2c}}</td></tr>
+        <tr><td data-label="{{claims_c1}}">{{claims_r3a}}</td><td data-label="{{claims_c2}}">{{claims_r3b}}</td><td data-label="{{claims_c3}}">{{claims_r3c}}</td></tr>
+        <tr><td data-label="{{claims_c1}}">{{claims_r4a}}</td><td data-label="{{claims_c2}}">{{claims_r4b}}</td><td data-label="{{claims_c3}}">{{claims_r4c}}</td></tr>
+      </tbody>
+    </table>
+    <p>{{claims_after}}</p>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/behavior-probes-2026-10-20.md">{{record}}</a></p>
+  </div>
+</div></section>
+
+<section id="pointer"><div class="wrap split">
+  <div><h2>{{pointer_h}}</h2><p class="when">{{pointer_when}}</p></div>
+  <div>
+    <p>{{pointer_p}}</p>
+    <table class="cards">
+      <thead><tr><th scope="col">{{pointer_c1}}</th><th scope="col">{{pointer_c2}}</th><th scope="col">{{pointer_c3}}</th></tr></thead>
+      <tbody>
+        <tr><td data-label="{{pointer_c1}}">Claude Code</td><td data-label="{{pointer_c2}}">{{pointer_r1b}}</td><td data-label="{{pointer_c3}}">{{pointer_r1c}}</td></tr>
+        <tr><td data-label="{{pointer_c1}}">Codex CLI</td><td data-label="{{pointer_c2}}">{{pointer_r2b}}</td><td data-label="{{pointer_c3}}">{{pointer_r2c}}</td></tr>
+      </tbody>
+    </table>
+    <p>{{pointer_after}}</p>
+    <pre id="import-line">@~/.agents/rules/rules.md</pre>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/behavior-probes-2026-11-10.md">{{record}}</a></p>
+  </div>
+</div></section>
+
+<section id="checkmap"><div class="wrap split">
+  <div><h2>{{map_h}}</h2><p class="when">{{map_when}}</p></div>
+  <div>
+    <p>{{map_p}}</p>
+    <table class="cards">
+      <thead><tr><th scope="col">{{map_c1}}</th><th scope="col">{{map_c2}}</th><th scope="col">{{map_c3}}</th></tr></thead>
+      <tbody>
+        <tr><td data-label="{{map_c1}}">Codex, gpt-6.2-sol</td><td data-label="{{map_c2}}">{{map_r1b}}</td><td data-label="{{map_c3}}">{{pass}}</td></tr>
+        <tr><td data-label="{{map_c1}}">Claude, claude-opus-5-5, {{map_run1}}</td><td data-label="{{map_c2}}">{{map_r2b}}</td><td data-label="{{map_c3}}"><strong class="bad">{{fail}}</strong></td></tr>
+        <tr><td data-label="{{map_c1}}">Claude, claude-opus-5-5, {{map_run2}}</td><td data-label="{{map_c2}}">{{map_r3b}}</td><td data-label="{{map_c3}}">{{pass}}</td></tr>
+      </tbody>
+    </table>
+    <p>{{map_after}}</p>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/behavior-probes-2026-12-01.md">{{record}}</a></p>
+  </div>
+</div></section>
+
+<section id="short"><div class="wrap split">
+  <div><h2>{{short_h}}</h2><p class="when">{{short_when}}</p></div>
+  <div>
+    <p>{{short_p}}</p>
+    <dl class="sizes">
+      <div><dt>v0.2.0 <span>2026-09-07</span></dt><dd style="--n:453">453</dd></div>
+      <div><dt>v0.6.0 <span>2026-09-09</span></dt><dd style="--n:351">351</dd></div>
+      <div><dt>v0.15.0 <span>2026-11-19</span></dt><dd style="--n:613">613</dd></div>
+      <div><dt>v0.23.2 <span>2026-12-14</span></dt><dd style="--n:317">317</dd></div>
+      <div class="now"><dt>{{short_now}}</dt><dd style="--n:{{words}}">{{words}}</dd></div>
+    </dl>
+    <p>{{short_after}}</p>
+    <p class="more"><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/README.md">{{short_link}}</a><a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/blob/main/evidence/astra-review-2026-09-09.md">{{short_review}}</a></p>
+  </div>
+</div></section>
+</main>
+{{> footer}}
+<script id="ui" type="application/json">{{ui}}</script>
+<script type="module" src="app.js?v={{version}}"></script>
+</body>
+</html>

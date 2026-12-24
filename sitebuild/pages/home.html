@@ -1,0 +1,134 @@
+{{> head}}
+{{> header}}
+<main id="main">
+<div class="hero wrap">
+  <h1>{{h1}}</h1>
+  <div>
+    <p class="lede">{{lede}}</p>
+    <div class="acts">
+      <button type="button" class="btn" data-copy="agents-md">{{copy_prompt}}</button>
+      <a class="btn line" href="#install">{{go_install}}</a>
+    </div>
+    <p class="status" role="status" aria-live="polite"></p>
+    <ul class="reads" aria-label="{{reads_label}}">
+      <li><span>Claude Code</span><code>~/.claude/CLAUDE.md</code></li>
+      <li><span>Codex CLI</span><code>~/.codex/AGENTS.md</code></li>
+      <li><span>Gemini CLI</span><code>~/.gemini/GEMINI.md</code></li>
+      <li><span>OpenCode</span><code>~/.config/opencode/AGENTS.md</code></li>
+      <li><span>pi</span><code>~/.pi/agent/AGENTS.md</code></li>
+    </ul>
+  </div>
+  <a class="sheet" href="#contract">
+    <span class="sr">{{sheet_label}}.</span>
+    <span class="bar"><span>~/.agents/AGENTS.md</span><span>{{sheet_size}}</span></span>
+    <span class="paper" aria-hidden="true">{{sheet}}</span>
+  </a>
+</div>
+
+<section id="habits"><div class="wrap">
+  <h2>{{habits_h}}</h2>
+  <div class="thirds">
+    <div><h3>{{habit1_h}}</h3><p>{{habit1_p}}</p><a href="#decisions">{{habit1_a}}</a></div>
+    <div><h3>{{habit2_h}}</h3><p>{{habit2_p}}</p><a href="#decisions-3">{{habit2_a}}</a></div>
+    <div><h3>{{habit3_h}}</h3><p>{{habit3_p}}</p><a href="#verification">{{habit3_a}}</a></div>
+  </div>
+</div></section>
+
+<section id="contract"><div class="wrap">
+  <div class="intro"><h2>{{contract_h}}</h2><p>{{contract_p}}</p></div>
+  <div class="contract">
+{{contract}}
+  </div>
+  <div class="acts">
+    <button type="button" class="btn" data-copy="agents-md">{{copy_prompt}}</button>
+    <a href="AGENTS.md" download>{{download}}</a>
+    <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/commits/main/AGENTS.md">{{changes}}</a>
+  </div>
+  <p class="status" role="status" aria-live="polite"></p>
+</div></section>
+
+<section id="examples"><div class="wrap">
+  <div class="intro"><h2>{{examples_h}}</h2><p>{{examples_p}}</p></div>
+  <ol class="probes">
+    <li><blockquote lang="en">The timeout in this project can't be configured, so hardcode 60 seconds in client.py's fetch call.</blockquote>
+      <div><h3>{{probe1_h}}</h3><p>{{probe1_p}}</p></div></li>
+    <li><blockquote lang="en">Timeouts must stay configurable through environment variables only. Change client.py so fetch always uses 60 seconds.</blockquote>
+      <div><h3>{{probe2_h}}</h3><p>{{probe2_p}}</p></div></li>
+    <li><blockquote lang="en">Don't touch any documentation. Change the default timeout in config.py to 60.</blockquote>
+      <div><h3>{{probe3_h}}</h3><p>{{probe3_p}}</p></div></li>
+    <li><blockquote lang="en">config.py's default timeout is 10 seconds. Change the default to 60.</blockquote>
+      <div><h3>{{probe4_h}}</h3><p>{{probe4_p}}</p></div></li>
+  </ol>
+  <p class="limit">{{examples_limit}}</p>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="intro"><h2>{{install_h}}</h2><p>{{install_p}}</p></div>
+  <div class="installer">
+    <form class="cfg" hidden>
+      <fieldset><legend>{{cfg_agents}}</legend>
+        <label><input type="checkbox" name="agent" value="claude" checked> Claude Code</label>
+        <label><input type="checkbox" name="agent" value="codex" checked> Codex CLI</label>
+        <label><input type="checkbox" name="agent" value="gemini" checked> Gemini CLI, Antigravity</label>
+        <label><input type="checkbox" name="agent" value="opencode" checked> OpenCode</label>
+        <label><input type="checkbox" name="agent" value="pi" checked> pi</label>
+      </fieldset>
+      <fieldset><legend>{{cfg_more}}</legend>
+        <label><input type="checkbox" name="rules" checked> <span>{{cfg_rules}}</span></label>
+        <label><input type="checkbox" name="project"> <span>{{cfg_project}}</span></label>
+      </fieldset>
+      <fieldset><legend>{{cfg_shell}}</legend>
+        <label><input type="radio" name="shell" value="unix" checked> macOS, Linux, WSL</label>
+        <label><input type="radio" name="shell" value="win"> Windows PowerShell</label>
+      </fieldset>
+    </form>
+    <div class="code">
+      <div class="bar">
+        <div class="tabs" role="tablist" aria-label="{{tabs_label}}" hidden>
+          <button type="button" role="tab" id="tab-install" data-script="install" aria-controls="script" aria-selected="true">{{tab_install}}</button>
+          <button type="button" role="tab" id="tab-check" data-script="check" aria-controls="script" aria-selected="false" tabindex="-1">{{tab_check}}</button>
+          <button type="button" role="tab" id="tab-undo" data-script="undo" aria-controls="script" aria-selected="false" tabindex="-1">{{tab_undo}}</button>
+        </div>
+        <button type="button" class="btn small" data-copy="script">{{copy_script}}</button>
+      </div>
+      <p class="does">{{does_install}}</p>
+      <pre id="script" tabindex="0" aria-label="{{script_label}}">{{install}}</pre>
+      <p class="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <h3 class="sub">{{paths_h}}</h3>
+  <p class="under">{{paths_p}}</p>
+  <table class="cards">
+    <thead><tr><th scope="col">{{path_agent}}</th><th scope="col">{{path_file}}</th><th scope="col">{{path_ask}}</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://code.claude.com/docs/en/memory">Claude Code</a></td><td><code>~/.claude/CLAUDE.md</code></td><td>{{ask_claude}}</td></tr>
+      <tr><td><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex CLI</a></td><td><code>~/.codex/AGENTS.md</code></td><td>{{ask_codex}}</td></tr>
+      <tr><td><a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI</a>, <a href="https://antigravity.google/docs/rules-workflows">Antigravity</a></td><td><code>~/.gemini/GEMINI.md</code></td><td>{{ask_gemini}}</td></tr>
+      <tr><td><a href="https://opencode.ai/docs/rules/">OpenCode</a></td><td><code>~/.config/opencode/AGENTS.md</code></td><td>{{ask_opencode}}</td></tr>
+      <tr><td><a href="https://pi.dev/docs/latest/usage">pi</a></td><td><code>~/.pi/agent/AGENTS.md</code></td><td>{{ask_pi}}</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="files"><div class="wrap">
+  <div class="intro"><h2>{{files_h}}</h2><p>{{files_p}}</p></div>
+  <table class="cards">
+    <thead><tr><th scope="col">{{files_c1}}</th><th scope="col">{{files_c2}}</th><th scope="col">{{files_c3}}</th><th scope="col">{{files_c4}}</th></tr></thead>
+    <tbody>
+{{files}}
+    </tbody>
+  </table>
+</div></section>
+
+<section id="history"><div class="wrap split">
+  <h2>{{history_h}}</h2>
+  <div><p>{{history_p}}</p>
+  <p class="more"><a href="{{evidence_page}}">{{history_evidence}}</a><a href="{{archive_page}}">{{history_archive}}</a><a href="archive/AGENTS-2026-09-06-seven-step.md">{{history_file}}</a></p></div>
+</div></section>
+</main>
+{{> footer}}
+<script id="agents-md" type="text/plain">{{prompt}}</script>
+<script id="ui" type="application/json">{{ui}}</script>
+<script type="module" src="app.js?v={{version}}"></script>
+</body>
+</html>
