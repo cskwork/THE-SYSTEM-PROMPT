@@ -1,53 +1,102 @@
 # THE-SYSTEM-PROMPT
 
-한국어 사용자는 [한국어 번역](#한국어-번역-korean-translation)을 참고하세요.
+[![One AGENTS.md for every coding agent](docs/og.png)](https://cskwork.github.io/THE-SYSTEM-PROMPT/)
+
+[Every rule explained](https://cskwork.github.io/THE-SYSTEM-PROMPT/#contract) · [Installer](https://cskwork.github.io/THE-SYSTEM-PROMPT/#install) · [Test records](https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html) · [한국어 사이트](https://cskwork.github.io/THE-SYSTEM-PROMPT/ko.html) · [한국어 번역](#한국어-번역-korean-translation)
 
 [AGENTS.md](AGENTS.md) is the operating contract I give coding agents. It focuses on understanding the user's intent, agreeing on the outcome and scope, and verifying the result. The agent chooses how much planning, delegation, and investigation the task needs.
 
 The contract keeps explicit boundaries around unrelated work, scope changes, data loss, public APIs, security, and migrations. It supplements each agent's existing instructions. It does not claim to improve performance without testing.
 
-The rule for writing to the user follows the [plain-brief](https://github.com/cskwork/skills/tree/main/skills/productivity/plain-brief) style, which adapts ideas from [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) and [attention-span](https://github.com/alexgreensh/attention-span) in our own words: lead with the result in everyday words, add at most four short points the reader must act on, and give details only when asked.
+The rule for writing to the user follows the plain-brief style, which adapts ideas from [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) and [attention-span](https://github.com/alexgreensh/attention-span) in our own words: lead with the result in everyday words, add at most four short points the reader must act on, and give details only when asked.
 
 The previous contract is preserved unchanged in [the seven-step archive](archive/AGENTS-2026-09-06-seven-step.md).
 
 ## Install
 
-Back up existing files before running these commands, including `~/.agents/AGENTS.md` and `~/.agents/rules/rules.md`. The commands overwrite the canonical file and replace the listed links. Keep only the agents you use.
+Paste this into a macOS or Linux terminal. It downloads the prompt and its rule files into `~/.agents`, then links each agent to that one copy. A file that is already there is renamed with a `.bak-` date, never overwritten. Run it again to update.
 
 ```bash
-mkdir -p ~/.agents/rules/domains ~/.claude ~/.codex ~/.gemini ~/.config/opencode ~/.pi/agent
-curl -fsSL https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/AGENTS.md \
-  -o ~/.agents/AGENTS.md
-curl -fsSL https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/rules/rules.md \
-  -o ~/.agents/rules/rules.md
-for f in README.md design.md game-design.md eval.md git-workflow.md; do
-  curl -fsSL "https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/rules/domains/$f" \
-    -o "$HOME/.agents/rules/domains/$f"
-done
-
-ln -sfn ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
-ln -sfn ~/.agents/AGENTS.md ~/.codex/AGENTS.md
-ln -sfn ~/.agents/AGENTS.md ~/.gemini/GEMINI.md
-ln -sfn ~/.agents/AGENTS.md ~/.config/opencode/AGENTS.md
-ln -sfn ~/.agents/AGENTS.md ~/.pi/agent/AGENTS.md
+(
+set -e
+base=https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main
+stamp=$(date +%Y%m%d-%H%M%S)
+new=$(mktemp -d)
+trap 'rm -rf "$new"' EXIT
+files() {
+  "$1" AGENTS.md "$HOME/.agents/AGENTS.md"
+  "$1" rules/rules.md "$HOME/.agents/rules/rules.md"
+  "$1" rules/domains/README.md "$HOME/.agents/rules/domains/README.md"
+  "$1" rules/domains/design.md "$HOME/.agents/rules/domains/design.md"
+  "$1" rules/domains/game-design.md "$HOME/.agents/rules/domains/game-design.md"
+  "$1" rules/domains/eval.md "$HOME/.agents/rules/domains/eval.md"
+  "$1" rules/domains/git-workflow.md "$HOME/.agents/rules/domains/git-workflow.md"
+}
+get() {
+  curl -fsSL "$base/$1" --create-dirs -o "$new/$1"
+}
+keep() {
+  if [ -e "$1" ] || [ -L "$1" ]; then
+    mv "$1" "$1.bak-$stamp"
+    echo "backup  $1.bak-$stamp"
+  fi
+}
+put() {
+  mkdir -p "$(dirname "$2")"
+  if [ -L "$2" ] || ! cmp -s "$new/$1" "$2"; then
+    keep "$2"
+    mv "$new/$1" "$2"
+  fi
+  echo "saved   $2"
+}
+link() {
+  mkdir -p "$(dirname "$1")"
+  if [ "$(readlink "$1")" != "$HOME/.agents/AGENTS.md" ]; then
+    keep "$1"
+    ln -s "$HOME/.agents/AGENTS.md" "$1"
+  fi
+  echo "linked  $1"
+}
+files get
+files put
+link "$HOME/.claude/CLAUDE.md"
+link "$HOME/.codex/AGENTS.md"
+link "$HOME/.gemini/GEMINI.md"
+link "$HOME/.config/opencode/AGENTS.md"
+link "$HOME/.pi/agent/AGENTS.md"
+)
 ```
 
-Gemini CLI reads `GEMINI.md`. On Windows, symlinks require Developer Mode or an administrator terminal. If you copy the file instead, update each copy when the contract changes.
+To choose your agents, get the Windows PowerShell version, check the result or undo it, use the [installer](https://cskwork.github.io/THE-SYSTEM-PROMPT/#install). It builds the same script.
+
+Gemini CLI and Antigravity read `GEMINI.md`. On Windows, symlinks require Developer Mode or an administrator terminal, so the PowerShell version copies the file. Run it again when the contract changes.
 
 Repository instructions always take precedence. The contract points on demand to two rule layers, so nothing is imported at session start:
 
 - `~/.agents/rules/rules.md` holds machine-local rules (model routing, local environment limits, sync checks).
 - `~/.agents/rules/domains/README.md` indexes domain-specific rule files under `~/.agents/rules/domains/` (ships with `design.md`, `game-design.md`, `eval.md`, and `git-workflow.md`). Add any domain your team needs (for example `backend.md`, `mobile.md`, `security.md`, or custom PR merge and branch rules in `git-workflow.md`) and list it in `domains/README.md` without editing `AGENTS.md`.
 
-## Landing page
+## The site
 
-The [English landing page](https://cskwork.github.io/THE-SYSTEM-PROMPT/) and [Korean landing page](https://cskwork.github.io/THE-SYSTEM-PROMPT/ko.html) live in `docs/`. Rebuild them after changing the contract or page content:
+GitHub Pages serves `docs/`. The pages are generated, so rebuild them after changing the contract, a rule file or the page content, and commit the result:
 
 ```bash
 python3 build.py
+python3 -m unittest discover -s tests
+node --test tests/*.test.mjs
 ```
 
-Commit the generated files with the source changes. GitHub Pages serves the site from `docs/`. The pages link to the current contract and archived version, and their copy buttons copy the current English `AGENTS.md`.
+The tests need Python 3.9 or newer and Node 22 or newer. Nothing has to be installed. The Node tests run the real install scripts in a throwaway home folder. The Windows scripts need PowerShell 7 (`pwsh`, or its path in `PWSH`); without it those tests are skipped, except in CI.
+
+| Path | What it holds |
+|---|---|
+| `sitebuild/pages/`, `sitebuild/content/` | Page structure, and the English and Korean text |
+| `sitebuild/content/notes.json` | The explanation and translation of each rule |
+| `sitebuild/contract.py`, `sitebuild/render.py` | Reading the contract, and turning it into HTML |
+| `docs/js/install-plan.mjs` | The install, check and undo scripts |
+| `docs/archive/` | The September 2026 edition, edited by hand |
+
+When you change a rule in `AGENTS.md`, the build warns that its note no longer matches and leaves the note out until you update `notes.json`. If you change the default install script, a test names the copies to update.
 
 ## 한국어 번역 (Korean translation)
 

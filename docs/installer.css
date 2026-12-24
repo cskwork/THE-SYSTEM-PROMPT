@@ -1,0 +1,41 @@
+/* The installer panel. Shared by the current pages and the archived edition. */
+.installer{display:grid;grid-template-columns:340px minmax(0,1fr);border:1px solid var(--rule);border-radius:4px;background:var(--sheet,var(--paper));box-shadow:var(--shade,none)}
+.cfg{margin:0;border:0;border-radius:0;background:none;padding:22px 24px 26px;border-right:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-content:start}
+.cfg[hidden]+.code{grid-column:1/-1}
+.cfg fieldset{border:0;min-width:0}
+.cfg legend{font:650 15px/1.6 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:6px}
+.cfg label{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:24px;color:var(--ink-2);padding:6px 0;cursor:pointer}
+.cfg label:hover{color:var(--ink)}
+.cfg input{accent-color:var(--gate);width:18px;height:18px;margin:3px 0 0;flex:none}
+.code{min-width:0;display:flex;flex-direction:column}
+.code .bar{display:flex;gap:16px;align-items:center;padding:10px 12px 10px 14px;border-bottom:1px solid var(--rule)}
+.code .bar>.btn{margin-left:auto}
+.tabs{display:flex}
+.tabs button{font:600 15px/24px var(--sans);color:var(--ink-3);background:none;border:0;padding:10px 12px;cursor:pointer;box-shadow:inset 0 -2px transparent}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--gate)}
+.does{padding:18px 26px;color:var(--ink-2);font-size:16px}
+.code pre{flex:1 1 380px;height:380px;border-radius:0;border-block:1px solid var(--rule-soft)}
+.code .status{margin:0;padding:10px 26px;min-height:44px}
+.btn.small{font-size:15px;padding:10px 16px}
+.btn[disabled]{background:none;border-color:var(--rule);color:var(--ink-3);cursor:not-allowed}
+
+@media (max-width:1000px){
+  .installer{grid-template-columns:minmax(0,1fr)}
+  .cfg{border-right:0;border-bottom:1px solid var(--rule);grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+}
+@media (max-width:760px){
+  .cfg{grid-template-columns:minmax(0,1fr)}
+  .code .bar{flex-wrap:wrap}
+  .tabs{flex:1 1 100%}
+  .tabs button{flex:1;padding-inline:4px}
+  .code .bar>.btn{width:100%;margin-left:0}
+  .does,.code pre,.code .status{padding-inline:20px}
+  .cfg{padding-inline:20px}
+  .code pre{font-size:13px;height:340px;flex-basis:340px}
+}
+@media print{
+  .cfg,.tabs{display:none!important}
+  .installer{display:block}
+  .code pre{height:auto;white-space:pre-wrap}
+}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- Source of docs/og.png and docs/og-ko.png. Open at 1200x630 and take a screenshot; add #ko for the Korean one. -->
+<html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;background:#fbfaf7;color:#15171c;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;padding:72px 80px;position:relative;overflow:hidden}
+.brand{font-weight:800;font-size:34px;letter-spacing:-.03em}.brand span{color:#b3372a}
+h1{font-size:84px;line-height:1.04;letter-spacing:-.04em;font-weight:800;margin-top:64px}
+p{font-size:31px;line-height:1.4;color:#4c525e;margin-top:32px;max-width:900px}
+.paths{position:absolute;left:80px;right:80px;bottom:60px;border-top:2px solid #b3372a;padding-top:20px;font:600 21px/1.4 ui-monospace,Menlo,monospace;color:#4c525e}
+[lang=ko]{word-break:keep-all}
+</style></head><body>
+<div class="brand">THE-<span>SYSTEM</span>-PROMPT</div>
+<div class="en"><h1>Understand the intent.<br>Agree on the outcome.</h1><p>One AGENTS.md for every coding agent, with each rule explained.</p></div>
+<div class="ko" lang="ko" hidden><h1>의도를 이해하고,<br>결과에 합의합니다.</h1><p>모든 코딩 에이전트가 함께 읽는 AGENTS.md 하나. 규칙마다 한국어 번역이 있습니다.</p></div>
+<div class="paths">Claude Code, Codex CLI, Gemini CLI, OpenCode, pi</div>
+<script>if(location.hash==='#ko'){document.querySelector('.en').hidden=true;document.querySelector('.ko').hidden=false}</script>
+</body></html>
