@@ -6,6 +6,7 @@
 .cfg legend{font:650 15px/1.6 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:6px}
 .cfg label{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:24px;color:var(--ink-2);padding:6px 0;cursor:pointer}
 .cfg label:hover{color:var(--ink)}
+.cfg .caution{font-size:15px;line-height:1.5;color:var(--ink-2);margin:0 0 6px 30px}
 .cfg input{accent-color:var(--gate);width:18px;height:18px;margin:3px 0 0;flex:none}
 .code{min-width:0;display:flex;flex-direction:column}
 .code .bar{display:flex;gap:16px;align-items:center;padding:10px 12px 10px 14px;border-bottom:1px solid var(--rule)}
@@ -16,6 +17,11 @@
 .tabs [aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--gate)}
 .does{padding:18px 26px;color:var(--ink-2);font-size:16px}
 .code pre{flex:1 1 380px;height:380px;border-radius:0;border-block:1px solid var(--rule-soft)}
+.folds .code pre{overflow:auto hidden}
+.folds.open .code pre{height:auto;flex-basis:auto}
+.whole{font:600 15px/24px var(--sans);color:var(--ink-2);background:none;border:0;padding:12px 26px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.whole:hover{color:var(--gate)}
+.folds:not(.open) .code pre{-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
 .code .status{margin:0;padding:10px 26px;min-height:44px}
 .btn.small{font-size:15px;padding:10px 16px}
 .btn[disabled]{background:none;border-color:var(--rule);color:var(--ink-3);cursor:not-allowed}
@@ -30,7 +36,7 @@
   .tabs{flex:1 1 100%}
   .tabs button{flex:1;padding-inline:4px}
   .code .bar>.btn{width:100%;margin-left:0}
-  .does,.code pre,.code .status{padding-inline:20px}
+  .does,.code pre,.whole,.code .status{padding-inline:20px}
   .cfg{padding-inline:20px}
   .code pre{font-size:13px;height:340px;flex-basis:340px}
 }

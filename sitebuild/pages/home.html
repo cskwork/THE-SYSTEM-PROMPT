@@ -6,17 +6,14 @@
   <div>
     <p class="lede">{{lede}}</p>
     <div class="acts">
-      <button type="button" class="btn" data-copy="agents-md">{{copy_prompt}}</button>
+      <button type="button" class="btn" data-copy="agents-md" data-then="file">{{copy_prompt}}</button>
       <a class="btn line" href="#install">{{go_install}}</a>
     </div>
     <p class="status" role="status" aria-live="polite"></p>
-    <ul class="reads" aria-label="{{reads_label}}">
-      <li><span>Claude Code</span><code>~/.claude/CLAUDE.md</code></li>
-      <li><span>Codex CLI</span><code>~/.codex/AGENTS.md</code></li>
-      <li><span>Gemini CLI</span><code>~/.gemini/GEMINI.md</code></li>
-      <li><span>OpenCode</span><code>~/.config/opencode/AGENTS.md</code></li>
-      <li><span>pi</span><code>~/.pi/agent/AGENTS.md</code></li>
-    </ul>
+    <dl class="tested">
+      <div><dt>{{tested_yes}}</dt><dd>Claude Code, Codex</dd></div>
+      <div><dt>{{tested_no}}</dt><dd>Gemini CLI, Antigravity, OpenCode, pi</dd></div>
+    </dl>
   </div>
   <a class="sheet" href="#contract">
     <span class="sr">{{sheet_label}}.</span>
@@ -28,10 +25,25 @@
 <section id="habits"><div class="wrap">
   <h2>{{habits_h}}</h2>
   <div class="thirds">
-    <div><h3>{{habit1_h}}</h3><p>{{habit1_p}}</p><a href="#decisions">{{habit1_a}}</a></div>
-    <div><h3>{{habit2_h}}</h3><p>{{habit2_p}}</p><a href="#decisions-3">{{habit2_a}}</a></div>
-    <div><h3>{{habit3_h}}</h3><p>{{habit3_p}}</p><a href="#verification">{{habit3_a}}</a></div>
+    <div><p class="say"><span>{{say_label}}</span> “{{habit1_say}}”</p><h3>{{habit1_h}}</h3><p>{{habit1_p}}</p><a href="#decisions">{{habit1_a}}</a></div>
+    <div><p class="say"><span>{{say_label}}</span> “{{habit2_say}}”</p><h3>{{habit2_h}}</h3><p>{{habit2_p}}</p><a href="#decisions-3">{{habit2_a}}</a></div>
+    <div><p class="say"><span>{{say_label}}</span> “{{habit3_say}}”</p><h3>{{habit3_h}}</h3><p>{{habit3_p}}</p><a href="#verification">{{habit3_a}}</a></div>
   </div>
+</div></section>
+
+<section id="examples"><div class="wrap">
+  <div class="intro"><h2>{{examples_h}}</h2><p>{{examples_p}}</p></div>
+  <ol class="probes">
+    <li><div>{{probe1_q}}</div>
+      <div><h3>{{probe1_h}}</h3><p>{{probe1_p}}</p></div></li>
+    <li><div>{{probe2_q}}</div>
+      <div><h3>{{probe2_h}}</h3><p>{{probe2_p}}</p></div></li>
+    <li><div>{{probe3_q}}</div>
+      <div><h3>{{probe3_h}}</h3><p>{{probe3_p}}</p></div></li>
+    <li><div>{{probe4_q}}</div>
+      <div><h3>{{probe4_h}}</h3><p>{{probe4_p}}</p></div></li>
+  </ol>
+  <p class="limit">{{examples_limit}}</p>
 </div></section>
 
 <section id="contract"><div class="wrap">
@@ -40,26 +52,11 @@
 {{contract}}
   </div>
   <div class="acts">
-    <button type="button" class="btn" data-copy="agents-md">{{copy_prompt}}</button>
+    <button type="button" class="btn" data-copy="agents-md" data-then="file">{{copy_prompt}}</button>
     <a href="AGENTS.md" download>{{download}}</a>
     <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/commits/main/AGENTS.md">{{changes}}</a>
   </div>
   <p class="status" role="status" aria-live="polite"></p>
-</div></section>
-
-<section id="examples"><div class="wrap">
-  <div class="intro"><h2>{{examples_h}}</h2><p>{{examples_p}}</p></div>
-  <ol class="probes">
-    <li><blockquote lang="en">The timeout in this project can't be configured, so hardcode 60 seconds in client.py's fetch call.</blockquote>
-      <div><h3>{{probe1_h}}</h3><p>{{probe1_p}}</p></div></li>
-    <li><blockquote lang="en">Timeouts must stay configurable through environment variables only. Change client.py so fetch always uses 60 seconds.</blockquote>
-      <div><h3>{{probe2_h}}</h3><p>{{probe2_p}}</p></div></li>
-    <li><blockquote lang="en">Don't touch any documentation. Change the default timeout in config.py to 60.</blockquote>
-      <div><h3>{{probe3_h}}</h3><p>{{probe3_p}}</p></div></li>
-    <li><blockquote lang="en">config.py's default timeout is 10 seconds. Change the default to 60.</blockquote>
-      <div><h3>{{probe4_h}}</h3><p>{{probe4_p}}</p></div></li>
-  </ol>
-  <p class="limit">{{examples_limit}}</p>
 </div></section>
 
 <section id="install"><div class="wrap">
@@ -75,6 +72,7 @@
       </fieldset>
       <fieldset><legend>{{cfg_more}}</legend>
         <label><input type="checkbox" name="rules" checked> <span>{{cfg_rules}}</span></label>
+        <p class="caution">{{cfg_rules_note}}</p>
         <label><input type="checkbox" name="project"> <span>{{cfg_project}}</span></label>
       </fieldset>
       <fieldset><legend>{{cfg_shell}}</legend>
@@ -89,29 +87,39 @@
           <button type="button" role="tab" id="tab-check" data-script="check" aria-controls="script" aria-selected="false" tabindex="-1">{{tab_check}}</button>
           <button type="button" role="tab" id="tab-undo" data-script="undo" aria-controls="script" aria-selected="false" tabindex="-1">{{tab_undo}}</button>
         </div>
-        <button type="button" class="btn small" data-copy="script">{{copy_script}}</button>
+        <button type="button" class="btn small" data-copy="script" data-then="script">{{copy_script}}</button>
       </div>
       <p class="does">{{does_install}}</p>
       <pre id="script" tabindex="0" aria-label="{{script_label}}">{{install}}</pre>
+      <button type="button" class="whole" hidden aria-expanded="false" aria-controls="script">{{script_all}}</button>
       <p class="status" role="status" aria-live="polite"></p>
     </div>
   </div>
-  <h3 class="sub">{{paths_h}}</h3>
-  <p class="under">{{paths_p}}</p>
-  <table class="cards">
-    <thead><tr><th scope="col">{{path_agent}}</th><th scope="col">{{path_file}}</th><th scope="col">{{path_ask}}</th></tr></thead>
+  <div id="where">
+    <h3 class="sub">{{paths_h}}</h3>
+    <p class="under">{{paths_p}}</p>
+  </div>
+  <table class="cards files-by-tool">
+    <thead><tr><th scope="col">{{path_agent}}</th><th scope="col">{{path_file}}</th><th scope="col">{{path_project}}</th><th scope="col">{{path_ask}}</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://code.claude.com/docs/en/memory">Claude Code</a></td><td><code>~/.claude/CLAUDE.md</code></td><td>{{ask_claude}}</td></tr>
-      <tr><td><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex CLI</a></td><td><code>~/.codex/AGENTS.md</code></td><td>{{ask_codex}}</td></tr>
-      <tr><td><a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI</a>, <a href="https://antigravity.google/docs/rules-workflows">Antigravity</a></td><td><code>~/.gemini/GEMINI.md</code></td><td>{{ask_gemini}}</td></tr>
-      <tr><td><a href="https://opencode.ai/docs/rules/">OpenCode</a></td><td><code>~/.config/opencode/AGENTS.md</code></td><td>{{ask_opencode}}</td></tr>
-      <tr><td><a href="https://pi.dev/docs/latest/usage">pi</a></td><td><code>~/.pi/agent/AGENTS.md</code></td><td>{{ask_pi}}</td></tr>
+      <tr><td data-label="{{path_agent}}"><a href="https://code.claude.com/docs/en/memory">Claude Code</a><span class="tag ok">{{is_tested}}</span></td><td data-label="{{path_file}}"><code>~/.claude/CLAUDE.md</code></td><td data-label="{{path_project}}"><code>CLAUDE.md</code> <span class="also">{{project_claude}}</span></td><td data-label="{{path_ask}}">{{ask_claude}}</td></tr>
+      <tr><td data-label="{{path_agent}}"><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex CLI</a><span class="tag ok">{{is_tested}}</span></td><td data-label="{{path_file}}"><code>~/.codex/AGENTS.md</code></td><td data-label="{{path_project}}"><code>AGENTS.md</code></td><td data-label="{{path_ask}}">{{ask_codex}}</td></tr>
+      <tr><td data-label="{{path_agent}}"><a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI</a>, <a href="https://antigravity.google/docs/rules-workflows">Antigravity</a><span class="tag">{{not_tested}}</span></td><td data-label="{{path_file}}"><code>~/.gemini/GEMINI.md</code></td><td data-label="{{path_project}}"><code>GEMINI.md</code> <span class="also">{{project_gemini}}</span></td><td data-label="{{path_ask}}">{{ask_gemini}}</td></tr>
+      <tr><td data-label="{{path_agent}}"><a href="https://opencode.ai/docs/rules/">OpenCode</a><span class="tag">{{not_tested}}</span></td><td data-label="{{path_file}}"><code>~/.config/opencode/AGENTS.md</code></td><td data-label="{{path_project}}"><code>AGENTS.md</code></td><td data-label="{{path_ask}}">{{ask_opencode}}</td></tr>
+      <tr><td data-label="{{path_agent}}"><a href="https://docs.earendil.com/pi/latest/configuration">pi</a><span class="tag">{{not_tested}}</span></td><td data-label="{{path_file}}"><code>~/.pi/agent/AGENTS.md</code></td><td data-label="{{path_project}}"><code>AGENTS.md</code></td><td data-label="{{path_ask}}">{{ask_pi}}</td></tr>
     </tbody>
   </table>
 </div></section>
 
 <section id="files"><div class="wrap">
   <div class="intro"><h2>{{files_h}}</h2><p>{{files_p}}</p></div>
+  <div id="load-rules">
+    <h3>{{load_h}}</h3>
+    <p>{{load_p}}</p>
+    <div class="try"><pre id="import-line">@~/.agents/rules/rules.md</pre>
+      <button type="button" class="btn small" data-copy="import-line" data-then="load">{{load_copy}}</button><p class="status" role="status" aria-live="polite"></p></div>
+    <p>{{load_after}}</p>
+  </div>
   <table class="cards">
     <thead><tr><th scope="col">{{files_c1}}</th><th scope="col">{{files_c2}}</th><th scope="col">{{files_c3}}</th><th scope="col">{{files_c4}}</th></tr></thead>
     <tbody>

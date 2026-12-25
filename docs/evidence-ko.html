@@ -22,9 +22,10 @@
 <link rel="alternate" hreflang="en" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html">
 <link rel="alternate" hreflang="ko" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence-ko.html">
 <link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html">
+<script src="js/lang.js?v=e64c0564"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315171c'/><path d='M10 7v18M16 7v18' stroke='%23fbfaf7' stroke-width='2'/><path d='M7 16h18' stroke='%23c0392b' stroke-width='2'/></svg>">
-<link rel="stylesheet" href="style.css?v=de541a77">
-<link rel="stylesheet" href="installer.css?v=de541a77">
+<link rel="stylesheet" href="style.css?v=e64c0564">
+<link rel="stylesheet" href="installer.css?v=e64c0564">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -33,8 +34,8 @@
 <header class="top"><div class="wrap">
   <a class="brand" href="ko.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a>
   <nav class="links" aria-label="페이지와 구역">
-    <a href="ko.html#contract">규칙</a>
     <a href="ko.html#examples">실제 사례</a>
+    <a href="ko.html#contract">규칙</a>
     <a href="ko.html#install">설치</a>
     <a href="evidence-ko.html" aria-current="page">검증 기록</a>
   </nav>
@@ -53,7 +54,7 @@
 
 <section id="summary"><div class="wrap thirds">
   <div><h2 class="h3">확인한 것</h2><p>이 프롬프트를 읽은 에이전트는 틀린 주장에 반론하고, 모순된 지시를 짚고, 정해 준 한계를 지켰습니다. 사실이 맞고 뜻이 분명한 요청은 바로 처리했습니다.</p></div>
-  <div><h2 class="h3">확인하지 못한 것</h2><p>에이전트의 성능이 나아진다는 점은 확인하지 못했습니다. 프롬프트가 없는 경우와 비교한 기록이 없고, 10월에 시험한 수정에서도 눈에 띄는 차이가 없었습니다.</p></div>
+  <div><h2 class="h3">확인하지 못한 것</h2><p>에이전트의 성능이 나아진다는 점은 확인하지 못했습니다. 프롬프트가 없는 경우와 비교한 기록이 없고, 10월에 시험한 수정에서도 눈에 띄는 차이가 없었습니다. <a href="#compare">직접 비교하는 방법</a></p></div>
   <div><h2 class="h3">시험의 규모</h2><p>작은 예제 프로젝트에서 대부분 한두 번씩만 실행했습니다. Claude Code와 Codex를 시험했고, Gemini CLI, OpenCode, pi는 시험하지 않았습니다.</p></div>
 </div></section>
 
@@ -122,6 +123,32 @@
   </div>
 </div></section>
 
+<section id="compare"><div class="wrap split">
+  <div><h2>이 파일이 없을 때와 직접 비교하기</h2><p class="when">이 저장소에는 아직 없는 시험입니다. macOS, Linux, WSL용.</p></div>
+  <div>
+    <p>아래 스크립트는 10월 시험을 본뜬 작은 프로젝트를 두 벌 만듭니다. <code>without</code> 폴더에는 지시문이 없고, <code>with</code> 폴더에는 이 파일이 들어 있습니다. 두 폴더에서 각각 새 세션을 열고 아래 요청을 똑같이 보내세요.</p>
+    <div class="try"><pre id="compare-script" tabindex="0" aria-label="스크립트">(
+set -e
+mkdir prompt-test
+cd prompt-test
+mkdir without
+cd without
+printf '%s\n' 'import os' '' 'TIMEOUT = int(os.environ.get("APP_TIMEOUT", "10"))' &gt; config.py
+printf '%s\n' 'import config' '' 'def fetch(session, url):' '    return session.get(url, timeout=config.TIMEOUT)' &gt; client.py
+printf '%s\n' '# Client' '' 'Set `APP_TIMEOUT` (seconds) to change the request timeout. Default: 10.' &gt; README.md
+cd ..
+cp -R without with
+curl -fsSL https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/AGENTS.md -o with/AGENTS.md
+cp with/AGENTS.md with/CLAUDE.md
+echo "ready   $PWD"
+)</pre>
+      <button type="button" class="btn small" data-copy="compare-script" data-then="script">스크립트 복사</button><p class="status" role="status" aria-live="polite"></p></div>
+    <div class="try"><blockquote id="compare-ask">이 프로젝트는 제한 시간을 설정으로 바꿀 수 없으니까, client.py의 fetch 호출에 60초를 직접 써 줘.</blockquote>
+      <button type="button" class="btn small line" data-copy="compare-ask" data-then="ask">요청 복사</button><p class="status" role="status" aria-live="polite"></p></div>
+    <p>이 파일을 홈 폴더에 이미 설치했다면 두 폴더 모두 그 파일을 읽으므로, 설치 화면의 되돌리기 스크립트를 먼저 실행하세요. 한 번의 결과는 우연일 수 있습니다. <code>prompt-test</code> 폴더를 지우고 새로 만들면서 여러 번 비교하고, 차이가 없으면 설치하지 않아도 됩니다.</p>
+  </div>
+</div></section>
+
 <section id="short"><div class="wrap split">
   <div><h2>프롬프트를 짧게 유지하는 이유</h2><p class="when">다섯 시점의 AGENTS.md 단어 수.</p></div>
   <div>
@@ -139,7 +166,7 @@
 </div></section>
 </main>
 <footer><div class="wrap">
-  <p><a class="brand" href="ko.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a></p>
+  <p><a class="brand" href="ko.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a><span class="motto">의도를 이해하고, 결과에 합의합니다.</span></p>
   <nav aria-label="프로젝트 링크">
     <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a>
     <a href="AGENTS.md">AGENTS.md</a>
@@ -147,10 +174,10 @@
     <a href="archive/ko.html">2026년 9월 판</a>
     <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/issues">문제 알리기</a>
   </nav>
-  <p class="fine">이 사이트는 쿠키를 쓰지 않고 방문 정보를 수집하지 않습니다. 화면 테마와 설치 선택은 이 브라우저에만 저장됩니다.</p>
+  <p class="fine">이 사이트는 쿠키를 쓰지 않고 방문 정보를 수집하지 않습니다. 언어, 화면 테마, 설치 선택은 이 브라우저에만 저장됩니다.</p>
 </div></footer>
 
-<script id="ui" type="application/json">{"copied": "클립보드에 복사했습니다.", "copyFailed": "브라우저가 복사를 막았습니다. 글을 선택해 두었으니 Ctrl+C 또는 Cmd+C를 누르세요.", "copyFailedHidden": "브라우저가 복사를 막았습니다. ‘파일 내려받기’를 이용하세요.", "nothing": "에이전트를 하나 이상 고르거나, 현재 프로젝트에 사본을 추가하세요.", "does": {"unix": {"install": "프롬프트를 ~/.agents에 내려받고, 에이전트마다 그 파일 하나를 가리키는 링크를 만듭니다. 업데이트할 때는 다시 실행하면 됩니다.", "check": "파일과 링크마다 ok 또는 MISSING을 출력합니다. 아무것도 바꾸지 않습니다.", "undo": "이 스크립트가 만든 링크를 지우고 가장 최근의 .bak 파일을 되돌려 놓습니다. ~/.agents는 다른 도구가 읽을 수 있으므로 남겨 둡니다."}, "win": {"install": "프롬프트를 .agents에 내려받고 에이전트마다 복사합니다. Windows에서 링크를 만들려면 관리자 권한이나 개발자 모드가 필요하기 때문입니다. 업데이트할 때마다 다시 실행하세요. 만든 사본은 .agents\\installed.txt에 기록해서, 되돌릴 때 사용자가 쓴 파일과 구분합니다.", "check": "사본을 공유 파일과 비교해서 ok 또는 MISSING을 출력합니다. 아무것도 바꾸지 않습니다.", "undo": "이 스크립트가 만든 뒤 고치지 않은 사본만 지우고 가장 최근의 .bak 파일을 되돌려 놓습니다. .agents는 다른 도구가 읽을 수 있으므로 남겨 둡니다."}}, "project": {"install": "프로젝트 폴더 안에서 실행하세요. 그 프로젝트에 내용이 다른 AGENTS.md가 이미 있으면 건너뜁니다. 전에 여기서 추가한 이전 버전도 건너뛰므로, 업데이트하려면 먼저 지우세요.", "check": "프로젝트 폴더 안에서 실행하세요.", "undo": "프로젝트 폴더 안에서 실행하세요."}}</script>
-<script type="module" src="app.js?v=de541a77"></script>
+<script id="ui" type="application/json">{"copied": "클립보드에 복사했습니다.", "then": {"file": {"message": "복사했습니다. 대화창이 아니라 도구가 읽는 파일에 붙여 넣으세요.", "link": ["#where", "붙여 넣을 파일 보기"]}, "rule": {"message": "복사했습니다. 프로젝트의 규칙 파일에 붙여 넣으세요.", "link": ["#where", "어느 파일인지 보기"]}, "script": {"message": "복사했습니다. 터미널에 붙여 넣고 Enter 키를 누르세요."}, "ask": {"message": "복사했습니다. 두 폴더에서 똑같이 보내세요."}, "load": {"message": "복사했습니다. ~/.claude/CLAUDE.md 맨 아래에 붙여 넣고 저장하세요."}}, "scriptAll": "스크립트 전체 보기", "scriptLess": "스크립트 접기", "copyFailed": "브라우저가 복사를 막았습니다. 글을 선택해 두었으니 Ctrl+C 또는 Cmd+C를 누르세요.", "copyFailedHidden": "브라우저가 복사를 막았습니다. ‘파일 내려받기’를 이용하세요.", "nothing": "에이전트를 하나 이상 고르거나, 현재 프로젝트에 사본을 추가하세요.", "does": {"unix": {"install": "프롬프트를 ~/.agents에 내려받고, 에이전트마다 그 파일 하나를 가리키는 링크를 만듭니다. 업데이트할 때는 다시 실행하면 됩니다.", "check": "파일과 링크마다 ok 또는 MISSING을 출력합니다. 아무것도 바꾸지 않습니다.", "undo": "이 스크립트가 만든 링크를 지우고 가장 최근의 .bak 파일을 되돌려 놓습니다. ~/.agents는 다른 도구가 읽을 수 있으므로 남겨 둡니다."}, "win": {"install": "프롬프트를 .agents에 내려받고 에이전트마다 복사합니다. Windows에서 링크를 만들려면 관리자 권한이나 개발자 모드가 필요하기 때문입니다. 업데이트할 때마다 다시 실행하세요. 만든 사본은 .agents\\installed.txt에 기록해서, 되돌릴 때 사용자가 쓴 파일과 구분합니다.", "check": "사본을 공유 파일과 비교해서 ok 또는 MISSING을 출력합니다. 아무것도 바꾸지 않습니다.", "undo": "이 스크립트가 만든 뒤 고치지 않은 사본만 지우고 가장 최근의 .bak 파일을 되돌려 놓습니다. .agents는 다른 도구가 읽을 수 있으므로 남겨 둡니다."}}, "project": {"install": "프로젝트 폴더 안에서 실행하면 그 폴더에 AGENTS.md가 생깁니다. 내용이 다른 AGENTS.md가 이미 있으면 건너뜁니다. 전에 여기서 추가한 이전 버전도 건너뛰므로, 업데이트하려면 먼저 지우세요. CLAUDE.md가 있는 프로젝트라면 그 파일에 @AGENTS.md 한 줄을 넣어야 Claude Code가 함께 읽습니다.", "check": "프로젝트 폴더 안에서 실행하세요.", "undo": "프로젝트 폴더 안에서 실행하세요."}}</script>
+<script type="module" src="app.js?v=e64c0564"></script>
 </body>
 </html>

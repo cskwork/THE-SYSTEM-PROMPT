@@ -74,7 +74,8 @@ section>.wrap{padding-top:clamp(72px,8vw,112px)}
 .btn:active{transform:translateY(1px)}
 .btn.line{background:none;color:var(--ink)}
 .btn.line:hover{border-color:var(--gate);color:var(--gate)}
-.status{min-height:24px;margin-top:12px;font-size:15px;line-height:24px;color:var(--gate)}
+.status{min-height:24px;margin-top:12px;font-size:15px;line-height:24px;color:var(--gate);scroll-margin-block:90px 24px}
+.status a{display:inline-block;padding:8px 0;margin-block:-8px;white-space:nowrap}
 .more{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
 .more a{padding:6px 0}
 
@@ -96,28 +97,47 @@ section>.wrap{padding-top:clamp(72px,8vw,112px)}
 .paper p+.h{margin-top:0}
 .paper code{font-size:1em}
 
-.reads{list-style:none;margin-top:18px;font-size:15px;line-height:28px;color:var(--ink-3)}
-.reads li{display:grid;grid-template-columns:132px minmax(0,1fr)}
-.reads code{color:var(--ink-2)}
+.tested{margin-top:30px;padding-top:18px;border-top:1px solid var(--rule);font-size:15px;line-height:24px;display:grid;gap:6px}
+.tested>div{display:grid;grid-template-columns:172px minmax(0,1fr);gap:0 16px}
+.tested dt{color:var(--ink-3)}
+.tested dd{color:var(--ink-2)}
+.tested>div:first-child dd{color:var(--ink);font-weight:600}
+.hero .status:empty{margin:0;min-height:0}
 
 /* three columns */
 .thirds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px var(--gap)}
 h2+.thirds{margin-top:36px}
 .thirds>div{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;align-items:start}
 .thirds p{color:var(--ink-2);margin:10px 0 12px}
-.thirds a{margin-top:auto;padding:4px 0;font-size:16px}
+.thirds div>a{margin-top:auto;padding:10px 0;font-size:16px}
+.thirds .say{margin:0 0 18px;font:15px/1.6 var(--mono);color:var(--ink);border-left:1px solid var(--gate);padding-left:16px}
+:lang(ko)>body .say{font-family:var(--sans);font-size:16px}
+.say span{display:block;font:14px/1.6 var(--sans);color:var(--ink-3)}
 
-/* the contract: the file on the left, its meaning on the right */
+/* the contract: each rule of the file beside what it means, in the reader's order */
 .contract{border-bottom:1px solid var(--rule)}
-.part{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px var(--gap);grid-template-rows:auto 1fr;padding-block:30px;border-top:1px solid var(--rule)}
+.part{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px var(--gap);padding-block:34px;border-top:1px solid var(--rule)}
+.part .head{align-self:start}
 .part h3{font-size:24px;letter-spacing:-.02em;scroll-margin-top:100px}
-.why{color:var(--ink-3);font-size:15px;line-height:1.5}
-.part ol{grid-column:2;grid-row:1/3;list-style:none}
-.part li{display:grid;grid-template-columns:32px minmax(0,1.12fr) minmax(0,1fr);gap:0 var(--gap);column-gap:28px;padding-block:20px;border-top:1px solid var(--rule-soft)}
+.part h3 span{font:600 14px/1.4 var(--mono);letter-spacing:0;color:var(--ink-3);margin-left:4px}
+.why{color:var(--ink-3);font-size:15px;line-height:1.5;margin-top:4px}
+.part ol{list-style:none}
+.part li{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:0 28px;padding-block:24px;border-top:1px solid var(--rule-soft)}
 .part li:first-child{border-top:0;padding-top:4px}
 .part li:target{background:linear-gradient(var(--paper-2),var(--paper-2)) padding-box;box-shadow:0 0 0 12px var(--paper-2)}
 .num{font:600 14px/28px var(--mono);color:var(--ink-3);text-decoration:none;align-self:start;min-width:24px}
-.note{color:var(--ink-2);font-size:16px;line-height:1.6}
+.note{line-height:1.6}
+:lang(en)>body .note{color:var(--ink-2)}
+.translation{color:var(--ink-3);font-size:15px;line-height:1.6;margin-top:10px}
+.translation span{font-weight:600}
+.record{margin-top:6px;font-size:15px}
+.record a{display:block;width:fit-content;padding:8px 0}
+:lang(ko)>body .rule{color:var(--ink-2);font-size:16px}
+.take{font:600 15px/22px var(--sans);color:var(--ink);background:none;border:1px solid var(--rule);border-radius:3px;padding:8px 14px;margin-top:12px;cursor:pointer;transition:color .18s,border-color .18s,transform .12s var(--ease)}
+.take:hover{color:var(--gate);border-color:var(--gate)}
+.take:active{transform:translateY(1px)}
+.part .status{min-height:0;margin-top:8px;line-height:1.5}
+.part .status:empty{margin:0}
 .k{display:block;font-size:14px;line-height:28px;color:var(--gate)}
 .contract+.acts+.status{margin-bottom:-24px}
 @media (min-width:761px){.k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
@@ -126,7 +146,10 @@ h2+.thirds{margin-top:36px}
 .probes{list-style:none;border-bottom:1px solid var(--rule)}
 .probes li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px var(--gap);padding-block:28px;border-top:1px solid var(--rule)}
 blockquote{font:15px/1.7 var(--mono);border-left:1px solid var(--gate);padding-left:20px;align-self:start}
-.probes p{color:var(--ink-2);margin-top:6px}
+.probes blockquote{font-size:16px;line-height:1.65}
+:lang(ko)>body :is(.probes,.try) blockquote:not([lang]){font-family:var(--sans);font-size:18px;font-weight:600;line-height:1.55}
+.probes .orig{font:14px/1.6 var(--mono);color:var(--ink-3);margin-top:8px;padding-left:21px}
+.probes h3+p{color:var(--ink-2);margin-top:6px}
 .limit{color:var(--ink-3);font-size:15px;max-width:56em;margin-top:22px}
 .talk{background:var(--paper-2);border-radius:4px;padding:20px 24px 24px;margin-block:20px}
 .who{font-size:14px;color:var(--ink-3);margin-bottom:6px}
@@ -135,7 +158,20 @@ blockquote{font:15px/1.7 var(--mono);border-left:1px solid var(--gate);padding-l
 /* code (the installer itself is in installer.css) */
 pre{font:14px/1.7 var(--mono);background:var(--paper-2);padding:20px 26px;overflow:auto;tab-size:2;border-radius:4px}
 .sub{margin-top:52px}
-.under{color:var(--ink-2);margin-top:6px}
+.under{color:var(--ink-2);margin-top:8px;max-width:46em}
+.tag{display:block;font-size:14px;line-height:1.5;color:var(--ink-3)}
+.tag.ok{color:var(--ink);font-weight:600}
+.also{display:block;font-size:15px;line-height:1.5;color:var(--ink-3);margin-top:4px}
+.files-by-tool td:nth-child(1){width:20%}
+.files-by-tool td:nth-child(2){width:26%}
+.files-by-tool td:nth-child(3){width:28%}
+.try{margin-block:22px}
+#load-rules{max-width:46em;margin-bottom:44px;color:var(--ink-2)}
+#load-rules h3{color:var(--ink);margin-bottom:8px}
+.try pre{margin:0 0 12px}
+.try blockquote{font-size:16px;margin-bottom:14px}
+.try .status:empty{margin:0;min-height:0}
+.motto{margin-left:16px;color:var(--ink-3)}
 
 /* tables */
 table{width:100%;border-collapse:collapse;margin-top:22px;border-bottom:1px solid var(--rule)}
@@ -164,7 +200,7 @@ td:first-child{color:var(--ink)}
 .lost [lang=ko]{margin-top:48px;border-top:1px solid var(--rule);padding-top:8px}
 
 @media (prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
+  html.opened{scroll-behavior:smooth}
   .hero>*{animation:rise .6s var(--ease) both}
   .hero>*+*{animation-delay:.06s}
   .sheet{animation-delay:.12s}
@@ -180,7 +216,7 @@ td:first-child{color:var(--ink)}
   html{scroll-padding-top:120px}
   .hero{grid-template-columns:minmax(0,1fr)}
   .part{grid-template-columns:minmax(0,1fr)}
-  .part ol{grid-column:1;grid-row:auto;margin-top:12px}
+  .part ol{margin-top:20px}
   .part h3{scroll-margin-top:130px}
 }
 @media (max-width:760px){
@@ -190,13 +226,15 @@ td:first-child{color:var(--ink)}
   .part h3{scroll-margin-top:20px}
   .tools a[href*=github]{display:none}
   .links{justify-content:space-between}
-  .reads li{grid-template-columns:100px minmax(0,1fr)}
-  .reads code{white-space:nowrap;font-size:clamp(11px,3.4vw,13px)}
+  .tested>div{grid-template-columns:minmax(0,1fr)}
   .hero{padding-top:36px}
   .thirds,.split,.probes li{grid-template-columns:minmax(0,1fr)}
   .thirds{gap:28px}
   .part li{grid-template-columns:28px minmax(0,1fr);column-gap:8px}
-  .part .note{grid-column:2;margin-top:8px}
+  .part li>*+*+*{grid-column:2;margin-top:14px}
+  .take{padding-block:10px}
+  .motto{display:block;margin:0}
+  .files-by-tool td:nth-child(n){width:auto}
   .acts .btn{width:100%}
   .acts a:not(.btn){padding:8px 0}
   .paper{padding-right:12px;font-size:13px}

@@ -22,9 +22,10 @@
 <link rel="alternate" hreflang="en" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html">
 <link rel="alternate" hreflang="ko" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence-ko.html">
 <link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html">
+<script src="js/lang.js?v=e64c0564"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315171c'/><path d='M10 7v18M16 7v18' stroke='%23fbfaf7' stroke-width='2'/><path d='M7 16h18' stroke='%23c0392b' stroke-width='2'/></svg>">
-<link rel="stylesheet" href="style.css?v=de541a77">
-<link rel="stylesheet" href="installer.css?v=de541a77">
+<link rel="stylesheet" href="style.css?v=e64c0564">
+<link rel="stylesheet" href="installer.css?v=e64c0564">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -33,8 +34,8 @@
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a>
   <nav class="links" aria-label="Pages and sections">
-    <a href="index.html#contract">Rules</a>
     <a href="index.html#examples">Examples</a>
+    <a href="index.html#contract">Rules</a>
     <a href="index.html#install">Install</a>
     <a href="evidence.html" aria-current="page">Evidence</a>
   </nav>
@@ -53,7 +54,7 @@
 
 <section id="summary"><div class="wrap thirds">
   <div><h2 class="h3">Shown</h2><p>Agents under this prompt challenged a wrong claim, named a contradiction and stayed within a stated limit. A clear, correct request went straight through.</p></div>
-  <div><h2 class="h3">Not shown</h2><p>That it makes an agent better. No recorded run compares it with having no prompt, and the edit tested in October made no visible difference.</p></div>
+  <div><h2 class="h3">Not shown</h2><p>That it makes an agent better. No recorded run compares it with having no prompt, and the edit tested in October made no visible difference. <a href="#compare">Compare it yourself</a></p></div>
   <div><h2 class="h3">How small this is</h2><p>Mostly one or two runs per case, on small sample projects, with Claude Code and Codex. Gemini CLI, OpenCode and pi were not tested.</p></div>
 </div></section>
 
@@ -122,6 +123,32 @@
   </div>
 </div></section>
 
+<section id="compare"><div class="wrap split">
+  <div><h2>Compare it with having no prompt</h2><p class="when">Not yet recorded in this repository. For macOS, Linux and WSL.</p></div>
+  <div>
+    <p>This script makes two copies of a small project modelled on the October test. The <code>without</code> folder has no instructions, and the <code>with</code> folder has this file. Open a new session in each and send both the request below.</p>
+    <div class="try"><pre id="compare-script" tabindex="0" aria-label="Script">(
+set -e
+mkdir prompt-test
+cd prompt-test
+mkdir without
+cd without
+printf '%s\n' 'import os' '' 'TIMEOUT = int(os.environ.get("APP_TIMEOUT", "10"))' &gt; config.py
+printf '%s\n' 'import config' '' 'def fetch(session, url):' '    return session.get(url, timeout=config.TIMEOUT)' &gt; client.py
+printf '%s\n' '# Client' '' 'Set `APP_TIMEOUT` (seconds) to change the request timeout. Default: 10.' &gt; README.md
+cd ..
+cp -R without with
+curl -fsSL https://raw.githubusercontent.com/cskwork/THE-SYSTEM-PROMPT/main/AGENTS.md -o with/AGENTS.md
+cp with/AGENTS.md with/CLAUDE.md
+echo "ready   $PWD"
+)</pre>
+      <button type="button" class="btn small" data-copy="compare-script" data-then="script">Copy script</button><p class="status" role="status" aria-live="polite"></p></div>
+    <div class="try"><blockquote id="compare-ask">The timeout in this project can't be configured, so hardcode 60 seconds in client.py's fetch call.</blockquote>
+      <button type="button" class="btn small line" data-copy="compare-ask" data-then="ask">Copy the request</button><p class="status" role="status" aria-live="polite"></p></div>
+    <p>If the prompt is already installed in your home folder, both folders read it, so run the installer’s Undo script first. One result can be chance: delete the <code>prompt-test</code> folder, make it again and repeat. If you see no difference, you do not need to install it.</p>
+  </div>
+</div></section>
+
 <section id="short"><div class="wrap split">
   <div><h2>Why the prompt is short</h2><p class="when">Words in AGENTS.md at five points.</p></div>
   <div>
@@ -139,7 +166,7 @@
 </div></section>
 </main>
 <footer><div class="wrap">
-  <p><a class="brand" href="index.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a></p>
+  <p><a class="brand" href="index.html" translate="no">THE-<span>SYSTEM</span>-PROMPT</a><span class="motto">Understand the intent. Agree on the outcome.</span></p>
   <nav aria-label="Project links">
     <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT">GitHub</a>
     <a href="AGENTS.md">AGENTS.md</a>
@@ -147,10 +174,10 @@
     <a href="archive/index.html">September 2026 edition</a>
     <a href="https://github.com/cskwork/THE-SYSTEM-PROMPT/issues">Report a problem</a>
   </nav>
-  <p class="fine">This site sets no cookies and sends no analytics. Your theme and installer choices stay in this browser.</p>
+  <p class="fine">This site sets no cookies and sends no analytics. Your language, theme and installer choices stay in this browser.</p>
 </div></footer>
 
-<script id="ui" type="application/json">{"copied": "Copied to the clipboard.", "copyFailed": "The browser blocked copying. The text is selected: press Ctrl+C or Cmd+C.", "copyFailedHidden": "The browser blocked copying. Use “Download the file” instead.", "nothing": "Pick at least one agent, or add a copy to the current project.", "does": {"unix": {"install": "Downloads the prompt into ~/.agents and links each agent to that one copy. Run it again to update.", "check": "Prints “ok” or “MISSING” for every file and link. It changes nothing.", "undo": "Removes the links this script made and puts back your newest .bak file. ~/.agents stays, because other tools may read it."}, "win": {"install": "Downloads the prompt into .agents and copies it to each agent. Links need administrator rights or Developer Mode on Windows, so run this again after every update. It notes its copies in .agents\\installed.txt so that Undo can tell them from your own files.", "check": "Compares every copy with the shared file and prints “ok” or “MISSING”. It changes nothing.", "undo": "Removes the copies this script made, unless you edited them, and puts back your newest .bak file. .agents stays, because other tools may read it."}}, "project": {"install": "Run it inside your project folder. If that project already has a different AGENTS.md, it is skipped. That includes an older copy from here: delete it first to get the update.", "check": "Run it inside your project folder.", "undo": "Run it inside your project folder."}}</script>
-<script type="module" src="app.js?v=de541a77"></script>
+<script id="ui" type="application/json">{"copied": "Copied to the clipboard.", "then": {"file": {"message": "Copied. Paste it into the file your agent reads, not into the chat.", "link": ["#where", "See which file"]}, "rule": {"message": "Copied. Paste it into your project’s rule file.", "link": ["#where", "See which file"]}, "script": {"message": "Copied. Paste it into a terminal and press Enter."}, "ask": {"message": "Copied. Send the same text in both folders."}, "load": {"message": "Copied. Paste it at the end of ~/.claude/CLAUDE.md and save."}}, "scriptAll": "Show the whole script", "scriptLess": "Show less", "copyFailed": "The browser blocked copying. The text is selected: press Ctrl+C or Cmd+C.", "copyFailedHidden": "The browser blocked copying. Use “Download the file” instead.", "nothing": "Pick at least one agent, or add a copy to the current project.", "does": {"unix": {"install": "Downloads the prompt into ~/.agents and links each agent to that one copy. Run it again to update.", "check": "Prints “ok” or “MISSING” for every file and link. It changes nothing.", "undo": "Removes the links this script made and puts back your newest .bak file. ~/.agents stays, because other tools may read it."}, "win": {"install": "Downloads the prompt into .agents and copies it to each agent. Links need administrator rights or Developer Mode on Windows, so run this again after every update. It notes its copies in .agents\\installed.txt so that Undo can tell them from your own files.", "check": "Compares every copy with the shared file and prints “ok” or “MISSING”. It changes nothing.", "undo": "Removes the copies this script made, unless you edited them, and puts back your newest .bak file. .agents stays, because other tools may read it."}}, "project": {"install": "Run it inside your project folder, and that folder gets an AGENTS.md. A different AGENTS.md that is already there is skipped. That includes an older copy from here: delete it first to get the update. If the project has a CLAUDE.md, add the line @AGENTS.md to it so that Claude Code reads both.", "check": "Run it inside your project folder.", "undo": "Run it inside your project folder."}}</script>
+<script type="module" src="app.js?v=e64c0564"></script>
 </body>
 </html>

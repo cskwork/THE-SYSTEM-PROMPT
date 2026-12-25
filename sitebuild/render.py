@@ -14,24 +14,52 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
 
 
+def attribute(text):
+    """A value for a double-quoted attribute. Line breaks survive in every browser as &#10;."""
+    return escape(text).replace('\n', '&#10;')
+
+
 def contract(sections, notes, copy):
-    """The full contract, section by section, with each rule beside its note."""
-    lang = copy['lang']
-    blocks = []
-    for section in sections:
-        anchor = slug(section.title)
-        rows = []
-        for number, rule in enumerate(section.rules, 1):
-            note = notes.get(rule)
-            aside = f'<p class="note"><span class="k">{copy["note_label"]}</span>{inline(note[lang])}</p>' if note else ''
-            rows.append(
-                f'<li id="{anchor}-{number}"><a class="num" href="#{anchor}-{number}" '
-                f'aria-label="{copy["rule_link"]} {section.title} {number}">{number}</a>'
-                f'<p class="rule" lang="en">{inline(rule)}</p>{aside}</li>')
-        blocks.append(
-            f'<section class="part" aria-labelledby="{anchor}"><h3 id="{anchor}" lang="en">{escape(section.title)}</h3>'
-            f'<p class="why">{copy["parts"].get(section.title, "")}</p><ol>{"".join(rows)}</ol></section>')
-    return '\n'.join(blocks)
+    """The full contract, section by section. Each rule stands beside what it means in practice."""
+    return '\n'.join(_section(section, notes, copy) for section in sections)
+
+
+def _section(section, notes, copy):
+    anchor = slug(section.title)
+    name = copy['part_names'].get(section.title, section.title)
+    original = '' if name == section.title else f' <span lang="en">{escape(section.title)}</span>'
+    text = '\n'.join([f'## {section.title}', *(f'- {rule}' for rule in section.rules)])
+    rows = ''.join(_rule(rule, f'{anchor}-{number}', f'{name} {number}', number, notes.get(rule), copy)
+                   for number, rule in enumerate(section.rules, 1))
+    return (
+        f'<section class="part" aria-labelledby="{anchor}"><div class="head"><h3 id="{anchor}">{escape(name)}{original}</h3>'
+        f'<p class="why">{copy["parts"].get(section.title, "")}</p>'
+        f'<button type="button" class="take" data-copy="" data-then="rule" data-text="{attribute(text)}">'
+        f'{copy["copy_part"].format(count=len(section.rules))}</button>'
+        f'<p class="status" role="status" aria-live="polite"></p></div><ol>{rows}</ol></section>')
+
+
+def _rule(rule, anchor, label, number, note, copy):
+    aside = ''
+    if note:
+        aside = f'<p class="note"><span class="k">{copy["note_label"]}</span>{inline(note[copy["lang"]])}</p>'
+        if copy['lang'] == 'ko':
+            aside += f'<p class="translation"><span>{copy["translation_label"]}</span> {inline(note["translation"])}</p>'
+        if note.get('record'):
+            record = note['record'][copy['lang']]
+            aside += (f'<p class="record"><a href="{copy["evidence_page"]}#{note["record"]["section"]}">'
+                      f'{record["tested"]}</a> {record["untested"]}</p>')
+    source = (
+        f'<div class="source"><p class="rule" lang="en" id="{anchor}-text">{inline(rule)}</p>'
+        f'<button type="button" class="take" data-copy="{anchor}-text" data-then="rule" data-text="{attribute("- " + rule)}" '
+        f'aria-label="{copy["copy_rule"]}: {label}">{copy["copy_rule"]}</button>'
+        f'<p class="status" role="status" aria-live="polite"></p></div>')
+    # Korean readers get the meaning first and the English file second.
+    cells = [f'<div class="meaning">{aside}</div>', source]
+    if copy['lang'] == 'en':
+        cells.reverse()
+    return (f'<li id="{anchor}"><a class="num" href="#{anchor}" aria-label="{copy["rule_link"]} {label}">{number}</a>'
+            f'{"".join(cells)}</li>')
 
 
 def sheet(sections):

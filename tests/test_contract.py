@@ -1,5 +1,7 @@
 import json
+import re
 import unittest
+from html import unescape
 from pathlib import Path
 
 from sitebuild import contract, render
@@ -55,6 +57,53 @@ class ContractTest(unittest.TestCase):
 
 
 class RenderTest(unittest.TestCase):
+    def test_copy_buttons_carry_the_exact_lines_of_the_file(self):
+        source = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        for page in ('index.html', 'ko.html'):
+            html = (ROOT / 'docs' / page).read_text(encoding='utf-8')
+            copied = [unescape(text) for text in re.findall(r'data-then="rule" data-text="([^"]*)"', html)]
+            parts = [text for text in copied if text.startswith('## ')]
+            self.assertEqual('# Operating instructions\n\n' + '\n\n'.join(parts), source.rstrip(), page)
+            self.assertEqual([text for text in copied if text.startswith('- ')],
+                             [line for line in source.splitlines() if line.startswith('- ')], page)
+
+    def test_every_rule_has_a_plain_note_and_its_record_exists(self):
+        notes = json.loads((ROOT / 'sitebuild/content/notes.json').read_text(encoding='utf-8'))
+        page = (ROOT / 'sitebuild/pages/evidence.html').read_text(encoding='utf-8')
+        for note in notes:
+            self.assertTrue(note['en'] and note['ko'] and note['translation'], note['rule'])
+            if 'record' in note:
+                self.assertIn(f'<section id="{note["record"]["section"]}">', page)
+
+    def test_a_record_link_says_what_was_tested_and_what_was_not(self):
+        notes = json.loads((ROOT / 'sitebuild/content/notes.json').read_text(encoding='utf-8'))
+        records = [note['record'] for note in notes if 'record' in note]
+        for page, lang in (('index.html', 'en'), ('ko.html', 'ko')):
+            html = (ROOT / 'docs' / page).read_text(encoding='utf-8')
+            shown = re.findall(r'<p class="record"><a href="[^"#]+#([^"]+)">(.+?)</a> (.+?)</p>', html)
+            self.assertEqual(shown, [(r['section'], r[lang]['tested'], r[lang]['untested']) for r in records], page)
+            self.assertEqual(len({tested for _, tested, _ in shown}), len(records), 'one general label for every record')
+
+    def test_the_site_says_how_to_load_rules_while_the_prompt_only_names_the_path(self):
+        # evidence/behavior-probes-2026-11-10.md: Claude Code did not open a file named by its path alone.
+        line = '@~/.agents/rules/rules.md'
+        self.assertNotIn(line, (ROOT / 'AGENTS.md').read_text(encoding='utf-8'),
+                         'The prompt imports rules.md now: rewrite #load-rules and the installer note.')
+        for page in ('index.html', 'ko.html', 'evidence.html', 'evidence-ko.html'):
+            html = (ROOT / 'docs' / page).read_text(encoding='utf-8')
+            self.assertIn(f'<pre id="import-line">{line}</pre>', html, page)
+        for page in ('index.html', 'ko.html'):
+            html = (ROOT / 'docs' / page).read_text(encoding='utf-8')
+            option = html.split('name="rules"')[1].split('</fieldset>')[0]
+            self.assertIn('href="#load-rules"', option.split('name="project"')[0], page)
+
+    def test_both_languages_have_the_same_anchors_so_the_language_link_keeps_the_place(self):
+        for english, korean in (('index.html', 'ko.html'), ('evidence.html', 'evidence-ko.html')):
+            anchors = [re.findall(r' id="([^"]+)"', (ROOT / 'docs' / page).read_text(encoding='utf-8')) for page in (english, korean)]
+            self.assertEqual(sorted(anchors[0]), sorted(anchors[1]))
+            links = re.findall(r'href="#([^"]+)"', (ROOT / 'docs' / korean).read_text(encoding='utf-8'))
+            self.assertLessEqual(set(links), set(anchors[1]))
+
     def test_inline_escapes_html_and_marks_code(self):
         self.assertEqual(render.inline('a < b & `x<y>`'), 'a &lt; b &amp; <code>x&lt;y&gt;</code>')
 
