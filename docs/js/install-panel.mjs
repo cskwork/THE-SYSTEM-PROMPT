@@ -41,6 +41,7 @@ export function setUpInstallPanel(text, { prompt, store = 'install-choices' } = 
   const does = panel.querySelector('.does');
   const copy = panel.querySelector('[data-copy]');
   const status = panel.querySelector('.status');
+  const whole = panel.querySelector('.whole'); // the archived edition has none and scrolls inside the box
   let shown = 'install';
 
   function render() {
@@ -48,6 +49,7 @@ export function setUpInstallPanel(text, { prompt, store = 'install-choices' } = 
     const plan = buildPlan(choices, { prompt });
     output.hidden = !plan;
     copy.disabled = !plan;
+    if (whole) whole.hidden = !plan;
     output.textContent = plan ? plan[shown] : '';
     output.scrollTop = 0;
     does.textContent = plan
@@ -77,6 +79,12 @@ export function setUpInstallPanel(text, { prompt, store = 'install-choices' } = 
     show(tabs[(next + tabs.length) % tabs.length]);
   });
   for (const tab of tabs) tab.addEventListener('click', () => show(tab));
+  whole?.addEventListener('click', () => {
+    const open = panel.classList.toggle('open');
+    whole.setAttribute('aria-expanded', open);
+    whole.textContent = open ? text.scriptLess : text.scriptAll;
+    if (!open) output.scrollIntoView({ block: 'nearest' });
+  });
   form.addEventListener('change', () => save(store, render()));
   form.addEventListener('submit', (event) => event.preventDefault());
 
@@ -85,5 +93,8 @@ export function setUpInstallPanel(text, { prompt, store = 'install-choices' } = 
   output.removeAttribute('aria-label');
   panel.querySelector('[role=tablist]').hidden = false;
   form.hidden = false;
+  if (whole) {
+    panel.classList.add('folds');
+  }
   render();
 }

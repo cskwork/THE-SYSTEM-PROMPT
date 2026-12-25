@@ -42,7 +42,7 @@ def asset_version():
 
     The modules app.js imports and the archive assets carry no version: the browser cache decides."""
     digest = hashlib.sha256()
-    for path in [*sorted(DOCS.glob('*.css')), DOCS / 'app.js', *sorted((DOCS / 'js').glob('*.mjs'))]:
+    for path in [*sorted(DOCS.glob('*.css')), DOCS / 'app.js', *sorted((DOCS / 'js').glob('*js'))]:
         digest.update(path.read_bytes())
     return digest.hexdigest()[:8]
 
@@ -64,6 +64,7 @@ def build_pages(prompt):
         'sections': len(sections),
         'sheet': render.sheet(sections),
         'install': escape(read(SOURCE / 'content/install-default.sh').rstrip(), quote=False),
+        'compare': escape(read(SOURCE / 'content/compare.sh').rstrip(), quote=False),
     }
     for template, lang, output in PAGES:
         copy = json.loads(read(SOURCE / f'content/{lang}.json'))
@@ -77,7 +78,8 @@ def build_pages(prompt):
         layout = read(SOURCE / 'pages' / template)
         for part in ('head', 'header', 'footer'):
             layout = layout.replace(f'{{{{> {part}}}}}', read(SOURCE / f'pages/_{part}.html'))
-        values |= copy['pages'][template.removesuffix('.html')]
+        page = copy['pages'][template.removesuffix('.html')]
+        values |= {key: render.fill(value, shared) for key, value in page.items()}
         (DOCS / output).write_text(render.fill(layout, values), encoding='utf-8')
         print(f'Generated docs/{output}')
 

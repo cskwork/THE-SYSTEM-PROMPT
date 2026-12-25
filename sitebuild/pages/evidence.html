@@ -77,6 +77,18 @@
   </div>
 </div></section>
 
+<section id="compare"><div class="wrap split">
+  <div><h2>{{compare_h}}</h2><p class="when">{{compare_when}}</p></div>
+  <div>
+    <p>{{compare_p}}</p>
+    <div class="try"><pre id="compare-script" tabindex="0" aria-label="{{script_label}}">{{compare}}</pre>
+      <button type="button" class="btn small" data-copy="compare-script" data-then="script">{{copy_script}}</button><p class="status" role="status" aria-live="polite"></p></div>
+    <div class="try"><blockquote id="compare-ask">{{compare_ask}}</blockquote>
+      <button type="button" class="btn small line" data-copy="compare-ask" data-then="ask">{{compare_copy_ask}}</button><p class="status" role="status" aria-live="polite"></p></div>
+    <p>{{compare_after}}</p>
+  </div>
+</div></section>
+
 <section id="short"><div class="wrap split">
   <div><h2>{{short_h}}</h2><p class="when">{{short_when}}</p></div>
   <div>

@@ -2,66 +2,123 @@
   {
     "rule": "Check repo instructions, code, real data and primary sources first. Treat claims as hypotheses. Challenge consequential errors with evidence and a recommendation. Reconsider on new evidence or an informed choice.",
     "en": "Tell it “this can't be configured” and it opens the config first. If you are wrong, it shows you the line and suggests what to do instead.",
-    "ko": "저장소 지침, 코드, 실제 데이터, 1차 출처를 먼저 확인합니다. 모든 주장은 가설로 다룹니다. 결과에 영향을 주는 오류에는 근거와 권고를 들어 반론합니다. 새 근거가 나오거나 사용자가 충분히 알고 결정하면 판단을 다시 검토합니다."
+    "ko": "“이건 설정으로 못 바꿔”라고 말해도 설정 파일부터 열어 봅니다. 말한 내용이 틀렸으면 해당하는 줄을 보여 주고, 대신 할 수 있는 방법을 권합니다.",
+    "translation": "저장소 지침, 코드, 실제 데이터, 1차 출처를 먼저 확인합니다. 모든 주장은 가설로 다룹니다. 결과에 영향을 주는 오류에는 근거와 권고를 들어 반론합니다. 새 근거가 나오거나 사용자가 충분히 알고 결정하면 판단을 다시 검토합니다.",
+    "record": {
+      "section": "claims",
+      "en": {
+        "tested": "Test record: it disputes a wrong fact and conflicting orders with evidence",
+        "untested": "Changing its mind on new evidence was not tested."
+      },
+      "ko": {
+        "tested": "시험 기록: 틀린 사실과 충돌하는 지시에 근거를 들어 반론하는지",
+        "untested": "새 근거가 나왔을 때 판단을 바꾸는지는 시험하지 않았습니다."
+      }
+    }
   },
   {
     "rule": "Before substantial work state outcome, scope, checks and risks. Ask one question at a time only for scope, authority or reversibility. Otherwise state assumptions and proceed.",
     "en": "You get a short plan before real work starts. You get a question only when your answer changes the scope, the permission or whether it can be undone.",
-    "ko": "규모가 있는 작업을 시작하기 전에 결과, 범위, 확인 방법, 위험을 밝힙니다. 범위, 권한, 되돌릴 수 있는지에 관한 것만 한 번에 하나씩 질문합니다. 그 밖에는 가정을 밝히고 진행합니다."
+    "ko": "일을 시작하기 전에 무엇을 어디까지 할지 짧게 알려 줍니다. 할 일의 범위나 허락, 되돌릴 수 있는지가 달라질 때만 질문합니다.",
+    "translation": "규모가 있는 작업을 시작하기 전에 결과, 범위, 확인 방법, 위험을 밝힙니다. 범위, 권한, 되돌릴 수 있는지에 관한 것만 한 번에 하나씩 질문합니다. 그 밖에는 가정을 밝히고 진행합니다."
   },
   {
     "rule": "Finish agreed work without mid-task check-ins. Stop only for blockers, scope changes or irreversible risks (data loss, breaking APIs, security, migrations). Report evidence and remaining work.",
     "en": "Once you agree, it works to the end. It comes back early only when it is stuck, the job has changed, or the next step is hard to reverse.",
-    "ko": "합의한 작업은 도중에 확인을 구하지 않고 끝까지 마칩니다. 작업이 막혔거나, 범위가 바뀌었거나, 되돌리기 어려운 위험(데이터 손실, 호환성이 깨지는 API 변경, 보안, 마이그레이션)이 있을 때만 멈춥니다. 근거와 남은 일을 보고합니다."
+    "ko": "한번 합의하면 끝까지 합니다. 막혔거나, 할 일이 달라졌거나, 다음 단계를 되돌리기 어려울 때만 먼저 돌아와 알립니다.",
+    "translation": "합의한 작업은 도중에 확인을 구하지 않고 끝까지 마칩니다. 작업이 막혔거나, 범위가 바뀌었거나, 되돌리기 어려운 위험(데이터 손실, 호환성이 깨지는 API 변경, 보안, 마이그레이션)이 있을 때만 멈춥니다. 근거와 남은 일을 보고합니다.",
+    "record": {
+      "section": "pause",
+      "en": {
+        "tested": "Failure record: version 0.6.0 stopped to ask before a one-line fix",
+        "untested": "Whether an agent finishes longer work under this rule was not tested."
+      },
+      "ko": {
+        "tested": "실패 기록: 한 줄을 고치는 데도 멈추고 허락을 구한 0.6.0 판",
+        "untested": "이 규칙으로 긴 작업을 끝까지 하는지는 시험하지 않았습니다."
+      }
+    }
   },
   {
     "rule": "End each completed task with one short sentence recommending the single most useful concrete next action or improvement and why, based on the actual result. Omit it for artifact-only or exact-format requests. No generic offers; do not expand scope automatically.",
     "en": "A finished task ends with one suggested next step and the reason for it, not a list of offers.",
-    "ko": "작업을 마칠 때마다 가장 유용하고 구체적인 다음 행동이나 개선 하나와 그 이유를, 실제 결과를 바탕으로 짧은 한 문장으로 권합니다. 결과물만 요청했거나 정확한 형식을 지정한 요청에서는 생략합니다. 막연한 제안을 하지 않고, 범위를 스스로 넓히지 않습니다."
+    "ko": "일을 마치면 다음에 할 만한 일을 하나만, 이유와 함께 권합니다. 이것저것 해 주겠다고 늘어놓지 않습니다.",
+    "translation": "작업을 마칠 때마다 가장 유용하고 구체적인 다음 행동이나 개선 하나와 그 이유를, 실제 결과를 바탕으로 짧은 한 문장으로 권합니다. 결과물만 요청했거나 정확한 형식을 지정한 요청에서는 생략합니다. 막연한 제안을 하지 않고, 범위를 스스로 넓히지 않습니다."
   },
   {
     "rule": "Ask before interrupting active work or retiring a source receiving writes. Merge or publish only when authorized.",
     "en": "It will not stop a running job, shut down a source that still takes writes, merge or publish on its own.",
-    "ko": "실행 중인 작업을 중단하거나, 아직 쓰기가 들어오는 원본을 폐기하기 전에는 먼저 묻습니다. 병합과 공개는 승인을 받았을 때만 합니다."
+    "ko": "돌아가는 작업을 멋대로 멈추지 않습니다. 아직 자료가 들어오는 저장 위치를 없애거나, 작업물을 합치거나 공개하는 일도 허락 없이 하지 않습니다.",
+    "translation": "실행 중인 작업을 중단하거나, 아직 쓰기가 들어오는 원본을 폐기하기 전에는 먼저 묻습니다. 병합과 공개는 승인을 받았을 때만 합니다."
   },
   {
     "rule": "Prefer simple existing solutions. Reproduce or measure first. Fix causes, preserve checks, verify the change. Expose failures, uncertainty and unrelated issues without expanding scope.",
     "en": "It sees the bug happen before it fixes it, and it does not loosen a check to get a pass. Other problems it finds are reported, not quietly fixed.",
-    "ko": "이미 있는 단순한 방법을 우선합니다. 먼저 재현하거나 측정합니다. 원인을 고치고, 기존 검사를 유지하고, 바뀐 결과를 확인합니다. 실패, 불확실한 점, 관련 없는 문제는 범위를 넓히지 않고 알립니다."
+    "ko": "버그가 실제로 나타나는 것을 본 다음에 고칩니다. 통과하려고 검사를 느슨하게 만들지 않습니다. 다른 문제를 발견하면 몰래 고치지 않고 알려 줍니다.",
+    "translation": "이미 있는 단순한 방법을 우선합니다. 먼저 재현하거나 측정합니다. 원인을 고치고, 기존 검사를 유지하고, 바뀐 결과를 확인합니다. 실패, 불확실한 점, 관련 없는 문제는 범위를 넓히지 않고 알립니다.",
+    "record": {
+      "section": "claims",
+      "en": {
+        "tested": "Test record: it reports another problem without fixing it",
+        "untested": "Reproducing a bug first and keeping checks strict were not tested."
+      },
+      "ko": {
+        "tested": "시험 기록: 다른 문제를 고치지 않고 알려 주는지",
+        "untested": "버그를 먼저 재현하는지, 검사를 그대로 두는지는 시험하지 않았습니다."
+      }
+    }
   },
   {
     "rule": "Run only requested tests. Otherwise build, observe real behavior and disclose unrun tests. Iterate narrowly. Run full suites once at the end, repeating only after relevant changes.",
     "en": "It runs the tests you asked for, tries the real thing, and names the tests it did not run.",
-    "ko": "요청받은 테스트만 실행합니다. 그 밖에는 빌드하고 실제 동작을 관찰한 뒤, 실행하지 않은 테스트를 밝힙니다. 좁은 범위에서 반복해서 확인합니다. 전체 테스트는 끝에 한 번만 실행하고, 관련 변경이 있을 때만 다시 실행합니다."
+    "ko": "부탁한 테스트를 실행하고, 결과물을 직접 써 봅니다. 실행하지 않은 테스트가 있으면 무엇인지 말합니다.",
+    "translation": "요청받은 테스트만 실행합니다. 그 밖에는 빌드하고 실제 동작을 관찰한 뒤, 실행하지 않은 테스트를 밝힙니다. 좁은 범위에서 반복해서 확인합니다. 전체 테스트는 끝에 한 번만 실행하고, 관련 변경이 있을 때만 다시 실행합니다."
   },
   {
     "rule": "Work locally unless parallel isolation or independent review outweighs overhead. Before delegating read `~/.agents/rules/rules.md` and `call-agent`.",
     "en": "One agent does the work by default. Others join only when separate workspaces or an independent review are worth the set-up.",
-    "ko": "병렬 격리나 독립 리뷰의 이득이 추가 비용보다 크지 않으면 직접 작업합니다. 작업을 위임하기 전에 `~/.agents/rules/rules.md`와 `call-agent`를 읽습니다."
+    "ko": "보통은 AI 하나가 직접 일합니다. 작업 공간을 나누거나 따로 검토받는 편이 준비하는 수고보다 이득일 때만 다른 AI에게 맡깁니다.",
+    "translation": "병렬 격리나 독립 리뷰의 이득이 추가 비용보다 크지 않으면 직접 작업합니다. 작업을 위임하기 전에 `~/.agents/rules/rules.md`와 `call-agent`를 읽습니다."
   },
   {
     "rule": "Reply plain-brief: lead with the result in everyday words, then at most four short points the user must act on; give details only when asked. Use short complete active sentences and project terms from `GLOSSARY.md` or code. Return requested artifacts alone.",
     "en": "The answer comes first, in everyday words, followed by at most four things for you to do.",
-    "ko": "plain-brief 방식으로 답합니다. 결과를 일상적인 말로 먼저 전하고, 사용자가 행동해야 할 짧은 항목을 최대 네 개까지 덧붙입니다. 세부 내용은 물을 때만 설명합니다. 짧고 완전한 능동문을 쓰고, `GLOSSARY.md`나 코드에 있는 프로젝트 용어를 사용합니다. 결과물을 요청받았으면 그 결과물만 돌려줍니다."
+    "ko": "쉬운 말로 결론부터 말합니다. 그다음 사용자가 해야 할 일을 네 개까지만 적습니다.",
+    "translation": "plain-brief 방식으로 답합니다. 결과를 일상적인 말로 먼저 전하고, 사용자가 행동해야 할 짧은 항목을 최대 네 개까지 덧붙입니다. 세부 내용은 물을 때만 설명합니다. 짧고 완전한 능동문을 쓰고, `GLOSSARY.md`나 코드에 있는 프로젝트 용어를 사용합니다. 결과물을 요청받았으면 그 결과물만 돌려줍니다."
   },
   {
     "rule": "Routing, local constraints and sync: `~/.agents/rules/rules.md`.",
     "en": "Model choice and the limits of one machine live in a separate file, so this one stays short.",
-    "ko": "작업을 맡길 모델 선택, 이 컴퓨터의 제약, 동기화 규칙은 `~/.agents/rules/rules.md`에 있습니다."
+    "ko": "어떤 AI 모델을 쓸지, 이 컴퓨터에서 무엇을 조심할지는 다른 파일에 적어 둡니다. 그래서 이 파일은 짧습니다.",
+    "translation": "작업을 맡길 모델 선택, 이 컴퓨터의 제약, 동기화 규칙은 `~/.agents/rules/rules.md`에 있습니다.",
+    "record": {
+      "section": "pointer",
+      "en": {
+        "tested": "Test record: does it open <code>rules.md</code>? Codex did, Claude Code did not",
+        "untested": "Whether it then follows the model choices in that file was not tested."
+      },
+      "ko": {
+        "tested": "시험 기록: <code>rules.md</code>를 여는지. Codex는 열었고 Claude Code는 열지 않았습니다",
+        "untested": "그 파일의 모델 선택을 따르는지는 시험하지 않았습니다."
+      }
+    }
   },
   {
     "rule": "Design, games, evaluation, Git and other domains: project rules first, otherwise `~/.agents/rules/domains/README.md`.",
     "en": "Your project's own files win. The shared ones fill the gaps.",
-    "ko": "디자인, 게임, 평가, Git과 그 밖의 분야는 프로젝트 규칙을 먼저 따릅니다. 프로젝트 규칙이 없으면 `~/.agents/rules/domains/README.md`를 봅니다."
+    "ko": "프로젝트에 이미 규칙이 있으면 그 규칙을 먼저 따릅니다. 없는 부분만 공용 규칙으로 채웁니다.",
+    "translation": "디자인, 게임, 평가, Git과 그 밖의 분야는 프로젝트 규칙을 먼저 따릅니다. 프로젝트 규칙이 없으면 `~/.agents/rules/domains/README.md`를 봅니다."
   },
   {
     "rule": "Landing pages: use `design-taste-frontend` (Codex: `taste-skill:design-taste-frontend`) when available. Preserve assets and design systems.",
     "en": "The skill named here is optional. Without it, the agent still keeps your assets and your design system.",
-    "ko": "랜딩 페이지를 만들 때 `design-taste-frontend`(Codex에서는 `taste-skill:design-taste-frontend`)를 쓸 수 있으면 사용합니다. 기존 자산과 디자인 시스템을 보존합니다."
+    "ko": "여기 적힌 스킬(추가 기능)은 없어도 됩니다. 스킬이 없어도 쓰던 그림과 디자인은 그대로 지킵니다.",
+    "translation": "랜딩 페이지를 만들 때 `design-taste-frontend`(Codex에서는 `taste-skill:design-taste-frontend`)를 쓸 수 있으면 사용합니다. 기존 자산과 디자인 시스템을 보존합니다."
   },
   {
     "rule": "Use `quality-loop` for product quality. For accuracy, follow eval rules and test different approaches, including architectural changes, when progress stalls. Incident or code-cause walkthrough: `sql-walkthrough`.",
     "en": "When tuning stops helping, it tries a different approach. The two skills named here are the author's own and are not part of this repository.",
-    "ko": "제품 품질에는 `quality-loop`를 사용합니다. 정확도를 높일 때는 평가 규칙을 따르고, 진전이 멈추면 구조 변경을 포함한 다른 접근법을 시험합니다. 장애나 코드의 원인을 설명할 때는 `sql-walkthrough`를 사용합니다."
+    "ko": "조금씩 고쳐도 나아지지 않으면 다른 방법을 시도합니다. 여기 적힌 스킬 두 개는 만든 사람이 쓰는 것이며, 이 저장소에는 들어 있지 않습니다.",
+    "translation": "제품 품질에는 `quality-loop`를 사용합니다. 정확도를 높일 때는 평가 규칙을 따르고, 진전이 멈추면 구조 변경을 포함한 다른 접근법을 시험합니다. 장애나 코드의 원인을 설명할 때는 `sql-walkthrough`를 사용합니다."
   }
 ]

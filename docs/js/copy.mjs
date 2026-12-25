@@ -1,4 +1,5 @@
 // Copy buttons: <button data-copy="id"> copies the text of #id and reports in the nearest .status.
+// The message stays until the next copy, because it says where to paste.
 
 async function copyText(text) {
   try {
@@ -38,20 +39,38 @@ function statusFor(button) {
   return null;
 }
 
-/** `text` needs `copied`, `copyFailed` and, for sources the reader cannot see, `copyFailedHidden`. */
+function report(status, message, link) {
+  status.replaceChildren(message);
+  if (link) {
+    const more = document.createElement('a');
+    [more.href, more.textContent] = link;
+    status.append(' ', more);
+  }
+  status.scrollIntoView({ block: 'nearest' }); // the button may sit at the edge of the window
+}
+
+/**
+ * `text` needs `copied`, `copyFailed` and, for sources the reader cannot see, `copyFailedHidden`.
+ * `data-text` on a button copies that text instead of the source. `data-then` names the entry of
+ * `text.then` that says what to do with the copy: `{ message, link: [href, label] }`.
+ */
 export function setUpCopyButtons(text) {
-  const timers = new WeakMap();
+  let last;
   document.addEventListener('click', async (event) => {
     const button = event.target.closest('[data-copy]');
-    const source = button && document.getElementById(button.dataset.copy);
-    if (!source) return;
-    const ok = await copyText(source.textContent);
-    const hidden = source.tagName === 'SCRIPT';
-    if (!ok && !hidden) select(source);
+    if (!button) return;
+    const source = document.getElementById(button.dataset.copy);
+    const wanted = button.dataset.text ?? source?.textContent;
+    if (!wanted) return;
+    const ok = await copyText(wanted);
+    const visible = source && source.tagName !== 'SCRIPT';
+    if (!ok && visible) select(source);
     const status = statusFor(button);
     if (!status) return;
-    status.textContent = ok ? text.copied : (hidden && text.copyFailedHidden) || text.copyFailed;
-    clearTimeout(timers.get(status));
-    if (ok) timers.set(status, setTimeout(() => { status.textContent = ''; }, 4000));
+    last?.replaceChildren();
+    last = status;
+    const then = text.then?.[button.dataset.then];
+    if (ok) report(status, then?.message ?? text.copied, then?.link);
+    else report(status, (!visible && text.copyFailedHidden) || text.copyFailed);
   });
 }

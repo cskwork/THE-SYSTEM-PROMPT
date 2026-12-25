@@ -4,7 +4,11 @@
 
 [Every rule explained](https://cskwork.github.io/THE-SYSTEM-PROMPT/#contract) · [Installer](https://cskwork.github.io/THE-SYSTEM-PROMPT/#install) · [Test records](https://cskwork.github.io/THE-SYSTEM-PROMPT/evidence.html) · [한국어 사이트](https://cskwork.github.io/THE-SYSTEM-PROMPT/ko.html) · [한국어 번역](#한국어-번역-korean-translation)
 
-[AGENTS.md](AGENTS.md) is the operating contract I give coding agents. It focuses on understanding the user's intent, agreeing on the outcome and scope, and verifying the result. The agent chooses how much planning, delegation, and investigation the task needs.
+Coding agents such as Claude Code and Codex read an instruction file before they start work. [AGENTS.md](AGENTS.md) is the one I give them, so that I do not have to repeat “check first” or “do only what I asked” in every chat.
+
+You can take [a single rule or the whole file](https://cskwork.github.io/THE-SYSTEM-PROMPT/#contract), see [which file to paste it into](https://cskwork.github.io/THE-SYSTEM-PROMPT/#where), or install it with the script below.
+
+AGENTS.md is an operating contract. It focuses on understanding the user's intent, agreeing on the outcome and scope, and verifying the result. The agent chooses how much planning, delegation, and investigation the task needs.
 
 The contract keeps explicit boundaries around unrelated work, scope changes, data loss, public APIs, security, and migrations. It supplements each agent's existing instructions. It does not claim to improve performance without testing.
 
@@ -76,6 +80,8 @@ Repository instructions always take precedence. The contract points on demand to
 - `~/.agents/rules/rules.md` holds machine-local rules (model routing, local environment limits, sync checks).
 - `~/.agents/rules/domains/README.md` indexes domain-specific rule files under `~/.agents/rules/domains/` (ships with `design.md`, `game-design.md`, `eval.md`, and `git-workflow.md`). Add any domain your team needs (for example `backend.md`, `mobile.md`, `security.md`, or custom PR merge and branch rules in `git-workflow.md`) and list it in `domains/README.md` without editing `AGENTS.md`.
 
+In [our test](evidence/behavior-probes-2026-11-10.md), Claude Code did not open `rules.md` from its path alone. To load it in every session, add `@~/.agents/rules/rules.md` to your own copy. The [site](https://cskwork.github.io/THE-SYSTEM-PROMPT/#load-rules) says where the line goes and what an update does to it.
+
 ## The site
 
 GitHub Pages serves `docs/`. The pages are generated, so rebuild them after changing the contract, a rule file or the page content, and commit the result:
@@ -91,8 +97,10 @@ The tests need Python 3.9 or newer and Node 22 or newer. Nothing has to be insta
 | Path | What it holds |
 |---|---|
 | `sitebuild/pages/`, `sitebuild/content/` | Page structure, and the English and Korean text |
-| `sitebuild/content/notes.json` | The explanation and translation of each rule |
+| `sitebuild/content/notes.json` | The explanation of each rule, its Korean translation, and `record`: the section of the evidence page, what that test covered and what it did not |
+| `sitebuild/content/compare.sh` | The script that sets up a comparison with and without the prompt |
 | `sitebuild/contract.py`, `sitebuild/render.py` | Reading the contract, and turning it into HTML |
+| `docs/js/lang.js` | Opens the language chosen last, or the browser's language on a first visit |
 | `docs/js/install-plan.mjs` | The install, check and undo scripts |
 | `docs/archive/` | The September 2026 edition, edited by hand |
 
